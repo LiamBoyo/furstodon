@@ -16,6 +16,7 @@
   /favourites
   /follow_requests
   /followed_tags
+  /friend_finder
   /getting-started
   /getting-started-misc
   /home

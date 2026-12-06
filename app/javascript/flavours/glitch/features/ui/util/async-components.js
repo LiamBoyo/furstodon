@@ -72,6 +72,11 @@ export function KeyboardShortcuts () {
   return import('../../keyboard_shortcuts');
 }
 
+// Furstodon
+export function FriendFinder () {
+  return import('../../friend_finder');
+}
+
 export function PinnedStatuses () {
   return import('../../pinned_statuses');
 }

@@ -18,6 +18,8 @@ import BookmarksActiveIcon from '@/material-icons/400-24px/bookmarks-fill.svg?re
 import BookmarksIcon from '@/material-icons/400-24px/bookmarks.svg?react';
 import CollectionsActiveIcon from '@/material-icons/400-24px/category-fill.svg?react';
 import CollectionsIcon from '@/material-icons/400-24px/category.svg?react';
+import FriendFinderActiveIcon from '@/material-icons/400-24px/group-fill.svg?react';
+import FriendFinderIcon from '@/material-icons/400-24px/group.svg?react';
 import HomeActiveIcon from '@/material-icons/400-24px/home-fill.svg?react';
 import HomeIcon from '@/material-icons/400-24px/home.svg?react';
 import InfoIcon from '@/material-icons/400-24px/info.svg?react';
@@ -85,6 +87,10 @@ const messages = defineMessages({
   direct: { id: 'navigation_bar.direct', defaultMessage: 'Private mentions' },
   favourites: { id: 'navigation_bar.favourites', defaultMessage: 'Favorites' },
   bookmarks: { id: 'navigation_bar.bookmarks', defaultMessage: 'Bookmarks' },
+  friendFinder: {
+    id: 'navigation_bar.friend_finder',
+    defaultMessage: 'Find your friends',
+  },
   collections: {
     id: 'navigation_bar.collections',
     defaultMessage: 'Collections',
@@ -403,6 +409,16 @@ export const NavigationPanel: React.FC<{ multiColumn?: boolean }> = ({
                 icon='at'
                 iconComponent={AlternateEmailIcon}
                 text={intl.formatMessage(messages.direct)}
+              />
+            </li>
+            <li>
+              <ColumnLink
+                transparent
+                to='/friend_finder'
+                icon='users'
+                iconComponent={FriendFinderIcon}
+                activeIconComponent={FriendFinderActiveIcon}
+                text={intl.formatMessage(messages.friendFinder)}
               />
             </li>
 
