@@ -2,20 +2,14 @@
 // of components.scss do not conflict.
 
 .verified-badge {
-  display: inline-flex;
+  display: inline-block;
   flex: 0 0 auto;
-  vertical-align: middle;
+  width: 1.1em;
+  height: 1.1em;
   margin-inline-start: 4px;
-  font-size: 1.1em;
-  line-height: 1;
-
-  &--user {
-    color: #1d9bf0; // blue
-  }
-
-  &--organization {
-    color: #e8b100; // yellow
-  }
+  vertical-align: middle;
+  object-fit: contain;
+  user-select: none;
 }
 
 .friend-finder {
