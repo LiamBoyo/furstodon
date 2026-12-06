@@ -1,4 +1,5 @@
-// Furstodon: local verification badge (blue = user, yellow = organization)
+// Furstodon: local verification badge (blue = user, gold = organization).
+// Images live in public/furstodon/ so no upstream asset is touched.
 
 import type { FC } from 'react';
 
@@ -14,6 +15,11 @@ const messages = defineMessages({
   },
 });
 
+const IMAGES: Record<'user' | 'organization', string> = {
+  user: '/furstodon/verified_user.png',
+  organization: '/furstodon/verified_org.png',
+};
+
 export const VerifiedBadge: FC<{ level?: ApiBadgeLevel }> = ({ level }) => {
   const intl = useIntl();
 
@@ -22,23 +28,15 @@ export const VerifiedBadge: FC<{ level?: ApiBadgeLevel }> = ({ level }) => {
   const label = intl.formatMessage(messages[level]);
 
   return (
-    <span
+    <img
       className={`verified-badge verified-badge--${level}`}
-      role='img'
+      src={IMAGES[level]}
+      alt={label}
       aria-label={label}
       title={label}
-    >
-      <svg viewBox='0 0 24 24' width='1em' height='1em' aria-hidden='true'>
-        <circle cx='12' cy='12' r='11' fill='currentColor' />
-        <path
-          d='M7 12.5l3.2 3.2L17 9'
-          fill='none'
-          stroke='#fff'
-          strokeWidth='2.4'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-        />
-      </svg>
-    </span>
+      width={18}
+      height={18}
+      draggable={false}
+    />
   );
 };
