@@ -1,0 +1,78 @@
+# Furstodon: build the web/sidekiq image from the repository Dockerfile and push
+# it to the private GHCR package ghcr.io/liamboyo/furstodon.
+#
+# Build arguments follow the official Mastodon workflows
+# (build-container-image.yml): SOURCE_COMMIT is the full commit SHA and
+# MASTODON_VERSION_METADATA marks the fork build, so the version string becomes
+# e.g. 4.7.6+glitch.furstodon.abc1234.
+name: Build Furstodon image
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Queue builds instead of running them in parallel, so an older build can never
+# overwrite `latest` after a newer one.
+concurrency:
+  group: furstodon-image-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ghcr.io/liamboyo/furstodon
+
+jobs:
+  build-image:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Compute short commit SHA
+        id: vars
+        run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Log in to the GitHub Container registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Same OCI labels (source, revision, version, ...) as the official images
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          flavor: |
+            latest=false
+          tags: |
+            type=raw,value=${{ steps.vars.outputs.short_sha }}
+            type=raw,value=latest
+
+      - name: Build and push
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: Dockerfile
+          build-args: |
+            MASTODON_VERSION_PRERELEASE=
+            MASTODON_VERSION_METADATA=furstodon.${{ steps.vars.outputs.short_sha }}
+            SOURCE_COMMIT=${{ github.sha }}
+          platforms: linux/amd64
+          provenance: false
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=furstodon-image-linux-amd64
+          cache-to: type=gha,mode=max,scope=furstodon-image-linux-amd64
