@@ -12,6 +12,8 @@
   /deck/(*any)
   /directory
   /domain_blocks
+  /events
+  /events/(*any)
   /explore/(*any)
   /favourites
   /follow_requests

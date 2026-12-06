@@ -327,6 +327,13 @@ namespace :api, format: false do
         end
       end
     end
+
+    # Furstodon: local, non-federated events
+    resources :local_events, only: [:index, :show, :create, :update, :destroy], param: :slug do
+      resource :participation, only: [:create, :destroy], controller: 'local_events/participations'
+      resources :participants, only: [:index], controller: 'local_events/participants'
+      resources :invitations, only: [:index, :create, :destroy], controller: 'local_events/invitations', param: :account_id
+    end
   end
 
   namespace :v2 do
