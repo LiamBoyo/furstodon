@@ -1,10 +1,15 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
 
 import { defineMessages, useIntl, FormattedMessage } from 'react-intl';
 
 import { Helmet } from '@unhead/react/helmet';
 
-import StarIcon from '@/material-icons/400-24px/star-fill.svg?react';
+import { Column } from '@/flavours/glitch/components/column';
+import {
+  ColumnHeader,
+  ColumnSettingsMenu,
+} from '@/flavours/glitch/components/column_header';
+import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
 import {
   addColumn,
   removeColumn,
@@ -14,15 +19,16 @@ import {
   fetchFavouritedStatuses,
   expandFavouritedStatuses,
 } from 'flavours/glitch/actions/favourites';
-import { Column } from 'flavours/glitch/components/column';
-import type { ColumnRef } from 'flavours/glitch/components/column';
-import { ColumnHeader } from 'flavours/glitch/components/column_header';
 import StatusList from 'flavours/glitch/components/status_list';
 import { getStatusList } from 'flavours/glitch/selectors';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 
 const messages = defineMessages({
   heading: { id: 'column.favourites', defaultMessage: 'Favorites' },
+  heading_redesign: {
+    id: 'navigation_bar.liked_posts',
+    defaultMessage: 'Liked Posts',
+  },
 });
 
 const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
@@ -31,7 +37,6 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
 }) => {
   const dispatch = useAppDispatch();
   const intl = useIntl();
-  const columnRef = useRef<ColumnRef>(null);
   const statusIds = useAppSelector((state) =>
     getStatusList(state, 'favourites'),
   );
@@ -62,10 +67,6 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
     [dispatch, columnId],
   );
 
-  const handleHeaderClick = useCallback(() => {
-    columnRef.current?.scrollTop();
-  }, []);
-
   const handleLoadMore = useCallback(() => {
     dispatch(expandFavouritedStatuses());
   }, [dispatch]);
@@ -74,27 +75,29 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
 
   const emptyMessage = (
     <FormattedMessage
-      id='empty_column.favourited_statuses'
-      defaultMessage="You don't have any favorite posts yet. When you favorite one, it will show up here."
+      id='empty_column.liked_posts'
+      defaultMessage="You don't have any liked posts yet. When you like one, it will show up here."
     />
   );
 
+  const title = intl.formatMessage(messages.heading_redesign);
+
   return (
-    <Column
-      bindToDocument={!multiColumn}
-      ref={columnRef}
-      label={intl.formatMessage(messages.heading)}
-    >
+    <Column bindToDocument={!multiColumn} label={title}>
       <ColumnHeader
-        icon='star'
-        iconComponent={StarIcon}
-        title={intl.formatMessage(messages.heading)}
-        onPin={handlePin}
-        onMove={handleMove}
-        onClick={handleHeaderClick}
-        pinned={pinned}
-        multiColumn={multiColumn}
-        showBackButton
+        title={title}
+        withBackButton={multiColumn && !pinned && 'auto'}
+        extraButtons={
+          multiColumn && (
+            <ColumnSettingsMenu labelPrefix={title}>
+              <MultiColumnMenuItems
+                onPin={handlePin}
+                onMove={handleMove}
+                pinned={pinned}
+              />
+            </ColumnSettingsMenu>
+          )
+        }
       />
 
       <StatusList
@@ -110,7 +113,7 @@ const Favourites: React.FC<{ columnId: string; multiColumn: boolean }> = ({
       />
 
       <Helmet>
-        <title>{intl.formatMessage(messages.heading)}</title>
+        <title>{title}</title>
         <meta name='robots' content='noindex' />
       </Helmet>
     </Column>

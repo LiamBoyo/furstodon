@@ -20,10 +20,15 @@ const IMAGES: Record<'user' | 'organization', string> = {
   organization: '/furstodon/verified_org.png',
 };
 
+export const hasVerifiedBadge = (
+  level: ApiBadgeLevel | undefined,
+): level is 'user' | 'organization' =>
+  level === 'user' || level === 'organization';
+
 export const VerifiedBadge: FC<{ level?: ApiBadgeLevel }> = ({ level }) => {
   const intl = useIntl();
 
-  if (level !== 'user' && level !== 'organization') return null;
+  if (!hasVerifiedBadge(level)) return null;
 
   const label = intl.formatMessage(messages[level]);
 

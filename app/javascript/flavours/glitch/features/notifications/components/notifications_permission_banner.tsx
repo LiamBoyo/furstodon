@@ -2,13 +2,13 @@ import { useCallback } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
+import { GearIcon } from '@phosphor-icons/react';
+
+import { Button } from '@/flavours/glitch/components/button';
 import { useAppDispatch } from '@/flavours/glitch/store';
 import CloseIcon from '@/material-icons/400-24px/close.svg?react';
-import UnfoldMoreIcon from '@/material-icons/400-24px/unfold_more.svg?react';
 import { requestBrowserPermission } from 'flavours/glitch/actions/notifications';
 import { changeSetting } from 'flavours/glitch/actions/settings';
-import { Button } from 'flavours/glitch/components/button';
-import { messages as columnHeaderMessages } from 'flavours/glitch/components/column_header';
 import { Icon } from 'flavours/glitch/components/icon';
 import { IconButton } from 'flavours/glitch/components/icon_button';
 
@@ -53,14 +53,17 @@ const NotificationsPermissionBanner: React.FC = () => {
             icon: (
               <Icon
                 id='sliders'
-                icon={UnfoldMoreIcon}
-                aria-label={intl.formatMessage(columnHeaderMessages.show)}
+                icon={GearIcon}
+                aria-label={intl.formatMessage({
+                  id: 'notifications.settings',
+                  defaultMessage: 'Notification Settings',
+                })}
               />
             ),
           }}
         />
       </p>
-      <Button onClick={handleClick}>
+      <Button onClick={handleClick} variant='solid' color='accent' size='sm'>
         <FormattedMessage
           id='notifications_permission_banner.enable'
           defaultMessage='Enable desktop notifications'

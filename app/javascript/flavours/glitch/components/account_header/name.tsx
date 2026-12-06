@@ -5,13 +5,16 @@ import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
+import {
+  AtIcon,
+  CopyIcon,
+  GlobeIcon,
+  QuestionIcon,
+} from '@phosphor-icons/react';
+
 import { useAccount } from '@/flavours/glitch/hooks/useAccount';
 import { useRelationship } from '@/flavours/glitch/hooks/useRelationship';
 import { useAppSelector } from '@/flavours/glitch/store';
-import AtIcon from '@/material-icons/400-24px/alternate_email.svg?react';
-import ContentCopyIcon from '@/material-icons/400-24px/content_copy.svg?react';
-import HelpIcon from '@/material-icons/400-24px/help.svg?react';
-import DomainIcon from '@/material-icons/400-24px/language.svg?react';
 
 import { FollowsYouBadge } from '../badge';
 import { CopyButton } from '../copy_button';
@@ -106,8 +109,7 @@ const InvalidAccountHelp: FC = () => {
         />
 
         <Icon
-          id='help'
-          icon={HelpIcon}
+          icon={QuestionIcon}
           aria-label={intl.formatMessage(messages.nameInfo)}
         />
       </button>
@@ -170,9 +172,8 @@ const AccountNameHelp: FC<{
         aria-controls={accessibilityId}
       >
         {handle}
-        <Icon
-          id='help'
-          icon={HelpIcon}
+        <QuestionIcon
+          weight='bold'
           aria-label={intl.formatMessage(messages.nameInfo)}
         />
       </button>
@@ -215,7 +216,7 @@ const AccountNameHelp: FC<{
                 )}
               </li>
               <li>
-                <Icon id='domain' icon={DomainIcon} />
+                <Icon id='domain' icon={GlobeIcon} />
                 {isSelf ? (
                   <FormattedMessage
                     id='account.name.help.domain_self'
@@ -239,24 +240,20 @@ const AccountNameHelp: FC<{
               tagName='p'
             />
 
-            <CopyButton value={handle} className={classes.handleCopy}>
-              {(wasCopied) => (
-                <>
-                  <Icon id='copy' icon={ContentCopyIcon} />
-                  {!wasCopied && (
-                    <FormattedMessage
-                      id='account.name.copy'
-                      defaultMessage='Copy handle'
-                    />
-                  )}
-                  {wasCopied && (
-                    <FormattedMessage
-                      id='copypaste.copied'
-                      defaultMessage='Copied'
-                    />
-                  )}
-                </>
-              )}
+            <CopyButton value={handle} size='sm' leadingIcon={CopyIcon}>
+              {(wasCopied) =>
+                wasCopied ? (
+                  <FormattedMessage
+                    id='copypaste.copied'
+                    defaultMessage='Copied'
+                  />
+                ) : (
+                  <FormattedMessage
+                    id='account.name.copy'
+                    defaultMessage='Copy handle'
+                  />
+                )
+              }
             </CopyButton>
           </div>
         )}

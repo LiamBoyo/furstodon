@@ -1,8 +1,11 @@
-import { createAppSelector } from 'flavours/glitch/store';
+import { createAppSelector } from 'flavours/glitch/store/typed_functions';
 
 export const getAncestorsIds = createAppSelector(
-  [(_, id: string) => id, (state) => state.contexts.inReplyTos],
+  [(_, id?: string) => id, (state) => state.contexts.inReplyTos],
   (statusId, inReplyTos) => {
+    if (!statusId) {
+      return [];
+    }
     const ancestorsIds: string[] = [];
 
     let currentId: string | undefined = statusId;
@@ -91,4 +94,14 @@ export const getDescendantsIds = createAppSelector(
 
     return descendantsIds;
   },
+);
+
+export const selectHasAnyRelations = createAppSelector(
+  [
+    (_, id: string) => id,
+    (state) => state.contexts.replies,
+    (state) => state.contexts.inReplyTos,
+  ],
+  (statusId, replies, inReplyTos) =>
+    !!replies[statusId]?.length || !!inReplyTos[statusId]?.length,
 );

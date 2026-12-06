@@ -6,10 +6,47 @@
   flex: 0 0 auto;
   width: 1.1em;
   height: 1.1em;
-  margin-inline-start: 4px;
+  margin-inline-start: 0.25em;
   vertical-align: middle;
   object-fit: contain;
   user-select: none;
+}
+
+// Display name with a badge: <strong.display-name__html--verified> holds
+// <span.display-name__text> and the badge. Where upstream renders the name
+// as a block (compose header, list members, follow requests, detailed status),
+// turn it into a flex row so the badge stays next to the name and only the
+// name text is truncated. Inline contexts (timeline, account lists) keep the
+// badge inline and need no override.
+.account--minimal
+  .account__display-name
+  .display-name
+  .display-name__html--verified,
+.account__display-name .display-name .display-name__html--verified,
+.detailed-status__display-name .display-name__html--verified {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+
+  > .display-name__text {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// Regular account lists render the name inline; keep it that way.
+.account:not(.account--minimal)
+  .account__display-name
+  .display-name
+  .display-name__html--verified {
+  display: inline;
+
+  > .display-name__text {
+    display: inline;
+  }
 }
 
 .friend-finder {

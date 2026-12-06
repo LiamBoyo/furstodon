@@ -1,5 +1,6 @@
 {
   "account.follows": "ติดตาม",
-  "settings.content_warnings": "Content warnings",
+  "settings.close": "ปิด",
+  "settings.general": "ทั่วไป",
   "settings.preferences": "Preferences"
 }

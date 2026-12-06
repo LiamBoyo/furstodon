@@ -1,17 +1,20 @@
 import { useEffect, useCallback } from 'react';
 
-import { FormattedMessage, useIntl, defineMessages } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import { List as ImmutableList, isList } from 'immutable';
 
 import { openModal } from '@/flavours/glitch/actions/modal';
 import { expandAccountMediaTimeline } from '@/flavours/glitch/actions/timelines';
 import { AccountHeader } from '@/flavours/glitch/components/account_header';
+import { Column } from '@/flavours/glitch/components/column';
+import { ColumnHeader } from '@/flavours/glitch/components/column_header';
+import { DisplayNameSimple } from '@/flavours/glitch/components/display_name/simple';
 import { LimitedAccountHint } from '@/flavours/glitch/components/limited_account_hint';
 import { RemoteHint } from '@/flavours/glitch/components/remote_hint';
 import ScrollableList from '@/flavours/glitch/components/scrollable_list';
 import { BundleColumnError } from '@/flavours/glitch/features/ui/components/bundle_column_error';
-import Column from '@/flavours/glitch/features/ui/components/column';
+import { useAccount } from '@/flavours/glitch/hooks/useAccount';
 import { useAccountId } from '@/flavours/glitch/hooks/useAccountId';
 import { useAccountVisibility } from '@/flavours/glitch/hooks/useAccountVisibility';
 import type { MediaAttachment } from '@/flavours/glitch/models/media_attachment';
@@ -20,13 +23,8 @@ import {
   useAppDispatch,
   createAppSelector,
 } from '@/flavours/glitch/store';
-import PersonIcon from '@/material-icons/400-24px/person.svg?react';
 
 import { MediaItem } from './components/media_item';
-
-const messages = defineMessages({
-  profile: { id: 'column_header.profile', defaultMessage: 'Profile' },
-});
 
 const emptyList = ImmutableList<MediaAttachment>();
 
@@ -77,9 +75,10 @@ const selectGalleryTimeline = createAppSelector(
     if (isList(statusIds)) {
       for (const statusId of statusIds) {
         const status = statuses.get(statusId);
+        if (!status) continue;
         items = items.concat(
           (
-            status?.get('media_attachments') as ImmutableList<MediaAttachment>
+            status.get('media_attachments') as ImmutableList<MediaAttachment>
           ).map((media) => media.set('status', status)),
         );
       }
@@ -97,9 +96,9 @@ const selectGalleryTimeline = createAppSelector(
 export const AccountGallery: React.FC<{
   multiColumn: boolean;
 }> = ({ multiColumn }) => {
-  const intl = useIntl();
   const dispatch = useAppDispatch();
   const accountId = useAccountId();
+  const account = useAccount(accountId);
   const {
     isLoading,
     items: attachments,
@@ -214,12 +213,12 @@ export const AccountGallery: React.FC<{
   const forceEmptyState = suspended || blockedBy || hidden;
 
   return (
-    <Column
-      icon='user-circle'
-      iconComponent={PersonIcon}
-      heading={intl.formatMessage(messages.profile)}
-      alwaysShowBackButton
-    >
+    <Column>
+      <ColumnHeader
+        withBackButton
+        title={<DisplayNameSimple account={account} />}
+      />
+
       <ScrollableList
         className='account-gallery__container'
         prepend={
