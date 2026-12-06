@@ -65,5 +65,10 @@
   "local_events.title": "Események",
   "navigation_bar.friend_finder": "Barátok keresése",
   "navigation_bar.local_events": "Események",
-  "settings.preferences": "Preferences"
+  "settings.preferences": "Preferences",
+  "upcoming_events.all": "Összes esemény",
+  "upcoming_events.empty": "Nincs közelgő esemény.",
+  "upcoming_events.interested": "{count} érdeklődő",
+  "upcoming_events.loading": "Betöltés…",
+  "upcoming_events.title": "Közelgő események"
 }
