@@ -32,6 +32,8 @@
         - else
           = render 'admin/accounts/remote_account', account: @account, domain_block: @domain_block
 
+  = render 'admin/accounts/badge_form', account: @account
+
   = render 'admin/accounts/buttons', account: @account, deletion_request: @deletion_request
 
   %hr.spacer/

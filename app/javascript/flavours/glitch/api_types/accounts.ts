@@ -33,6 +33,9 @@ interface ApiFeaturePolicyJSON {
 }
 
 // See app/serializers/rest/account_serializer.rb
+// Furstodon: verification badge levels, mirrors `Account.badge_levels`
+export type ApiBadgeLevel = 'unverified' | 'user' | 'organization';
+
 export interface BaseApiAccountJSON {
   acct: string;
   avatar: string;
@@ -72,6 +75,8 @@ export interface BaseApiAccountJSON {
   hide_collections: boolean;
   email_subscriptions?: boolean;
   invalid_handle?: boolean;
+  // Furstodon: local verification badge (see REST::AccountSerializer)
+  badge_level?: ApiBadgeLevel;
 }
 
 // See app/serializers/rest/muted_account_serializer.rb

@@ -61,6 +61,11 @@ class AccountPolicy < ApplicationPolicy
     role.can?(:manage_users)
   end
 
+  # Furstodon: verification badge, local accounts only
+  def update_badge?
+    role.can?(:manage_users) && record.local? && !record.instance_actor?
+  end
+
   def review?
     role.can?(:manage_taxonomies)
   end

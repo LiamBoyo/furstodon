@@ -5,6 +5,7 @@ import classNames from 'classnames';
 import { AnimateEmojiProvider } from '../emoji/context';
 import { EmojiHTML } from '../emoji/html';
 import { Skeleton } from '../skeleton';
+import { VerifiedBadge } from '../verified_badge';
 
 import type { DisplayNameProps } from './index';
 
@@ -31,6 +32,7 @@ export const DisplayNameWithoutDomain: FC<
           </strong>
         )}
       </bdi>
+      <VerifiedBadge level={account?.badge_level} />
       {children}
     </AnimateEmojiProvider>
   );

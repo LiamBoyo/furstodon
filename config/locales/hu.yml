@@ -43,6 +43,14 @@ hu:
       approved_msg: "%{username} regisztrációja sikeresen elfogadva"
       are_you_sure: Biztos vagy benne?
       avatar: Profilkép
+      badge:
+        invalid: Érvénytelen jelvényszint.
+        levels:
+          organization: Hitelesített szervezet (sárga)
+          unverified: Nincs
+          user: Hitelesített felhasználó (kék)
+        title: Hitelesítési jelvény
+        updated: Jelvény frissítve.
       by_domain: Domain
       change_email:
         changed_msg: Az e-mail-cím sikeresen megváltozott!
@@ -244,6 +252,7 @@ hu:
         unsilence_account: Fiók némításának feloldása
         unsuspend_account: Fiók felfüggesztésének feloldása
         update_announcement: Közlemény frissítése
+        update_badge_account: Hitelesítési jelvény módosítása
         update_custom_emoji: Egyéni emodzsi frissítése
         update_domain_block: Domain tiltás frissítése
         update_ip_block: IP-szabály frissítése
@@ -319,6 +328,7 @@ hu:
         unsilence_account_html: "%{name} feloldotta a némítást %{target} felhasználói fiókján"
         unsuspend_account_html: "%{name} feloldotta %{target} felhasználói fiókjának felfüggesztését"
         update_announcement_html: "%{name} frissítette a %{target} közleményt"
+        update_badge_account_html: "%{name} módosította %{target} hitelesítési jelvényét"
         update_collection_html: "%{name} frissítette %{target} felhasználó gyűjteményét"
         update_custom_emoji_html: "%{name} frissítette az emodzsit: %{target}"
         update_domain_block_html: "%{name} frissítette a %{target} domain tiltását"

@@ -43,6 +43,14 @@ en:
       approved_msg: Successfully approved %{username}'s sign-up application
       are_you_sure: Are you sure?
       avatar: Avatar
+      badge:
+        invalid: Invalid badge level.
+        levels:
+          organization: Verified organization (yellow)
+          unverified: None
+          user: Verified user (blue)
+        title: Verification badge
+        updated: Badge updated.
       by_domain: Domain
       change_email:
         changed_msg: Email successfully changed!
@@ -244,6 +252,7 @@ en:
         unsilence_account: Undo Limit Account
         unsuspend_account: Unsuspend Account
         update_announcement: Update Announcement
+        update_badge_account: Update Verification Badge
         update_custom_emoji: Update Custom Emoji
         update_domain_block: Update Domain Block
         update_ip_block: Update IP rule
@@ -320,6 +329,7 @@ en:
         unsilence_account_html: "%{name} undid limit of %{target}'s account"
         unsuspend_account_html: "%{name} unsuspended %{target}'s account"
         update_announcement_html: "%{name} updated announcement %{target}"
+        update_badge_account_html: "%{name} changed the verification badge of %{target}"
         update_collection_html: "%{name} updated collection by %{target}"
         update_custom_emoji_html: "%{name} updated emoji %{target}"
         update_domain_block_html: "%{name} updated domain block for %{target}"
