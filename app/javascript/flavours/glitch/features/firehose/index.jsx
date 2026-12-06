@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useRef, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import { useIntl, defineMessages, FormattedMessage } from 'react-intl';
 
@@ -12,16 +12,17 @@ import { addColumn } from 'flavours/glitch/actions/columns';
 import { changeSetting } from 'flavours/glitch/actions/settings';
 import { connectPublicStream, connectCommunityStream } from 'flavours/glitch/actions/streaming';
 import { expandPublicTimeline, expandCommunityTimeline } from 'flavours/glitch/actions/timelines';
+import { Column } from '@/flavours/glitch/components/column';
 import { DismissableBanner } from 'flavours/glitch/components/dismissable_banner';
 import SettingText from 'flavours/glitch/components/setting_text';
 import { localLiveFeedAccess, remoteLiveFeedAccess, domain } from 'flavours/glitch/initial_state';
 import { canViewFeed } from 'flavours/glitch/permissions';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 
-import Column from '../../components/column';
-import ColumnHeader from '../../components/column_header';
-import SettingToggle from '../notifications/components/setting_toggle';
 import StatusListContainer from '../ui/containers/status_list_container';
+import { ColumnHeader, ColumnSettingsMenu } from '@/flavours/glitch/components/column_header';
+import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
+import { MenuItemCheckbox } from '@/flavours/glitch/components/menu';
 
 const messages = defineMessages({
   title: { id: 'column.firehose', defaultMessage: 'Live feeds' },
@@ -33,51 +34,45 @@ const messages = defineMessages({
     id: 'column.firehose_singular',
     defaultMessage: 'Live feed',
   },
+  title_redesign: { id: 'tabs_bar.public_feeds', defaultMessage: 'Public Feeds' },
+  title_singular_redesign: { id: 'tabs_bar.public_feed', defaultMessage: 'Public Feed' },
   filter_regex: { id: 'home.column_settings.filter_regex', defaultMessage: 'Filter out by regular expressions' },
 });
 
-const ColumnSettings = () => {
+const FirehoseSettingsMenuItems = () => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
   const settings = useAppSelector((state) => state.getIn(['settings', 'firehose']));
   const onChange = useCallback(
-    (key, checked) => dispatch(changeSetting(['firehose', ...key], checked)),
+    ({value, checked}) => dispatch(changeSetting(['firehose', value], checked)),
     [dispatch],
   );
 
   return (
-    <div className='column-settings'>
-      <section>
-        <div className='column-settings__row'>
-          <SettingToggle
-            settings={settings}
-            settingPath={['onlyMedia']}
-            onChange={onChange}
-            label={<FormattedMessage id='community.column_settings.media_only' defaultMessage='Media only' />}
-          />
-
-          <SettingToggle
-            settings={settings}
-            settingPath={['allowLocalOnly']}
-            onChange={onChange}
-            label={<FormattedMessage id='firehose.column_settings.allow_local_only' defaultMessage='Show local-only posts in "All"' />}
-          />
-        </div>
-      </section>
-
-      <section>
-        <h3><FormattedMessage id='home.column_settings.advanced' defaultMessage='Advanced' /></h3>
-
-        <div className='column-settings__row'>
-          <SettingText
-            settings={settings}
-            settingPath={['regex', 'body']}
-            onChange={onChange}
-            label={intl.formatMessage(messages.filter_regex)}
-          />
-        </div>
-      </section>
-    </div>
+    <>
+      <MenuItemCheckbox
+        value='onlyMedia'
+        checked={settings.get('onlyMedia', false)}
+        onChange={onChange}
+        keepMenuOpenOnClick
+      >
+        <FormattedMessage
+          id='community.column_settings.media_only'
+          defaultMessage='Media only'
+        />
+      </MenuItemCheckbox>
+      <MenuItemCheckbox
+        value='allowLocalOnly'
+        checked={settings.get('allowLocalOnly', false)}
+        onChange={onChange}
+        keepMenuOpenOnClick
+      >
+        <FormattedMessage
+          id='firehose.column_settings.allow_local_only'
+          defaultMessage='Show local-only posts in "All"'
+        />
+      </MenuItemCheckbox>
+    </>
   );
 };
 
@@ -85,7 +80,6 @@ const Firehose = ({ feedType, multiColumn }) => {
   const dispatch = useAppDispatch();
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
-  const columnRef = useRef(null);
 
   const allowLocalOnly = useAppSelector((state) => state.getIn(['settings', 'firehose', 'allowLocalOnly']));
   const regex = useAppSelector((state) => state.getIn(['settings', 'firehose', 'regex', 'body']));
@@ -126,8 +120,6 @@ const Firehose = ({ feedType, multiColumn }) => {
     },
     [dispatch, onlyMedia, allowLocalOnly, feedType],
   );
-
-  const handleHeaderClick = useCallback(() => columnRef.current?.scrollTop(), []);
 
   useEffect(() => {
     let disconnect;
@@ -195,29 +187,31 @@ const Firehose = ({ feedType, multiColumn }) => {
     />
   );
 
-  let title;
+  const canViewLocalFeed = canViewFeed(signedIn, permissions, localLiveFeedAccess);
+  const canViewRemoteFeed = canViewFeed(signedIn, permissions, remoteLiveFeedAccess);
 
-  if (canViewFeed(signedIn, permissions, localLiveFeedAccess) && canViewFeed(signedIn, permissions, remoteLiveFeedAccess)) {
-    title = messages.title;
-  } else if (canViewFeed(signedIn, permissions, localLiveFeedAccess)) {
-    title = messages.title_local;
-  } else {
-    title = messages.title_singular;
-  }
+  const canOnlyViewSingleFeed = canViewLocalFeed !== canViewRemoteFeed;
+
+  const title = canOnlyViewSingleFeed
+    ? intl.formatMessage(messages.title_singular_redesign)
+    : intl.formatMessage(messages.title_redesign);
 
   return (
-    <Column bindToDocument={!multiColumn} ref={columnRef} label={intl.formatMessage(messages.title)}>
+    <Column bindToDocument={!multiColumn} label={intl.formatMessage(messages.title)}>
       <ColumnHeader
-        icon='globe'
-        iconComponent={PublicIcon}
-        active={hasUnread}
-        title={intl.formatMessage(title)}
-        onPin={handlePin}
-        onClick={handleHeaderClick}
-        multiColumn={multiColumn}
-      >
-        <ColumnSettings />
-      </ColumnHeader>
+        title={title}
+        withBackButton={multiColumn && 'auto'}
+        withUnreadMarker={hasUnread}
+        extraButtons={
+          <ColumnSettingsMenu labelPrefix={intl.formatMessage(messages.title_redesign)}>
+            <FirehoseSettingsMenuItems />
+            {multiColumn && (
+              <MultiColumnMenuItems onPin={handlePin} />
+            )}
+          </ColumnSettingsMenu>
+        }
+      />
+
 
       {(canViewFeed(signedIn, permissions, localLiveFeedAccess) && canViewFeed(signedIn, permissions, remoteLiveFeedAccess)) && (
         <div className='account__section-headline'>

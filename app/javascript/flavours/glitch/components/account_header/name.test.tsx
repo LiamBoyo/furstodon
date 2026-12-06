@@ -1,0 +1,57 @@
+import { Map as ImmutableMap } from 'immutable';
+
+import type { Account } from '@/flavours/glitch/models/account';
+import { createAccountFromServerJSON } from '@/flavours/glitch/models/account';
+import type * as StoreModule from '@/flavours/glitch/store';
+import { accountFactoryAPI } from '@/testing/factories';
+import { render, screen } from '@/testing/rendering';
+
+import { AccountName } from './name';
+
+let mockAccount: Account | undefined;
+
+vi.mock('@/flavours/glitch/hooks/useAccount', () => ({
+  useAccount: () => mockAccount,
+}));
+vi.mock('@/flavours/glitch/hooks/useRelationship', () => ({
+  useRelationship: () => undefined,
+}));
+vi.mock('@/flavours/glitch/store', async (importOriginal) => ({
+  ...(await importOriginal<typeof StoreModule>()),
+  useAppSelector: (selector: (state: unknown) => unknown) =>
+    selector({
+      meta: ImmutableMap({ me: '999', domain: 'furstodon.example' }),
+    }),
+}));
+vi.mock('./badges', () => ({ AccountBadges: () => null }));
+
+const makeAccount = (badge_level: 'unverified' | 'user' | 'organization') =>
+  createAccountFromServerJSON({
+    ...accountFactoryAPI({ id: '1', display_name: 'Alice', acct: 'alice' }),
+    badge_level,
+  });
+
+describe('AccountName verification badge', () => {
+  it('shows the badge in the profile heading, after the name', () => {
+    mockAccount = makeAccount('user');
+    render(<AccountName accountId='1' />);
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    const badge = screen.getByRole('img', { name: 'Verified user' });
+
+    expect(heading.contains(badge)).toBe(true);
+    expect(heading.lastElementChild).toBe(badge);
+    expect(heading.textContent).toContain('Alice');
+    expect(badge.getAttribute('src')).toBe('/furstodon/verified_user.png');
+  });
+
+  it('shows no badge for unverified accounts', () => {
+    mockAccount = makeAccount('unverified');
+    const { container } = render(<AccountName accountId='1' />);
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+      'Alice',
+    );
+    expect(container.querySelector('.verified-badge')).toBeNull();
+  });
+});

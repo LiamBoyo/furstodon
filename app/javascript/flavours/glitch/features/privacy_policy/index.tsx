@@ -2,16 +2,18 @@ import { useState, useEffect } from 'react';
 
 import { FormattedMessage, useIntl, defineMessages } from 'react-intl';
 
+import classNames from 'classnames';
+
 import { Helmet } from '@unhead/react/helmet';
 
-import { NavigationFocusTarget } from '@/flavours/glitch/components/navigation_focus_target';
+import { Column } from '@/flavours/glitch/components/column';
+import { ColumnHeader } from '@/flavours/glitch/components/column_header';
 import { apiGetPrivacyPolicy } from 'flavours/glitch/api/instance';
 import type { ApiPrivacyPolicyJSON } from 'flavours/glitch/api_types/instance';
-import { Column } from 'flavours/glitch/components/column';
 import { FormattedDateWrapper } from 'flavours/glitch/components/formatted_date';
 import { Skeleton } from 'flavours/glitch/components/skeleton';
 
-import { getColumnSkipLinkId } from '../ui/components/skip_links';
+import aboutClasses from '../about/styles.module.scss';
 
 const messages = defineMessages({
   title: { id: 'privacy_policy.title', defaultMessage: 'Privacy Policy' },
@@ -41,14 +43,21 @@ const PrivacyPolicy: React.FC<{
       bindToDocument={!multiColumn}
       label={intl.formatMessage(messages.title)}
     >
-      <div className='scrollable privacy-policy'>
+      <ColumnHeader
+        title={
+          <FormattedMessage
+            id='privacy_policy.title'
+            defaultMessage='Privacy Policy'
+          />
+        }
+      />
+      <div
+        className={classNames(
+          'scrollable privacy-policy',
+          aboutClasses.redesignOverrides,
+        )}
+      >
         <div className='column-title'>
-          <NavigationFocusTarget as='h1' id={getColumnSkipLinkId(1)}>
-            <FormattedMessage
-              id='privacy_policy.title'
-              defaultMessage='Privacy Policy'
-            />
-          </NavigationFocusTarget>
           <p>
             <FormattedMessage
               id='privacy_policy.last_updated'

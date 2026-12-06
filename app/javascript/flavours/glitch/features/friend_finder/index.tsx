@@ -9,7 +9,6 @@ import { defineMessages, useIntl } from 'react-intl';
 import { Helmet } from '@unhead/react/helmet';
 import { isAxiosError } from 'axios';
 
-import PeopleIcon from '@/material-icons/400-24px/group.svg?react';
 import { followAccountSuccess } from 'flavours/glitch/actions/accounts_typed';
 import { apiRequestGet } from 'flavours/glitch/api';
 import { apiFollowAccount } from 'flavours/glitch/api/accounts';
@@ -323,9 +322,7 @@ export const FriendFinder: React.FC<{ multiColumn?: boolean }> = ({
     >
       <ColumnHeader
         title={intl.formatMessage(messages.title)}
-        icon='users'
-        iconComponent={PeopleIcon}
-        multiColumn={multiColumn}
+        withBackButton='auto'
       />
 
       <div className='scrollable'>

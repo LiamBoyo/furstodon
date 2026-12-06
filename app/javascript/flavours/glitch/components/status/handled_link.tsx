@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useRef } from 'react';
-import type { ComponentProps, FC } from 'react';
 
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
+
+import { mergeProps } from '@react-aria/utils';
 
 import type { ApiMentionJSON } from '@/flavours/glitch/api_types/statuses';
 import { getCollectionPath } from '@/flavours/glitch/features/collections/utils';
 import { useAppSelector } from '@/flavours/glitch/store';
 import type { OnElementHandler } from '@/flavours/glitch/utils/html';
-import { decode as decodeIDNA } from 'flavours/glitch/utils/idna';
+import { decodeIDNA } from 'flavours/glitch/utils/links';
+
+import { HashtagMenu } from '../hashtag_menu';
+import { MenuTriggerText } from '../menu';
+import { Tooltip } from '../tooltip';
+
+import classes from './handled_link.module.scss';
 
 export interface HandledLinkProps {
   href: string;
@@ -84,7 +91,7 @@ export const isLinkMisleading = (link: HTMLAnchorElement) => {
 
 export const tagMisleadingLink = (link: HTMLAnchorElement) => {
   try {
-    if (isLinkMisleading(link)) {
+    if (isLinkMisleading(link) && !link.dataset.tagged) {
       const url = new URL(link.href);
       const tag = document.createElement('span');
       tag.classList.add('link-origin-tag');
@@ -100,6 +107,7 @@ export const tagMisleadingLink = (link: HTMLAnchorElement) => {
       }
       link.insertAdjacentText('beforeend', ' ');
       link.insertAdjacentElement('beforeend', tag);
+      link.dataset.tagged = 'true';
     }
   } catch (e) {
     // The URL is invalid, remove the href just to be safe
@@ -107,7 +115,9 @@ export const tagMisleadingLink = (link: HTMLAnchorElement) => {
   }
 };
 
-export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
+export const HandledLink: React.FC<
+  HandledLinkProps & React.ComponentProps<'a'>
+> = ({
   href,
   text,
   prevText,
@@ -119,12 +129,10 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
   ...props
 }) => {
   const rewriteMentions = useAppSelector(
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     (state) => state.local_settings.get('rewrite_mentions', 'no') as string,
   );
   const tagLinks = useAppSelector(
     (state) =>
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
       state.local_settings.get('tag_misleading_links', false) as string,
   );
 
@@ -145,14 +153,14 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
     const hashtag = text.slice(1).trim();
 
     return (
-      <Link
-        className={classNames('mention hashtag', className)}
-        to={`/tags/${encodeURIComponent(hashtag)}`}
-        rel='tag'
-        data-menu-hashtag={hashtagAccountId}
-      >
-        {children}
-      </Link>
+      <HashtagMenu tagId={hashtag} accountId={hashtagAccountId}>
+        <MenuTriggerText
+          className={classes.hashtag}
+          href={`/tags/${encodeURIComponent(hashtag)}`}
+        >
+          {children}
+        </MenuTriggerText>
+      </HashtagMenu>
     );
   } else if (mention) {
     // glitch-soc feature to rewrite mentions
@@ -176,9 +184,10 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
     return (
       <Link
         className={classNames('mention', className)}
-        to={`/@${mention.acct}`}
+        to={{ pathname: `/@${mention.acct}`, state: { reference: 'status' } }}
         title={`@${mention.acct}`}
         data-hover-card-account={mention.id}
+        data-hover-card-reference='status'
       >
         {children}
       </Link>
@@ -197,25 +206,35 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
   // Non-absolute paths treated as internal links. This shouldn't happen, but just in case.
   if (href.startsWith('/')) {
     return (
-      <Link className={classNames('unhandled-link', className)} to={href}>
-        {children}
-      </Link>
+      <Tooltip text={href}>
+        {({ getTooltipProps }) => (
+          <Link
+            {...getTooltipProps()}
+            className={classNames('unhandled-link', className)}
+            to={href}
+          >
+            {children}
+          </Link>
+        )}
+      </Tooltip>
     );
   }
 
   return (
-    <a
-      {...props}
-      href={href}
-      title={href}
-      className={classNames('unhandled-link', className)}
-      target='_blank'
-      rel='noopener'
-      translate='no'
-      ref={linkRef}
-    >
-      {children}
-    </a>
+    <Tooltip text={href}>
+      {({ getTooltipProps }) => (
+        <a
+          {...mergeProps(props, getTooltipProps({ ref: linkRef }))}
+          href={href}
+          className={classNames('unhandled-link', className)}
+          target='_blank'
+          rel='noopener'
+          translate='no'
+        >
+          {children}
+        </a>
+      )}
+    </Tooltip>
   );
 };
 

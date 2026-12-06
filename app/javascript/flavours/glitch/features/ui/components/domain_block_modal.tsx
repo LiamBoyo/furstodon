@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
+import { StatusReplyIcon } from '@/flavours/glitch/components/status/icons';
 import CampaignIcon from '@/material-icons/400-24px/campaign.svg?react';
 import DomainDisabledIcon from '@/material-icons/400-24px/domain_disabled.svg?react';
 import HistoryIcon from '@/material-icons/400-24px/history.svg?react';
 import PersonRemoveIcon from '@/material-icons/400-24px/person_remove.svg?react';
-import ReplyIcon from '@/material-icons/400-24px/reply.svg?react';
 import VisibilityOffIcon from '@/material-icons/400-24px/visibility_off.svg?react';
 import { blockAccount } from 'flavours/glitch/actions/accounts';
 import { blockDomain } from 'flavours/glitch/actions/domain_blocks';
@@ -14,7 +14,6 @@ import { closeModal } from 'flavours/glitch/actions/modal';
 import { apiRequest } from 'flavours/glitch/api';
 import { Button } from 'flavours/glitch/components/button';
 import { Icon } from 'flavours/glitch/components/icon';
-import { LoadingIndicator } from 'flavours/glitch/components/loading_indicator';
 import { NavigationFocusTarget } from 'flavours/glitch/components/navigation_focus_target';
 import { ShortNumber } from 'flavours/glitch/components/short_number';
 import { useAppDispatch } from 'flavours/glitch/store';
@@ -159,7 +158,7 @@ export const DomainBlockModal: React.FC<{
 
           <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
-              <Icon id='' icon={ReplyIcon} />
+              <Icon icon={StatusReplyIcon} />
             </div>
             <div>
               <FormattedMessage
@@ -171,7 +170,7 @@ export const DomainBlockModal: React.FC<{
 
           <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
-              <Icon id='' icon={HistoryIcon} />
+              <Icon icon={HistoryIcon} />
             </div>
             <div>
               <FormattedMessage
@@ -185,7 +184,7 @@ export const DomainBlockModal: React.FC<{
 
       <div className='safety-action-modal__bottom'>
         <div className='safety-action-modal__actions'>
-          <Button onClick={handleSecondaryClick} secondary>
+          <Button onClick={handleSecondaryClick} color='destructive'>
             <FormattedMessage
               id='domain_block_modal.block_account_instead'
               defaultMessage='Block @{name} instead'
@@ -195,28 +194,30 @@ export const DomainBlockModal: React.FC<{
 
           <div className='spacer' />
 
-          <button onClick={handleCancel} className='link-button' type='button'>
-            <FormattedMessage
-              id='confirmation_modal.cancel'
-              defaultMessage='Cancel'
-            />
-          </button>
+          <div className='safety-action-modal__button-group'>
+            <Button onClick={handleCancel}>
+              <FormattedMessage
+                id='confirmation_modal.cancel'
+                defaultMessage='Cancel'
+              />
+            </Button>
 
-          <Button onClick={handleClick} dangerous aria-busy={loading}>
-            {loading ? (
-              <LoadingIndicator />
-            ) : (
+            <Button
+              onClick={handleClick}
+              variant='solid'
+              color='destructive'
+              loading={loading}
+            >
               <FormattedMessage
                 id='domain_block_modal.block'
                 defaultMessage='Block server'
               />
-            )}
-          </Button>
+            </Button>
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-// eslint-disable-next-line import/no-default-export
 export default DomainBlockModal;

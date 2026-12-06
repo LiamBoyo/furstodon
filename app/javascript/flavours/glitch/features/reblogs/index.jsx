@@ -5,24 +5,23 @@ import { defineMessages, FormattedMessage } from 'react-intl';
 import { Helmet } from '@unhead/react/helmet';
 
 import ImmutablePropTypes from 'react-immutable-proptypes';
-import ImmutablePureComponent from 'react-immutable-pure-component';
+import { ImmutablePureComponent } from 'react-immutable-pure-component';
 import { connect } from 'react-redux';
 
 import { debounce } from 'lodash';
 
-import RefreshIcon from '@/material-icons/400-24px/refresh.svg?react';
 import RepeatIcon from '@/material-icons/400-24px/repeat.svg?react';
-import { Account } from 'flavours/glitch/components/account';
-import { Icon }  from 'flavours/glitch/components/icon';
+import { fetchReblogs, expandReblogs } from '@/flavours/glitch/actions/interactions';
+import { Account } from '@/flavours/glitch/components/account';
+import { Column } from '@/flavours/glitch/components/column';
 import { injectIntl } from '@/flavours/glitch/components/intl';
-
-import { fetchReblogs, expandReblogs } from '../../actions/interactions';
-import ColumnHeader from '../../components/column_header';
-import { LoadingIndicator } from '../../components/loading_indicator';
-import ScrollableList from '../../components/scrollable_list';
-import Column from '../ui/components/column';
+import { LoadingIndicator } from '@/flavours/glitch/components/loading_indicator';
+import ScrollableList from '@/flavours/glitch/components/scrollable_list';
+import { ColumnHeader, ColumnHeaderButton } from '@/flavours/glitch/components/column_header';
+import { ArrowClockwiseIcon } from '@phosphor-icons/react';
 
 const messages = defineMessages({
+  title: { id: 'status.boosts_title', defaultMessage: 'Post Boosts' },
   heading: { id: 'column.reblogged_by', defaultMessage: 'Boosted by' },
   refresh: { id: 'refresh', defaultMessage: 'Refresh' },
 });
@@ -51,14 +50,6 @@ class Reblogs extends ImmutablePureComponent {
     }
   }
 
-  handleHeaderClick = () => {
-    this.column.scrollTop();
-  };
-
-  setRef = c => {
-    this.column = c;
-  };
-
   handleRefresh = () => {
     this.props.dispatch(fetchReblogs(this.props.params.statusId));
   };
@@ -81,17 +72,15 @@ class Reblogs extends ImmutablePureComponent {
     const emptyMessage = <FormattedMessage id='status.reblogs.empty' defaultMessage='No one has boosted this post yet. When someone does, they will show up here.' />;
 
     return (
-      <Column ref={this.setRef}>
+      <Column bindToDocument={!multiColumn}>
         <ColumnHeader
-          icon='retweet'
-          iconComponent={RepeatIcon}
-          title={intl.formatMessage(messages.heading)}
-          onClick={this.handleHeaderClick}
-          showBackButton
-          multiColumn={multiColumn}
-          extraButton={(
-            <button type='button' className='column-header__button' title={intl.formatMessage(messages.refresh)} aria-label={intl.formatMessage(messages.refresh)} onClick={this.handleRefresh}><Icon id='refresh' icon={RefreshIcon} /></button>
-          )}
+          withBackButton
+          title={intl.formatMessage(messages.title)}
+          extraButtons={
+            <ColumnHeaderButton icon={ArrowClockwiseIcon} onClick={this.handleRefresh}>
+              {intl.formatMessage(messages.refresh)}
+            </ColumnHeaderButton>
+          }
         />
 
         <ScrollableList
@@ -103,7 +92,7 @@ class Reblogs extends ImmutablePureComponent {
           bindToDocument={!multiColumn}
         >
           {accountIds.map(id =>
-            <Account key={id} id={id} />,
+            <Account key={id} id={id} reference='status' />,
           )}
         </ScrollableList>
 
