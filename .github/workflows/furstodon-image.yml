@@ -12,6 +12,7 @@ on:
     branches:
       - main
       - upgrade-5.0
+      - events
   workflow_dispatch:
 
 permissions:
