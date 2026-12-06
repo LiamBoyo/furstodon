@@ -2,6 +2,15 @@
 hu:
   activerecord:
     attributes:
+      local_event:
+        description: Leírás
+        ends_at: Vége
+        location: Helyszín
+        slug: Cím (URL)
+        starts_at: Kezdés
+        title: Cím
+        url: Link
+        visibility: Láthatóság
       poll:
         expires_at: Határidő
         options: Lehetőségek
@@ -51,6 +60,11 @@ hu:
             account_id:
               taken: már szerepel a listán
           must_be_following: követett fióknak kell lennie
+        local_event:
+          attributes:
+            ends_at:
+              before_start: nem lehet a kezdés előtt
+          upcoming_limit_reached: Legfeljebb %{count} közelgő eseményed lehet
         status:
           attributes:
             reblog:

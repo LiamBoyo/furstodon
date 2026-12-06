@@ -113,6 +113,17 @@ hu:
       enable_unconfirmed: Megerősítő e-mail engedélyezése
       enabled: Bekapcsolva
       enabled_msg: "%{username} fiókja befagyasztása sikeresen visszavonva"
+      event_creation_block:
+        block: Események létrehozásának tiltása
+        blocked_by: (%{name} által)
+        blocked_msg: Ez a fiók mostantól nem hozhat létre eseményt.
+        blocked_since: 'Eseménylétrehozás tiltva ekkortól: %{date}'
+        hint: A tiltott fiók nem hozhat létre új eseményt. A meglévő eseményei változatlanok maradnak.
+        reason: Indoklás (csak a moderátorok látják)
+        title: Események
+        unblock: Eseménylétrehozás engedélyezése
+        unblocked_msg: Ez a fiók ismét létrehozhat eseményt.
+        view_events: A fiók eseményei
       follow_recommendations:
         allowed: Engedélyezve
         suppress: Követési ajánlatok elnémítása
@@ -229,6 +240,7 @@ hu:
         approve_appeal: Fellebbezés jóváhagyása
         approve_user: Felhasználó Jóváhagyása
         assigned_to_self_report: Jelentés hozzárendelése
+        block_event_creation_account: Eseménylétrehozás tiltása
         change_email_user: Felhasználó e-mail-címének módosítása
         change_role_user: Felhasználó szerepkörének módosítása
         confirm_user: Felhasználó megerősítése
@@ -254,6 +266,7 @@ hu:
         destroy_email_domain_block: E-mail-domain-tiltás törlése
         destroy_instance: Domain végleges törlése
         destroy_ip_block: IP szabály törlése
+        destroy_local_event: Esemény törlése
         destroy_relay: Továbbító törlése
         destroy_status: Bejegyzés törlése
         destroy_unavailable_domain: Elérhetetlen domain törlése
@@ -266,6 +279,7 @@ hu:
         enable_custom_emoji: Egyéni emodzsi engedélyezése
         enable_relay: Továbbító engedélyezése
         enable_user: Felhasználó engedélyezése
+        hide_local_event: Esemény elrejtése
         memorialize_account: Fiók emlékké nyilvánítása
         promote_user: Felhasználó előléptetése
         publish_terms_of_service: Felhasználási feltételek közzététele
@@ -281,6 +295,8 @@ hu:
         suspend_account: Fiók felfüggesztése
         unassigned_report: Jelentés hozzárendelésének megszüntetése
         unblock_email_account: E-mail-cím tiltásának feloldása
+        unblock_event_creation_account: Eseménylétrehozás engedélyezése
+        unhide_local_event: Esemény láthatóvá tétele
         unsensitive_account: A fiókodban minden média kényesként jelölésének törlése
         unsilence_account: Fiók némításának feloldása
         unsuspend_account: Fiók felfüggesztésének feloldása
@@ -298,6 +314,7 @@ hu:
         approve_appeal_html: "%{name} jóváhagyott egy fellebbezést %{target} moderátori döntéséről"
         approve_user_html: "%{name} jóváhagyta %{target} regisztrációját"
         assigned_to_self_report_html: "%{name} a %{target} bejelentést magához rendelte"
+        block_event_creation_account_html: "%{name} megtiltotta %{target} számára az események létrehozását"
         change_email_user_html: "%{name} megváltoztatta %{target} felhasználó e-mail-címét"
         change_role_user_html: "%{name} módosította %{target} szerepkörét"
         confirm_user_html: "%{name} megerősítette %{target} e-mail-címét"
@@ -325,6 +342,7 @@ hu:
         destroy_email_domain_block_html: "%{name} engedélyezte a(z) %{target} e-mail-domaint"
         destroy_instance_html: "%{name} véglegesen törölte a(z) %{target} domaint"
         destroy_ip_block_html: "%{name} törölte a(z) %{target} IP-címre vonatkozó szabályt"
+        destroy_local_event_html: "%{name} törölte a(z) %{target} eseményt"
         destroy_moderation_subscription_html: "%{name} törölte a moderációs feliratkozást: %{target}"
         destroy_relay_html: "%{name} törölte az átirányítót: %{target}"
         destroy_status_html: "%{name} eltávolította %{target} felhasználó bejegyzését"
@@ -338,6 +356,7 @@ hu:
         enable_custom_emoji_html: "%{name} engedélyezte az emodzsit: %{target}"
         enable_relay_html: "%{name} engedélyezte az átirányítót: %{target}"
         enable_user_html: "%{name} engedélyezte %{target} felhasználó bejelentkezését"
+        hide_local_event_html: "%{name} elrejtette a(z) %{target} eseményt"
         listable_tag_html: javasolható
         memorialize_account_html: "%{name} emléket állított %{target} felhasználónak"
         not_listable_tag_html: nem lesz javasolva
@@ -358,6 +377,8 @@ hu:
         trendable_tag_html: megjelenhet a trendek alatt
         unassigned_report_html: "%{name} törölte a %{target} bejelentés hozzárendelését"
         unblock_email_account_html: "%{name} feloldotta a(z) %{target} e-mail-cím tiltását"
+        unblock_event_creation_account_html: "%{name} ismét engedélyezte %{target} számára az események létrehozását"
+        unhide_local_event_html: "%{name} ismét láthatóvá tette a(z) %{target} eseményt"
         unsensitive_account_html: "%{name} levette a kényesnek jelölést %{target} médiatartalmáról"
         unsilence_account_html: "%{name} feloldotta a némítást %{target} felhasználói fiókján"
         unsuspend_account_html: "%{name} feloldotta %{target} felhasználói fiókjának felfüggesztését"
@@ -807,6 +828,40 @@ hu:
       reset: Visszaállítás
       search: Keresés
       title: IP szabály
+    local_events:
+      created_at: Létrehozva
+      delete: Törlés
+      delete_confirm: Véglegesen törlöd ezt az eseményt? Ez nem vonható vissza.
+      description: Leírás
+      destroyed_msg: Az esemény törölve.
+      ends_at: Vége
+      event_title: Cím
+      filter:
+        all: Összes
+        hidden: Rejtett
+        past: Elmúlt
+        title: Megjelenítés
+        upcoming: Közelgő
+      going: Részt vesz
+      hidden: Rejtett
+      hidden_msg: Az esemény elrejtve.
+      hide: Elrejtés
+      interested: Érdeklődik
+      invited: Meghívott fiókok
+      location: Helyszín
+      open: Eseményoldal megnyitása
+      organizer: Szervező
+      participants: Érdeklődik vagy részt vesz
+      slug: Cím (URL)
+      starts_at: Kezdés
+      title: Események
+      unhidden_msg: Az esemény ismét látható.
+      unhide: Láthatóvá tétel
+      url: Link
+      visibilities:
+        private: Zárt (csak meghívottak)
+        public: Nyilvános
+      visibility: Láthatóság
     moderation_subscriptions:
       add_new: Feliratkozás hozzáadása
       advisory_action: 'Művelet: %{action}'
