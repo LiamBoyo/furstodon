@@ -24,6 +24,10 @@ module Account::Associations
         has_many :favourites
         has_many :featured_tags, -> { includes(:tag) }
         has_many :list_accounts
+        # Furstodon: local events
+        has_many :local_events
+        has_many :local_event_participations
+        has_many :local_event_invitations
         has_many :instance_moderation_notes
         has_many :media_attachments
         has_many :mentions
@@ -44,6 +48,7 @@ module Account::Associations
 
         has_one :deletion_request, class_name: 'AccountDeletionRequest'
         has_one :follow_recommendation_suppression
+        has_one :local_event_creation_block
         has_one :notification_policy
         has_one :statuses_cleanup_policy, class_name: 'AccountStatusesCleanupPolicy'
         has_one :user
