@@ -13,7 +13,7 @@ module Admin
         if @account.badge_level != level
           # Skip validations on purpose, so an unrelated invalid field on an
           # old account cannot block changing the badge.
-          @account.update_attribute(:badge_level, level) # rubocop:disable Rails/SkipsModelValidations
+          @account.update_attribute(:badge_level, level)
           log_action :update_badge, @account
         end
 
