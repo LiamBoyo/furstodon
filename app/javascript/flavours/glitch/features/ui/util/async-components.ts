@@ -73,6 +73,19 @@ export function FriendFinder() {
   return import('../../friend_finder');
 }
 
+// Furstodon: local events
+export function LocalEvents() {
+  return import('../../local_events');
+}
+
+export function LocalEventDetail() {
+  return import('../../local_events/detail');
+}
+
+export function LocalEventEditor() {
+  return import('../../local_events/editor');
+}
+
 export function AccountTimeline() {
   return import('../../account_timeline');
 }
