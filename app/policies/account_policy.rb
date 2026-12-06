@@ -66,6 +66,11 @@ class AccountPolicy < ApplicationPolicy
     role.can?(:manage_users) && record.local? && !record.instance_actor?
   end
 
+  # Furstodon: bar a local account from creating local events
+  def manage_event_creation_block?
+    role.can?(:manage_users) && record.local? && !record.instance_actor?
+  end
+
   def review?
     role.can?(:manage_taxonomies)
   end

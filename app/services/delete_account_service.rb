@@ -19,6 +19,9 @@ class DeleteAccountService < BaseService
     featured_tags
     follow_requests
     list_accounts
+    local_event_invitations
+    local_event_participations
+    local_events
     migrations
     mute_relationships
     muted_by_relationships
@@ -47,6 +50,8 @@ class DeleteAccountService < BaseService
     featured_tags
     follow_requests
     list_accounts
+    local_event_invitations
+    local_event_participations
     migrations
     mute_relationships
     muted_by_relationships

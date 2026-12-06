@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -789,6 +789,55 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_000001) do
     t.string "title", default: "", null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["account_id"], name: "index_lists_on_account_id"
+  end
+
+  create_table "local_event_creation_blocks", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "created_by_account_id"
+    t.text "reason", default: "", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_local_event_creation_blocks_on_account_id", unique: true
+    t.index ["created_by_account_id"], name: "index_local_event_creation_blocks_on_created_by_account_id"
+  end
+
+  create_table "local_event_invitations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "invited_by_account_id"
+    t.bigint "local_event_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_local_event_invitations_on_account_id"
+    t.index ["invited_by_account_id"], name: "index_local_event_invitations_on_invited_by_account_id"
+    t.index ["local_event_id", "account_id"], name: "index_local_event_invitations_on_event_and_account", unique: true
+  end
+
+  create_table "local_event_participations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "local_event_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_local_event_participations_on_account_id"
+    t.index ["local_event_id", "account_id"], name: "index_local_event_participations_on_event_and_account", unique: true
+  end
+
+  create_table "local_events", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.text "description", default: "", null: false
+    t.datetime "ends_at"
+    t.datetime "hidden_at"
+    t.string "location", default: "", null: false
+    t.string "slug", null: false
+    t.datetime "starts_at", null: false
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.string "url"
+    t.integer "visibility", default: 0, null: false
+    t.index ["account_id"], name: "index_local_events_on_account_id"
+    t.index ["slug"], name: "index_local_events_on_slug", unique: true
+    t.index ["starts_at"], name: "index_local_events_on_starts_at_public", where: "((visibility = 0) AND (hidden_at IS NULL))"
   end
 
   create_table "login_activities", force: :cascade do |t|
@@ -1660,6 +1709,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_000001) do
   add_foreign_key "list_accounts", "follows", on_delete: :cascade
   add_foreign_key "list_accounts", "lists", on_delete: :cascade
   add_foreign_key "lists", "accounts", on_delete: :cascade
+  add_foreign_key "local_event_creation_blocks", "accounts", column: "created_by_account_id", on_delete: :nullify
+  add_foreign_key "local_event_creation_blocks", "accounts", on_delete: :cascade
+  add_foreign_key "local_event_invitations", "accounts", column: "invited_by_account_id", on_delete: :nullify
+  add_foreign_key "local_event_invitations", "accounts", on_delete: :cascade
+  add_foreign_key "local_event_invitations", "local_events", on_delete: :cascade
+  add_foreign_key "local_event_participations", "accounts", on_delete: :cascade
+  add_foreign_key "local_event_participations", "local_events", on_delete: :cascade
+  add_foreign_key "local_events", "accounts", on_delete: :cascade
   add_foreign_key "login_activities", "users", on_delete: :cascade
   add_foreign_key "markers", "users", on_delete: :cascade
   add_foreign_key "media_attachments", "accounts", name: "fk_96dd81e81b", on_delete: :nullify

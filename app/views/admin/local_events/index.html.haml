@@ -1,0 +1,40 @@
+- content_for :page_title do
+  = t('admin.local_events.title')
+
+.filters
+  .filter-subset
+    %strong= t('admin.local_events.filter.title')
+    %ul
+      - Admin::LocalEventsController::FILTERS.each do |filter|
+        %li= filter_link_to t("admin.local_events.filter.#{filter}"), filter: filter == 'upcoming' ? nil : filter, page: nil
+
+%hr.spacer/
+
+- if @local_events.empty?
+  = nothing_here
+- else
+  .table-wrapper
+    %table.table
+      %thead
+        %tr
+          %th= t('admin.local_events.event_title')
+          %th= t('admin.local_events.organizer')
+          %th= t('admin.local_events.starts_at')
+          %th= t('admin.local_events.visibility')
+          %th= t('admin.local_events.participants')
+      %tbody
+        - @local_events.each do |local_event|
+          %tr
+            %td
+              = link_to local_event.title, admin_local_event_path(local_event.id)
+              - if local_event.hidden?
+                %span.information-badge
+                  = material_symbol('visibility_off')
+                  = t('admin.local_events.hidden')
+            %td= admin_account_link_to local_event.account
+            %td
+              %time.formatted{ datetime: local_event.starts_at.iso8601, title: l(local_event.starts_at) }= l(local_event.starts_at)
+            %td= t("admin.local_events.visibilities.#{local_event.visibility}")
+            %td= @counts[local_event.id].values.sum
+
+= paginate @local_events

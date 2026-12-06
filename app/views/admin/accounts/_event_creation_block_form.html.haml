@@ -1,0 +1,32 @@
+- if LocalEventsFeature.enabled_for?(current_user) && can?(:manage_event_creation_block, account)
+  %hr.spacer/
+
+  %h3= t('admin.accounts.event_creation_block.title')
+
+  - block = account.local_event_creation_block
+
+  - if block
+    %p
+      = t('admin.accounts.event_creation_block.blocked_since', date: l(block.created_at.to_date))
+      - if block.created_by_account
+        = t('admin.accounts.event_creation_block.blocked_by', name: block.created_by_account.username)
+    - if block.reason.present?
+      %p= block.reason
+
+    = link_to t('admin.accounts.event_creation_block.unblock'), admin_account_event_creation_block_path(account.id), method: :delete, class: 'button'
+  - else
+    %p.hint= t('admin.accounts.event_creation_block.hint')
+
+    = simple_form_for LocalEventCreationBlock.new, url: admin_account_event_creation_block_path(account.id), method: :post do |f|
+      .fields-group
+        = f.input :reason,
+                  as: :text,
+                  input_html: { rows: 2, maxlength: LocalEventCreationBlock::REASON_LENGTH_LIMIT },
+                  label: t('admin.accounts.event_creation_block.reason'),
+                  required: false,
+                  wrapper: :with_label
+
+      .actions
+        = f.button :button, t('admin.accounts.event_creation_block.block'), type: :submit, class: 'button button--destructive'
+
+  = link_to t('admin.accounts.event_creation_block.view_events'), admin_local_events_path(account_id: account.id, filter: 'all')

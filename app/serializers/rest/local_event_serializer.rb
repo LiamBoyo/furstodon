@@ -1,0 +1,57 @@
+# frozen_string_literal: true
+
+# Furstodon: REST representation of a local event. There is deliberately no
+# ActivityPub serializer for local events.
+#
+# Options:
+#   counts:         LocalEvent.participant_counts result, to avoid N+1 queries
+#   participations: { event id => status } for the current account
+class REST::LocalEventSerializer < ActiveModel::Serializer
+  attributes :id, :slug, :title, :description, :starts_at, :ends_at,
+             :location, :url, :visibility, :hidden, :ended,
+             :interested_count, :going_count, :participants_count,
+             :participation, :created_at, :updated_at
+
+  belongs_to :account, serializer: REST::AccountSerializer
+
+  def id
+    object.id.to_s
+  end
+
+  def hidden
+    object.hidden?
+  end
+
+  def ended
+    object.ended?
+  end
+
+  def interested_count
+    counts['interested']
+  end
+
+  def going_count
+    counts['going']
+  end
+
+  # What the "interested" figure on the card shows: interested + going
+  def participants_count
+    counts['interested'] + counts['going']
+  end
+
+  def participation
+    return nil if current_user.nil?
+
+    if instance_options.key?(:participations)
+      instance_options[:participations][object.id]
+    else
+      object.participations.find_by(account_id: current_user.account_id)&.status
+    end
+  end
+
+  private
+
+  def counts
+    @counts ||= instance_options.dig(:counts, object.id) || LocalEvent.participant_counts([object])[object.id]
+  end
+end
