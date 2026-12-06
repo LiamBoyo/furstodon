@@ -26,6 +26,9 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   attribute :invalid_handle, if: :invalid_handle?
 
+  # Furstodon: local verification badge (REST API only, not federated)
+  attribute :badge_level
+
   class AccountDecorator < SimpleDelegator
     def self.model_name
       Account.model_name
@@ -132,6 +135,10 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   def indexable
     object.unavailable? ? false : object.indexable
+  end
+
+  def badge_level
+    object.unavailable? ? 'unverified' : object.badge_level
   end
 
   def moved_to_account

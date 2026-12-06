@@ -5,6 +5,14 @@ require 'rails_helper'
 RSpec.describe ActivityPub::ActorSerializer do
   subject { serialized_record_json(record, described_class, adapter: ActivityPub::Adapter) }
 
+  describe 'verification badge' do
+    let(:record) { Fabricate :account, badge_level: :user }
+
+    it 'does not federate the local badge level' do
+      expect(subject.to_json).to_not include('badge')
+    end
+  end
+
   describe '#type' do
     context 'with the instance actor' do
       let(:record) { Account.find(Account::INSTANCE_ACTOR_ID) }

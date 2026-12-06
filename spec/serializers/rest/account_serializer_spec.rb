@@ -26,6 +26,22 @@ RSpec.describe REST::AccountSerializer do
     end
   end
 
+  context 'when the account has a verification badge' do
+    before { account.update!(badge_level: :organization) }
+
+    it 'exposes the badge level' do
+      expect(subject['badge_level']).to eq 'organization'
+    end
+
+    context 'when the account is suspended' do
+      before { account.suspend! }
+
+      it 'hides the badge' do
+        expect(subject['badge_level']).to eq 'unverified'
+      end
+    end
+  end
+
   context 'when the account has a highlighted role' do
     let(:role) { Fabricate(:user_role, name: 'Role', highlighted: true) }
 

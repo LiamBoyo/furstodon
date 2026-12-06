@@ -164,6 +164,7 @@ namespace :admin do
     resource :change_email, only: [:show, :update]
     resource :reset, only: [:create]
     resource :action, only: [:new, :create], controller: 'account_actions'
+    resource :badge, only: [:update], controller: 'account_badges'
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

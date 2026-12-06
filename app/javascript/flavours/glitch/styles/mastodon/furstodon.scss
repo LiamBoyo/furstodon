@@ -1,0 +1,19 @@
+// Furstodon-specific styles. Kept in a separate file so upstream merges
+// of components.scss do not conflict.
+
+.verified-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  margin-inline-start: 4px;
+  font-size: 1.1em;
+  line-height: 1;
+
+  &--user {
+    color: #1d9bf0; // blue
+  }
+
+  &--organization {
+    color: #e8b100; // yellow
+  }
+}

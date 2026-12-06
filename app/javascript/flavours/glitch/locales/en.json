@@ -3,6 +3,8 @@
   "account.disclaimer_full": "Information below may reflect the user's profile incompletely.",
   "account.follows": "Follows",
   "account.suspended_disclaimer_full": "This user has been suspended by a moderator.",
+  "account.verified_badge.organization": "Verified organization",
+  "account.verified_badge.user": "Verified user",
   "account.view_full_profile": "View full profile",
   "boost_modal.missing_description": "This toot contains some media without description",
   "column.favourited_by": "Favourited by",

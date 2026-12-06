@@ -1,4 +1,6 @@
 {
+  "account.verified_badge.organization": "Hitelesített szervezet",
+  "account.verified_badge.user": "Hitelesített felhasználó",
   "settings.content_warnings": "Content warnings",
   "settings.preferences": "Preferences"
 }

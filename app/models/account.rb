@@ -15,6 +15,7 @@
 #  avatar_remote_url             :string
 #  avatar_storage_schema_version :integer
 #  avatar_updated_at             :datetime
+#  badge_level                   :integer          default("unverified"), not null
 #  collections_url               :string
 #  discoverable                  :boolean
 #  display_name                  :string           default(""), not null
@@ -115,6 +116,10 @@ class Account < ApplicationRecord
   enum :protocol, { ostatus: 0, activitypub: 1 }
   enum :suspension_origin, { local: 0, remote: 1 }, prefix: true
   enum :id_scheme, { username_ap_id: 0, numeric_ap_id: 1 }
+
+  # Furstodon: local-only verification badge. Exposed through the REST API only,
+  # never through ActivityPub serializers, so it does not federate.
+  enum :badge_level, { unverified: 0, user: 1, organization: 2 }, prefix: :badge
 
   validates :username, presence: true
   validates_with UniqueUsernameValidator, if: -> { will_save_change_to_username? }
