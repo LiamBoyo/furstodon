@@ -23,9 +23,9 @@ module LocalEventsApiConcern
 
     if current_account
       options[:participations] = LocalEventParticipation
-                                 .where(account_id: current_account.id, local_event_id: events.map(&:id))
-                                 .pluck(:local_event_id, :status)
-                                 .to_h
+        .where(account_id: current_account.id, local_event_id: events.map(&:id))
+        .pluck(:local_event_id, :status)
+        .to_h
     end
 
     options

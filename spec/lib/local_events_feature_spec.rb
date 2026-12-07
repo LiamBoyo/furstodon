@@ -8,8 +8,8 @@ RSpec.describe LocalEventsFeature do
   let(:moderator) { Fabricate(:moderator_user) }
   let(:user) { Fabricate(:user) }
 
-  def with_mode(value, &)
-    ClimateControl.modify(FURSTODON_EVENTS_ENABLED: value, &)
+  def with_mode(value, &block)
+    ClimateControl.modify(FURSTODON_EVENTS_ENABLED: value, &block)
   end
 
   describe '.mode' do

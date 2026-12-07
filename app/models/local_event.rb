@@ -118,7 +118,7 @@ class LocalEvent < ApplicationRecord
     self.slug = if taken.exclude?(base)
                   base
                 else
-                  suffix = (2..taken.size + 2).find { |n| taken.exclude?("#{base}-#{n}") }
+                  suffix = (2..(taken.size + 2)).find { |n| taken.exclude?("#{base}-#{n}") }
                   "#{base}-#{suffix}"
                 end
   end

@@ -18,11 +18,11 @@ class Api::V1::LocalEvents::ParticipantsController < Api::BaseController
     authorize @local_event, :participants?
 
     participations = @local_event.participations
-                                 .joins(:account)
-                                 .merge(Account.without_suspended)
-                                 .includes(:account)
-                                 .order(created_at: :asc, id: :asc)
-                                 .limit(LIMIT)
+      .joins(:account)
+      .merge(Account.without_suspended)
+      .includes(:account)
+      .order(created_at: :asc, id: :asc)
+      .limit(LIMIT)
 
     render json: participations.map { |participation| serialized_participant(participation) }
   end
