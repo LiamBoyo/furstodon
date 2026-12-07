@@ -202,6 +202,7 @@ namespace :admin do
     resource :badge, only: [:update], controller: 'account_badges'
     resource :profile, only: [:update], controller: 'account_profiles'
     resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
+    resource :name_tag, only: [:destroy], controller: 'account_name_tags'
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

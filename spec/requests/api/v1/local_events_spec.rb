@@ -312,4 +312,36 @@ RSpec.describe 'Api::V1::LocalEvents' do
       end
     end
   end
+
+  describe 'name tag fields' do
+    let(:event) { Fabricate(:local_event, account: organizer, short_tag: 'MFF') }
+
+    context 'when name tags are enabled' do
+      include_context 'with name tags enabled'
+
+      it 'gives the tag text and whether the current account shows it' do
+        get "/api/v1/local_events/#{event.slug}", headers: headers
+        expect(response.parsed_body).to include('name_tag_text' => 'MFF', 'in_my_name_tag' => false)
+
+        user.account.set_event_name_tag!(event)
+
+        get "/api/v1/local_events/#{event.slug}", headers: headers
+        expect(response.parsed_body).to include('in_my_name_tag' => true)
+      end
+
+      it 'gives no text for a private event without a short tag' do
+        private_event = Fabricate(:local_event, account: user.account, title: 'Secret', visibility: 'private')
+
+        get "/api/v1/local_events/#{private_event.slug}", headers: headers
+
+        expect(response.parsed_body).to include('name_tag_text' => nil)
+      end
+    end
+
+    it 'leaves the fields out when name tags are off' do
+      get "/api/v1/local_events/#{event.slug}", headers: headers
+
+      expect(response.parsed_body).to_not have_key('name_tag_text')
+    end
+  end
 end

@@ -20,6 +20,7 @@ import { FollowsYouBadge } from '../badge';
 import { CopyButton } from '../copy_button';
 import { DisplayName } from '../display_name';
 import { Icon } from '../icon';
+import { NameTag } from '../name_tag';
 import { NavigationFocusTarget } from '../navigation_focus_target';
 import { Popover } from '../popover';
 import { VerifiedBadge } from '../verified_badge';
@@ -63,6 +64,7 @@ export const AccountName: FC<{ accountId: string }> = ({ accountId }) => {
         <NavigationFocusTarget as='h1'>
           <DisplayName account={account} variant='simple' />
           <VerifiedBadge level={account.badge_level} />
+          <NameTag tag={account.name_tag} asLink />
         </NavigationFocusTarget>
         {relationship?.followed_by && <FollowsYouBadge />}
       </div>

@@ -71,6 +71,11 @@ class AccountPolicy < ApplicationPolicy
     role.can?(:manage_users) && record.local? && !record.instance_actor? && role.overrides?(record.user_role)
   end
 
+  # Furstodon: remove the local name tag of a local account
+  def remove_name_tag?
+    role.can?(:manage_users) && record.local?
+  end
+
   # Furstodon: bar a local account from creating local events
   def manage_event_creation_block?
     role.can?(:manage_users) && record.local? && !record.instance_actor?

@@ -55,3 +55,20 @@ describe('AccountName verification badge', () => {
     expect(container.querySelector('.verified-badge')).toBeNull();
   });
 });
+
+describe('AccountName name tag', () => {
+  it('shows an event tag as a real link in the profile heading', () => {
+    mockAccount = createAccountFromServerJSON({
+      ...accountFactoryAPI({ id: '1', display_name: 'Alice', acct: 'alice' }),
+      name_tag: { text: 'MFF', event_slug: 'mff' },
+    });
+    render(<AccountName accountId='1' />);
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    const link = screen.getByRole('link', { name: '🔜 MFF' });
+
+    expect(heading.contains(link)).toBe(true);
+    expect(link.tagName).toBe('A');
+    expect(link.getAttribute('href')).toBe('/events/mff');
+  });
+});

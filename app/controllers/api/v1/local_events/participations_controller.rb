@@ -31,7 +31,11 @@ class Api::V1::LocalEvents::ParticipationsController < Api::BaseController
   def destroy
     authorize @local_event, :show?
 
-    @local_event.participations.where(account: current_account).delete_all
+    LocalEvent.transaction do
+      @local_event.participations.where(account: current_account).delete_all
+      # A name tag taken from the event needs the mark
+      Account.clear_event_name_tags(@local_event.id, account_ids: [current_account.id])
+    end
 
     render_local_event(@local_event)
   end

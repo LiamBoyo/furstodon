@@ -39,6 +39,9 @@
 #  last_webfingered_at           :datetime
 #  locked                        :boolean          default(FALSE), not null
 #  memorial                      :boolean          default(FALSE), not null
+#  name_tag_event_slug           :string
+#  name_tag_expires_at           :datetime
+#  name_tag_text                 :string
 #  note                          :text             default(""), not null
 #  outbox_url                    :string           default(""), not null
 #  protocol                      :integer          default("ostatus"), not null
@@ -62,6 +65,7 @@
 #  created_at                    :datetime         not null
 #  updated_at                    :datetime         not null
 #  moved_to_account_id           :bigint(8)
+#  name_tag_local_event_id       :bigint(8)
 #
 
 class Account < ApplicationRecord
@@ -110,6 +114,7 @@ class Account < ApplicationRecord
   include Account::Interactions
   include Account::Mappings
   include Account::Merging
+  include Account::NameTag # Furstodon
   include Account::Search
   include Account::Sensitizes
   include Account::Silences

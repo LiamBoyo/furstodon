@@ -44,6 +44,7 @@ class Api::V1::LocalEvents::InvitationsController < Api::BaseController
       @local_event.invitations.where(account_id: params[:account_id]).delete_all
       # Without the invitation the account can no longer see the event
       @local_event.participations.where(account_id: params[:account_id]).delete_all
+      Account.clear_event_name_tags(@local_event.id, account_ids: [params[:account_id]])
     end
 
     render_empty

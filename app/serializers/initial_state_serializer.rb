@@ -67,6 +67,8 @@ class InitialStateSerializer < ActiveModel::Serializer
 
     # Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED)
     store[:furstodon_events] = LocalEventsFeature.enabled_for?(object.current_account&.user)
+    # Furstodon: whether this user may set a name tag (FURSTODON_NAME_TAGS_ENABLED)
+    store[:furstodon_name_tags] = NameTagsFeature.settable_by?(object.current_account&.user)
 
     store
   end

@@ -69,5 +69,16 @@ RSpec.describe 'Api::V1::LocalEvents::Invitations' do
       expect(event.participations.reload).to be_empty
       expect(LocalEventPolicy.new(friend, event.reload)).to_not be_show
     end
+
+    it 'removes a name tag the account took from the event' do
+      event.update!(short_tag: 'Party')
+      Fabricate(:local_event_invitation, local_event: event, account: friend)
+      Fabricate(:local_event_participation, local_event: event, account: friend)
+      friend.set_event_name_tag!(event)
+
+      delete "/api/v1/local_events/#{event.slug}/invitations/#{friend.id}", headers: headers
+
+      expect(friend.reload.name_tag_text).to be_nil
+    end
   end
 end

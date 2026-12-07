@@ -29,6 +29,11 @@ class REST::AccountSerializer < ActiveModel::Serializer
   # Furstodon: local verification badge (REST API only, not federated)
   attribute :badge_level
 
+  # Furstodon: local name tag (REST API only, not federated). Read from columns
+  # on the account row, so it costs no query. Must not depend on the reader:
+  # the same JSON goes to everyone (e.g. in streaming payloads).
+  attribute :name_tag, if: :show_name_tag?
+
   class AccountDecorator < SimpleDelegator
     def self.model_name
       Account.model_name
@@ -139,6 +144,18 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   def badge_level
     object.unavailable? ? 'unverified' : object.badge_level
+  end
+
+  def name_tag
+    {
+      text: object.name_tag_text,
+      # Only link to the event where everyone can open the events pages
+      event_slug: LocalEventsFeature.mode == 'true' ? object.name_tag_event_slug : nil,
+    }
+  end
+
+  def show_name_tag?
+    NameTagsFeature.enabled? && object.local? && !object.unavailable? && object.name_tag_active?
   end
 
   def moved_to_account
