@@ -1,0 +1,17 @@
+-# Furstodon: old and new values of an admin edit of a display name or bio
+.log-entry__profile-changes
+  - Admin::AccountProfilesController::EDITABLE_ATTRIBUTES.each do |attribute|
+    - old_value, new_value = action_log.recorded_changes[attribute]
+    - next if old_value.nil? && new_value.nil?
+
+    %details
+      %summary= t("admin.accounts.profile_edit.#{attribute}")
+      %dl
+        %dt= t('admin.accounts.profile_edit.old_value')
+        %dd= old_value.presence || '—'
+        %dt= t('admin.accounts.profile_edit.new_value')
+        %dd= new_value.presence || '—'
+  - if action_log.recorded_changes['reason'].present?
+    %p
+      = t('admin.accounts.profile_edit.reason_logged')
+      = action_log.recorded_changes['reason']

@@ -200,6 +200,7 @@ namespace :admin do
     # TODO: can be removed after 5.0.0
     resource :action, only: [:new, :create], controller: 'accounts/moderation_actions'
     resource :badge, only: [:update], controller: 'account_badges'
+    resource :profile, only: [:update], controller: 'account_profiles'
     resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
 
     resources :collections, only: [:index, :show], concerns: :batch

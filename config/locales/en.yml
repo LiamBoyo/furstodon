@@ -169,6 +169,17 @@ en:
       previous_strikes_description_html:
         one: This account has <strong>one</strong> strike.
         other: This account has <strong>%{count}</strong> strikes.
+      profile_edit:
+        display_name: Display name
+        hint: Changes are saved as if the user had made them and are sent to other servers. They are recorded in the audit log with the old and new values.
+        new_value: New
+        note: Bio
+        old_value: Old
+        reason: Reason (only in the audit log)
+        reason_logged: 'Reason:'
+        title: Display name and bio
+        unchanged: Nothing was changed.
+        updated: Profile updated.
       promote: Promote
       protocol: Protocol
       public: Public
@@ -310,6 +321,7 @@ en:
         update_custom_emoji: Update Custom Emoji
         update_domain_block: Update Domain Block
         update_ip_block: Update IP rule
+        update_profile_account: Edit Profile of User
         update_report: Update Report
         update_status: Update Post
         update_tag: Update Hashtag
@@ -396,6 +408,7 @@ en:
         update_custom_emoji_html: "%{name} updated emoji %{target}"
         update_domain_block_html: "%{name} updated domain block for %{target}"
         update_ip_block_html: "%{name} changed rule for IP %{target}"
+        update_profile_account_html: "%{name} edited the profile of %{target}"
         update_report_html: "%{name} updated report %{target}"
         update_status_html: "%{name} updated post by %{target}"
         update_tag_html: "%{name} changed %{target} settings to: "

@@ -78,6 +78,7 @@ class Admin::ActionLogFilter
     unsuspend_account: { target_type: 'Account', action: 'unsuspend' }.freeze,
     update_announcement: { target_type: 'Announcement', action: 'update' }.freeze,
     update_badge_account: { target_type: 'Account', action: 'update_badge' }.freeze,
+    update_profile_account: { target_type: 'Account', action: 'update_profile' }.freeze,
     block_event_creation_account: { target_type: 'Account', action: 'block_event_creation' }.freeze,
     unblock_event_creation_account: { target_type: 'Account', action: 'unblock_event_creation' }.freeze,
     hide_local_event: { target_type: 'LocalEvent', action: 'hide' }.freeze,
