@@ -9,6 +9,8 @@
   "boost_modal.missing_description": "This toot contains some media without description",
   "column.favourited_by": "Favourited by",
   "column.reblogged_by": "Boosted by",
+  "commission.badge.closed": "Commissions: closed",
+  "commission.badge.open": "Commissions: open",
   "community.column_settings.allow_local_only": "Show local-only toots",
   "compose.change_federation": "Change federation settings",
   "compose.content-type.change": "Change advanced formatting options",

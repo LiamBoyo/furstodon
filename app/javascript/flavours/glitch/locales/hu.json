@@ -1,6 +1,8 @@
 {
   "account.verified_badge.organization": "Hitelesített szervezet",
   "account.verified_badge.user": "Hitelesített felhasználó",
+  "commission.badge.closed": "Commission: zárva",
+  "commission.badge.open": "Commission: nyitva",
   "friend_finder.cancel": "Mégse",
   "friend_finder.done": "{count} fiókot követtél.",
   "friend_finder.error": "Hiba történt. Kérjük, próbáld újra.",
