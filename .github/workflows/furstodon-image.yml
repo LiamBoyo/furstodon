@@ -15,6 +15,7 @@ on:
       - events
       - events-profile
       - name-tags
+      - commissions
   workflow_dispatch:
 
 permissions:
