@@ -104,7 +104,7 @@ class Api::V1::LocalEventsController < Api::BaseController
   end
 
   def local_event_params
-    params.permit(:title, :description, :starts_at, :ends_at, :location, :url, :visibility)
+    params.permit(:title, :short_tag, :description, :starts_at, :ends_at, :location, :url, :visibility)
   end
 
   def offset_param

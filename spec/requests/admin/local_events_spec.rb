@@ -26,6 +26,14 @@ RSpec.describe 'Admin Local Events' do
       expect(response.body).to include(event.slug)
     end
 
+    it 'shows the short name of an event' do
+      event.update!(short_tag: 'MFF')
+
+      get admin_local_event_path(event.id)
+
+      expect(response.body).to include('MFF')
+    end
+
     it 'links http(s) URLs of an event' do
       event.update!(url: 'https://example.com/meet')
 

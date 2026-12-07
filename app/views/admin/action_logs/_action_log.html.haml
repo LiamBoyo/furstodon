@@ -5,7 +5,9 @@
     .log-entry__content
       .log-entry__title
         = action_log_title(action_log)
-        - if action_log.recorded_changes.present?
+        - if action_log.recorded_changes_format == 'furstodon_profile_1.0'
+          = render 'admin/action_logs/profile_changes', action_log: action_log
+        - elsif action_log.recorded_changes.present?
           = t(chain_multiple_translations(action_log))
 
       - if action_log.moderation_subscription_id.present?

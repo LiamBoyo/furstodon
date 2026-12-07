@@ -169,6 +169,17 @@ hu:
       previous_strikes_description_html:
         one: Ehhez a fiókhoz <strong>egyszer</strong> róttak fel vétséget.
         other: Ehhez a fiókhoz <strong>%{count}</strong> esetben róttak fel vétséget.
+      profile_edit:
+        display_name: Megjelenített név
+        hint: A módosítás úgy mentődik, mintha a felhasználó végezte volna, és a többi szerverre is kimegy. A naplóba a régi és az új érték is bekerül.
+        new_value: Új
+        note: Bemutatkozás
+        old_value: Régi
+        reason: Indoklás (csak a naplóban látszik)
+        reason_logged: 'Indoklás:'
+        title: Megjelenített név és bemutatkozás
+        unchanged: Nem történt módosítás.
+        updated: Profil frissítve.
       promote: Előléptetés
       protocol: Protokoll
       public: Nyilvános
@@ -305,6 +316,7 @@ hu:
         update_custom_emoji: Egyéni emodzsi frissítése
         update_domain_block: Domain tiltás frissítése
         update_ip_block: IP-szabály frissítése
+        update_profile_account: Felhasználó profiljának szerkesztése
         update_report: Bejelentés frissítése
         update_status: Bejegyzés frissítése
         update_tag: Hashtag frissítése
@@ -388,6 +400,7 @@ hu:
         update_custom_emoji_html: "%{name} frissítette az emodzsit: %{target}"
         update_domain_block_html: "%{name} frissítette a %{target} domain tiltását"
         update_ip_block_html: "%{name} módosította a(z) %{target} IP-címre vonatkozó szabályt"
+        update_profile_account_html: "%{name} szerkesztette %{target} profilját"
         update_report_html: "%{name} frissítette a %{target} bejelentést"
         update_status_html: "%{name} frissítette %{target} felhasználó bejegyzését"
         update_tag_html: "%{name} erre változtatta a(z) %{target} beállításait: "
@@ -852,6 +865,7 @@ hu:
       open: Eseményoldal megnyitása
       organizer: Szervező
       participants: Érdeklődik vagy részt vesz
+      short_tag: Rövidített név
       slug: Cím (URL)
       starts_at: Kezdés
       title: Események

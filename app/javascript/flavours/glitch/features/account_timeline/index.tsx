@@ -20,6 +20,7 @@ import { LimitedAccountHint } from '@/flavours/glitch/components/limited_account
 import { LoadingIndicator } from '@/flavours/glitch/components/loading_indicator';
 import { RemoteHint } from '@/flavours/glitch/components/remote_hint';
 import StatusList from '@/flavours/glitch/components/status_list';
+import { ProfileEventsSection } from '@/flavours/glitch/features/local_events/components/profile_events_section';
 import { BundleColumnError } from '@/flavours/glitch/features/ui/components/bundle_column_error';
 import { useAccount } from '@/flavours/glitch/hooks/useAccount';
 import {
@@ -157,6 +158,7 @@ const Prepend: FC<{
       <AccountHeader accountId={accountId} hideTabs />
       <AccountFilters />
       <FeaturedTags accountId={accountId} />
+      <ProfileEventsSection accountId={accountId} />
       {me === accountId && <TagSuggestions />}
     </>
   );

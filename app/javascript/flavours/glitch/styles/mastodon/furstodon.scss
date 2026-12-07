@@ -219,6 +219,15 @@
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
+
+    // Title and short name side by side, the short name narrow
+    &__row--title {
+      grid-template-columns: minmax(0, 3fr) minmax(120px, 1fr);
+
+      @media screen and (width <= 480px) {
+        grid-template-columns: 1fr;
+      }
+    }
   }
 }
 
@@ -227,6 +236,20 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
+
+  // Furstodon: the event's short name, next to its title
+  &__short-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 4px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
 
   &__title {
     margin: 0;
@@ -371,5 +394,58 @@
     &:focus-visible {
       text-decoration: underline;
     }
+  }
+}
+
+// Furstodon: "Events" section on a local profile
+.profile-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 16px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+
+  &__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__name {
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__meta {
+    color: var(--color-text-secondary);
+    font-size: 14px;
   }
 }

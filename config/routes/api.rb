@@ -208,6 +208,7 @@ namespace :api, format: false do
         resources :featured_tags, only: :index
         resources :endorsements, only: :index
         resources :email_subscriptions, only: :create
+        resources :local_events, only: :index # Furstodon
       end
 
       resources :collections, only: [:index]
@@ -326,6 +327,12 @@ namespace :api, format: false do
           post :revoke
         end
       end
+    end
+
+    # Furstodon: local, non-federated events. The settings route comes first,
+    # so it is not taken for an event slug.
+    namespace :local_events do
+      resource :profile_settings, only: [:show, :update]
     end
 
     # Furstodon: local, non-federated events

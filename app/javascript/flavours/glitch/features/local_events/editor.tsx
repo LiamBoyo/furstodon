@@ -33,6 +33,9 @@ import {
 
 // Same limits as LocalEvent on the server
 const TITLE_MAX = 100;
+const SHORT_TAG_MAX = 12;
+// How a name tag looks; the prefix is added automatically
+const NAME_TAG_EXAMPLE = '\u{1F51C} MFF';
 const DESCRIPTION_MAX = 5000;
 const LOCATION_MAX = 255;
 const URL_MAX = 2048;
@@ -47,6 +50,15 @@ const messages = defineMessages({
     defaultMessage: 'Edit event',
   },
   title: { id: 'local_events.editor.title', defaultMessage: 'Title' },
+  shortTag: {
+    id: 'local_events.editor.short_tag',
+    defaultMessage: 'Short name (e.g. MFF)',
+  },
+  shortTagHint: {
+    id: 'local_events.editor.short_tag_hint',
+    defaultMessage:
+      'Recommended. Shown after people’s names in the clickable event tag, like {example}. Plain text, at most 12 characters.',
+  },
   description: {
     id: 'local_events.editor.description',
     defaultMessage: 'Description',
@@ -94,6 +106,7 @@ const messages = defineMessages({
 
 interface FormState {
   title: string;
+  shortTag: string;
   description: string;
   startsAt: string;
   endsAt: string;
@@ -104,6 +117,7 @@ interface FormState {
 
 const EMPTY_FORM: FormState = {
   title: '',
+  shortTag: '',
   description: '',
   startsAt: '',
   endsAt: '',
@@ -149,6 +163,7 @@ export const LocalEventEditor: React.FC<{ multiColumn?: boolean }> = ({
         } else {
           setForm({
             title: event.title,
+            shortTag: event.short_tag ?? '',
             description: event.description,
             startsAt: toDateTimeLocalValue(event.starts_at),
             endsAt: toDateTimeLocalValue(event.ends_at),
@@ -196,6 +211,8 @@ export const LocalEventEditor: React.FC<{ multiColumn?: boolean }> = ({
 
       const payload: ApiLocalEventPayload = {
         title: form.title.trim(),
+        // The server also normalizes whitespace and drops unsafe characters
+        short_tag: form.shortTag.trim() || null,
         description: form.description.trim(),
         starts_at: startsAt ?? '',
         ends_at: endsAt,
@@ -249,17 +266,37 @@ export const LocalEventEditor: React.FC<{ multiColumn?: boolean }> = ({
           {intl.formatMessage(messages.localOnly)}
         </p>
 
-        <label>
-          {intl.formatMessage(messages.title)}
-          <input
-            type='text'
-            name='title'
-            value={form.title}
-            onChange={handleChange}
-            maxLength={TITLE_MAX}
-            required
-          />
-        </label>
+        <div className='local-events__form__row local-events__form__row--title'>
+          <label>
+            {intl.formatMessage(messages.title)}
+            <input
+              type='text'
+              name='title'
+              value={form.title}
+              onChange={handleChange}
+              maxLength={TITLE_MAX}
+              required
+            />
+          </label>
+
+          <label>
+            {intl.formatMessage(messages.shortTag)}
+            <input
+              type='text'
+              name='shortTag'
+              value={form.shortTag}
+              onChange={handleChange}
+              maxLength={SHORT_TAG_MAX}
+              placeholder='MFF'
+              aria-describedby='local-event-short-tag-hint'
+            />
+          </label>
+        </div>
+        <p id='local-event-short-tag-hint' className='local-events__hint'>
+          {intl.formatMessage(messages.shortTagHint, {
+            example: NAME_TAG_EXAMPLE,
+          })}
+        </p>
 
         <label>
           {intl.formatMessage(messages.description)}
