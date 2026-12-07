@@ -231,4 +231,16 @@ RSpec.describe AccountPolicy do
       expect(subject).to_not permit(john, local_user)
     end
   end
+
+  permissions :remove_name_tag? do
+    it 'permits staff with manage_users on local accounts' do
+      expect(subject).to permit(admin, Fabricate(:user).account)
+      expect(subject).to permit(Fabricate(:moderator_user).account, Fabricate(:user).account)
+    end
+
+    it 'denies remote accounts and non-staff' do
+      expect(subject).to_not permit(admin, Fabricate(:account, domain: 'example.com'))
+      expect(subject).to_not permit(john, Fabricate(:user).account)
+    end
+  end
 end

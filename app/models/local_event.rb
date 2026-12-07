@@ -38,6 +38,8 @@ class LocalEvent < ApplicationRecord
   RESERVED_SLUGS = %w(new edit).freeze
   SLUG_FORMAT = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
   SAFE_URL_FORMAT = %r{\Ahttps?://}i
+  # Changes that affect the name tags taken from an event
+  NAME_TAG_ATTRIBUTES = %w(title short_tag starts_at ends_at visibility hidden_at slug).freeze
 
   belongs_to :account
 
@@ -53,6 +55,10 @@ class LocalEvent < ApplicationRecord
   normalizes :short_tag, with: ->(value) { normalize_short_tag(value) }
 
   before_validation :generate_slug, on: :create
+
+  # Furstodon name tags: keep the tags taken from this event in line with it
+  after_update_commit :sync_name_tags, if: :name_tag_relevant_change?
+  after_destroy_commit :clear_name_tags
 
   validates :title, presence: true, length: { maximum: TITLE_LENGTH_LIMIT }
   validates :description, length: { maximum: DESCRIPTION_LENGTH_LIMIT }
@@ -134,6 +140,18 @@ class LocalEvent < ApplicationRecord
   end
 
   private
+
+  def name_tag_relevant_change?
+    saved_changes.keys.intersect?(NAME_TAG_ATTRIBUTES)
+  end
+
+  def sync_name_tags
+    Account.sync_event_name_tags(self)
+  end
+
+  def clear_name_tags
+    Account.clear_event_name_tags(id)
+  end
 
   def generate_slug
     return if slug.present? || title.blank?

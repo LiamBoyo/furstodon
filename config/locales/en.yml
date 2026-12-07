@@ -159,6 +159,16 @@ en:
       moderation_notes: Moderation notes
       most_recent_activity: Most recent activity
       most_recent_ip: Most recent IP
+      name_tag:
+        custom: (custom text, no link)
+        expired: Expired, no longer shown.
+        expires_at: Shown until %{date}
+        from_event: (from an event)
+        remove: Remove name tag
+        removed_logged: 'Removed name tag:'
+        removed_msg: Name tag removed.
+        title: Name tag
+        view_event: View event
       no_account_selected: No accounts were changed as none were selected
       no_limits_imposed: No limits imposed
       no_role_assigned: No role assigned
@@ -301,6 +311,7 @@ en:
         reject_user: Reject User
         remove_avatar_user: Remove Avatar
         remove_header_user: Remove Header
+        remove_name_tag_account: Remove Name Tag
         reopen_report: Reopen Report
         resend_user: Resend Confirmation Mail
         reset_password_user: Reset Password
@@ -387,6 +398,7 @@ en:
         reject_user_html: "%{name} rejected sign-up from %{target}"
         remove_avatar_user_html: "%{name} removed %{target}'s avatar"
         remove_header_user_html: "%{name} removed %{target}'s header"
+        remove_name_tag_account_html: "%{name} removed the name tag of %{target}"
         reopen_report_html: "%{name} reopened report %{target}"
         resend_user_html: "%{name} resent confirmation email for %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
@@ -2242,6 +2254,15 @@ en:
     carry_blocks_over_text: This user moved from %{acct}, which you had blocked.
     carry_mutes_over_text: This user moved from %{acct}, which you had muted.
     copy_account_note_text: 'This user moved from %{acct}, here were your previous notes about them:'
+  name_tags:
+    errors:
+      event_ended: This event is already over.
+      events_unavailable: Events are not available.
+      invalid_expiry: The expiry date must be in the future and at most one year away.
+      participation_required: Mark the event as "interested" or "going" first.
+      short_tag_required: The organizer of this private event has not set a short name, so it cannot be shown in your name. Add your own text instead.
+      text_blank: Enter the text of the name tag.
+      text_too_long: The name tag can be at most %{limit} characters long.
   navigation:
     toggle_menu: Toggle menu
   notification_fallbacks:

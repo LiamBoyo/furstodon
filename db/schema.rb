@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_070002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_070004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -206,6 +206,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_070002) do
     t.boolean "locked", default: false, null: false
     t.boolean "memorial", default: false, null: false
     t.bigint "moved_to_account_id"
+    t.string "name_tag_event_slug"
+    t.datetime "name_tag_expires_at"
+    t.bigint "name_tag_local_event_id"
+    t.string "name_tag_text"
     t.text "note", default: "", null: false
     t.string "outbox_url", default: "", null: false
     t.integer "protocol", default: 0, null: false
@@ -231,6 +235,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_070002) do
     t.index "lower((username)::text), COALESCE(lower((domain)::text), ''::text)", name: "index_accounts_on_username_and_domain_lower", unique: true
     t.index ["domain", "id"], name: "index_accounts_on_domain_and_id"
     t.index ["moved_to_account_id"], name: "index_accounts_on_moved_to_account_id", where: "(moved_to_account_id IS NOT NULL)"
+    t.index ["name_tag_local_event_id"], name: "index_accounts_on_name_tag_local_event_id", where: "(name_tag_local_event_id IS NOT NULL)"
     t.index ["uri"], name: "index_accounts_on_uri", unique: true
     t.index ["url"], name: "index_accounts_on_url", opclass: :text_pattern_ops, where: "(url IS NOT NULL)"
   end

@@ -159,6 +159,16 @@ hu:
       moderation_notes: Moderációs megjegyzések
       most_recent_activity: Legutóbbi tevékenységek
       most_recent_ip: Legutóbbi IP-cím
+      name_tag:
+        custom: (saját szöveg, link nélkül)
+        expired: Lejárt, már nem jelenik meg.
+        expires_at: 'Megjelenik eddig: %{date}'
+        from_event: (eseményből)
+        remove: Név-címke eltávolítása
+        removed_logged: 'Eltávolított név-címke:'
+        removed_msg: A név-címke eltávolítva.
+        title: Név-címke
+        view_event: Esemény megtekintése
       no_account_selected: Nem változott meg egy fiók sem, mert semmi sem volt kiválasztva
       no_limits_imposed: Nincs korlátozás
       no_role_assigned: Nincs szerep hozzárendelve
@@ -297,6 +307,7 @@ hu:
         reject_appeal: Fellebbezés elutasítása
         reject_user: Felhasználó Elutasítása
         remove_avatar_user: Profilkép eltávolítása
+        remove_name_tag_account: Név-címke eltávolítása
         reopen_report: Jelentés újranyitása
         resend_user: Megerősítő e-mail újraküldése
         reset_password_user: Jelszó visszaállítása
@@ -379,6 +390,7 @@ hu:
         reject_appeal_html: "%{name} visszautasított egy fellebbezést %{target} moderátori döntéséről"
         reject_user_html: "%{name} elutasította %{target} regisztrációját"
         remove_avatar_user_html: "%{name} törölte %{target} profilképét"
+        remove_name_tag_account_html: "%{name} eltávolította %{target} név-címkéjét"
         reopen_report_html: "%{name} újranyitotta a %{target} bejelentést"
         resend_user_html: "%{name} újraküldte %{target} megerősítő e-mailjét"
         reset_password_user_html: "%{name} visszaállította %{target} felhasználó jelszavát"
@@ -2207,6 +2219,15 @@ hu:
     carry_blocks_over_text: 'Ez a felhasználó elköltözött innen: %{acct}, korábban letiltottad.'
     carry_mutes_over_text: 'Ez a felhasználó elköltözött innen: %{acct}, korábban lenémítottad.'
     copy_account_note_text: 'Ez a fiók elköltözött innen: %{acct}, itt vannak az előző megjegyzéseid róla:'
+  name_tags:
+    errors:
+      event_ended: Ez az esemény már véget ért.
+      events_unavailable: Az események nem érhetők el.
+      invalid_expiry: A lejárat csak jövőbeli dátum lehet, legfeljebb egy évre előre.
+      participation_required: Előbb jelöld meg az eseményt az „Érdekel” vagy a „Részt veszek” gombbal.
+      short_tag_required: Ennek a zárt eseménynek a szervezője nem adott meg rövidített nevet, ezért nem jeleníthető meg a nevedben. Adj meg helyette saját szöveget.
+      text_blank: Add meg a név-címke szövegét.
+      text_too_long: A név-címke legfeljebb %{limit} karakter lehet.
   navigation:
     toggle_menu: Menü be/ki
   notification_fallbacks:

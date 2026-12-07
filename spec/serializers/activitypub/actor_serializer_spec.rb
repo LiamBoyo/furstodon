@@ -13,6 +13,18 @@ RSpec.describe ActivityPub::ActorSerializer do
     end
   end
 
+  describe 'name tag' do
+    let(:record) { Fabricate :account }
+
+    around { |example| ClimateControl.modify(FURSTODON_NAME_TAGS_ENABLED: 'true') { example.run } }
+
+    before { record.set_custom_name_tag!('Local only') }
+
+    it 'does not federate the local name tag' do
+      expect(subject.to_json).to_not include('name_tag', 'Local only')
+    end
+  end
+
   describe '#type' do
     context 'with the instance actor' do
       let(:record) { Account.find(Account::INSTANCE_ACTOR_ID) }

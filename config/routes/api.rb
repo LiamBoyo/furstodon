@@ -335,6 +335,9 @@ namespace :api, format: false do
       resource :profile_settings, only: [:show, :update]
     end
 
+    # Furstodon: the current account's local name tag
+    resource :name_tag, only: [:show, :update, :destroy]
+
     # Furstodon: local, non-federated events
     resources :local_events, only: [:index, :show, :create, :update, :destroy], param: :slug do
       resource :participation, only: [:create, :destroy], controller: 'local_events/participations'

@@ -16,6 +16,11 @@ class REST::LocalEventSerializer < ActiveModel::Serializer
 
   attribute :profile_participation, if: -> { instance_options.key?(:profile_participations) }
 
+  # Furstodon name tags: the text a tag taken from this event would show
+  # (nil when it cannot give one), and whether the current account shows it
+  attribute :name_tag_text, if: -> { NameTagsFeature.enabled? }
+  attribute :in_my_name_tag, if: -> { NameTagsFeature.enabled? }
+
   belongs_to :account, serializer: REST::AccountSerializer
 
   def id
@@ -51,6 +56,15 @@ class REST::LocalEventSerializer < ActiveModel::Serializer
     else
       object.participations.find_by(account_id: current_user.account_id)&.status
     end
+  end
+
+  def name_tag_text
+    object.hidden? ? nil : Account.event_name_tag_text(object)
+  end
+
+  def in_my_name_tag
+    account = current_user&.account
+    account.present? && account.name_tag_local_event_id == object.id && account.name_tag_active?
   end
 
   def profile_participation
