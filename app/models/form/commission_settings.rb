@@ -13,7 +13,7 @@ class Form::CommissionSettings
   # turned into a link, so text that looks like one is refused
   LINK_LIKE_TEXT = %r{https?://|(?<![[:alnum:]])www\.}i
 
-  attribute :status, :string
+  attribute :status, :string, default: 'hidden'
   attribute :note, :string
   attribute :url, :string
 
