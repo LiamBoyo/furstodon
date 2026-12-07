@@ -44,6 +44,15 @@ export interface ApiNameTagJSON {
   event_slug: string | null;
 }
 
+// Furstodon: local commission status on the profile, see
+// REST::AccountSerializer#commission. Absent while hidden.
+export interface ApiCommissionJSON {
+  status: 'open' | 'closed';
+  note: string | null;
+  /** Only ever an http(s) link */
+  url: string | null;
+}
+
 export interface BaseApiAccountJSON {
   acct: string;
   avatar: string;
@@ -87,6 +96,8 @@ export interface BaseApiAccountJSON {
   badge_level?: ApiBadgeLevel;
   // Furstodon: local name tag
   name_tag?: ApiNameTagJSON | null;
+  // Furstodon: local commission status
+  commission?: ApiCommissionJSON | null;
 }
 
 // See app/serializers/rest/muted_account_serializer.rb

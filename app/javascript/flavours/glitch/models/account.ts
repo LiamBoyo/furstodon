@@ -115,6 +115,7 @@ export const accountDefaultValues: AccountShape = {
   invalid_handle: false,
   badge_level: 'unverified',
   name_tag: null,
+  commission: null,
   // This comes from `ApiMutedAccountJSON`, but we should eventually
   // store that in a different object.
   mute_expires_at: null,
