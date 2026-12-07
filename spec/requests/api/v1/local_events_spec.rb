@@ -259,7 +259,7 @@ RSpec.describe 'Api::V1::LocalEvents' do
       context 'with an admin' do
         let(:user) { Fabricate(:admin_user) }
 
-        it 'works' do
+        it 'shows the event to the admin' do
           get "/api/v1/local_events/#{event.slug}", headers: headers
 
           expect(response).to have_http_status(200)
