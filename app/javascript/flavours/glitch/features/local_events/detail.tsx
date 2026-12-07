@@ -235,7 +235,17 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
               </p>
             )}
 
-            <h2 className='local-event__title'>{event.title}</h2>
+            <h2 className='local-event__title'>
+              {event.title}
+              {event.short_tag && (
+                <>
+                  {' '}
+                  <span className='local-event__short-tag'>
+                    {event.short_tag}
+                  </span>
+                </>
+              )}
+            </h2>
 
             <ul className='local-event__facts'>
               <li>

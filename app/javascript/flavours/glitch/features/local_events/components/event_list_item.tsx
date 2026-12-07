@@ -17,9 +17,17 @@ export const EventListItem: React.FC<{ event: ApiLocalEventJSON }> = ({
 
   return (
     <li className='local-events__item'>
-      <Link to={eventPath(event.slug)} className='local-events__item__title'>
-        {event.title}
-      </Link>
+      <span className='local-events__item__heading'>
+        <Link to={eventPath(event.slug)} className='local-events__item__title'>
+          {event.title}
+        </Link>
+        {event.short_tag && (
+          <>
+            {' '}
+            <span className='local-event__short-tag'>{event.short_tag}</span>
+          </>
+        )}
+      </span>
 
       <time dateTime={event.starts_at} className='local-events__item__date'>
         {formatEventDates(intl, event)}

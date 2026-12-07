@@ -12,6 +12,8 @@ export interface ApiLocalEventJSON {
   id: string;
   slug: string;
   title: string;
+  /** Short name, e.g. "MFF"; shown next to the title and in name tags */
+  short_tag: string | null;
   description: string;
   starts_at: string;
   ends_at: string | null;
@@ -38,6 +40,7 @@ export interface ApiLocalEventJSON {
 
 export interface ApiLocalEventPayload {
   title: string;
+  short_tag: string | null;
   description: string;
   starts_at: string;
   ends_at: string | null;

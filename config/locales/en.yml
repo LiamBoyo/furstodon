@@ -880,6 +880,7 @@ en:
       open: Open event page
       organizer: Organizer
       participants: Interested or going
+      short_tag: Short name
       slug: Address
       starts_at: Starts
       title: Events

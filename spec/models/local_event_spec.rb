@@ -99,6 +99,46 @@ RSpec.describe LocalEvent do
     end
   end
 
+  describe 'short tag' do
+    def short_tag_for(value)
+      Fabricate.build(:local_event, short_tag: value).short_tag
+    end
+
+    it 'collapses whitespace and line breaks and trims the ends' do
+      expect(short_tag_for("  MFF \n\t 2026  ")).to eq 'MFF 2026'
+    end
+
+    it 'removes control and bidirectional formatting characters' do
+      expect(short_tag_for("M\u0000F\u0007F")).to eq 'M F F'
+      expect(short_tag_for("\u202EFFM\u202C")).to eq 'FFM'
+      expect(short_tag_for("MFF\u2066x\u2069")).to eq 'MFF x'
+    end
+
+    it 'removes the name tag prefix' do
+      expect(short_tag_for("\u{1F51C} MFF")).to eq 'MFF'
+      expect(short_tag_for("MFF\u{1F51C}")).to eq 'MFF'
+    end
+
+    it 'keeps other emoji and accented letters' do
+      expect(short_tag_for('🐾 Őszi')).to eq '🐾 Őszi'
+    end
+
+    it 'is nil when blank or left out' do
+      expect(short_tag_for(" \n\u{1F51C} ")).to be_nil
+      expect(short_tag_for(nil)).to be_nil
+      expect(Fabricate(:local_event).short_tag).to be_nil
+    end
+
+    it 'allows at most twelve characters after normalizing' do
+      expect(Fabricate.build(:local_event, short_tag: 'A' * 12)).to be_valid
+      expect(Fabricate.build(:local_event, short_tag: "  #{'A' * 12}  ")).to be_valid
+
+      event = Fabricate.build(:local_event, short_tag: 'A' * 13)
+      expect(event).to_not be_valid
+      expect(event.errors[:short_tag]).to be_present
+    end
+  end
+
   describe '.upcoming' do
     it 'includes future and ongoing events, but not finished ones' do
       future = Fabricate(:local_event, starts_at: 1.day.from_now)

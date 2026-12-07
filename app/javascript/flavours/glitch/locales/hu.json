@@ -32,6 +32,8 @@
   "local_events.editor.location": "Helyszín (nem kötelező)",
   "local_events.editor.new_title": "Új esemény",
   "local_events.editor.save": "Mentés",
+  "local_events.editor.short_tag": "Rövidített név (pl. MFF)",
+  "local_events.editor.short_tag_hint": "Ajánlott kitölteni. Ez jelenik meg a felhasználók neve után a kattintható eseménycímkében, például: {example}. Sima szöveg, legfeljebb 12 karakter.",
   "local_events.editor.starts_at": "Kezdés",
   "local_events.editor.title": "Cím",
   "local_events.editor.url": "Link (nem kötelező)",

@@ -865,6 +865,7 @@ hu:
       open: Eseményoldal megnyitása
       organizer: Szervező
       participants: Érdeklődik vagy részt vesz
+      short_tag: Rövidített név
       slug: Cím (URL)
       starts_at: Kezdés
       title: Események

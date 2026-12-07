@@ -76,6 +76,8 @@
   "local_events.editor.location": "Location (optional)",
   "local_events.editor.new_title": "New event",
   "local_events.editor.save": "Save",
+  "local_events.editor.short_tag": "Short name (e.g. MFF)",
+  "local_events.editor.short_tag_hint": "Recommended. Shown after people’s names in the clickable event tag, like {example}. Plain text, at most 12 characters.",
   "local_events.editor.starts_at": "Starts",
   "local_events.editor.title": "Title",
   "local_events.editor.url": "Link (optional)",

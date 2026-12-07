@@ -9,7 +9,7 @@
 #   profile_participations: { event id => status } for the account whose
 #                   profile lists the events; adds profile_participation
 class REST::LocalEventSerializer < ActiveModel::Serializer
-  attributes :id, :slug, :title, :description, :starts_at, :ends_at,
+  attributes :id, :slug, :title, :short_tag, :description, :starts_at, :ends_at,
              :location, :url, :visibility, :hidden, :ended,
              :interested_count, :going_count, :participants_count,
              :participation, :created_at, :updated_at

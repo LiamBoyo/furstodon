@@ -44,6 +44,7 @@ const makeEvent = (
   id: '1',
   slug: 'furmeet',
   title: 'Furmeet',
+  short_tag: null,
   description: '',
   starts_at: '2026-12-24T17:30:00.000Z',
   ends_at: null,

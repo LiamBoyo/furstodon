@@ -16,6 +16,10 @@
       %tr
         %th= t('admin.local_events.organizer')
         %td= admin_account_link_to @local_event.account
+      - if @local_event.short_tag.present?
+        %tr
+          %th= t('admin.local_events.short_tag')
+          %td= @local_event.short_tag
       %tr
         %th= t('admin.local_events.slug')
         %td
