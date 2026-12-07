@@ -7,6 +7,15 @@ import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
 export const eventPath = (slug: string) =>
   `/events/${encodeURIComponent(slug)}`;
 
+const SAFE_URL = /^https?:\/\//i;
+
+/**
+ * The event's URL when it may be used as a link target (http or https),
+ * null otherwise; anything else must only be shown as text.
+ */
+export const safeEventUrl = (url: string | null | undefined) =>
+  url && SAFE_URL.test(url) ? url : null;
+
 const pad = (n: number) => n.toString().padStart(2, '0');
 
 /**

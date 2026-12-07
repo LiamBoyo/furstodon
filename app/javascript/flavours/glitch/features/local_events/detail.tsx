@@ -35,6 +35,7 @@ import { ColumnHeader } from 'flavours/glitch/components/column_header';
 import { LoadingIndicator } from 'flavours/glitch/components/loading_indicator';
 import { useIdentity } from 'flavours/glitch/identity_context';
 
+import { EventUrl } from './components/event_url';
 import { InvitationsSection } from './components/invitations_section';
 import { eventPath, formatEventDates } from './utils';
 
@@ -250,14 +251,7 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
               )}
               {event.url && (
                 <li>
-                  <LinkSimpleIcon aria-hidden />{' '}
-                  <a
-                    href={event.url}
-                    target='_blank'
-                    rel='noopener nofollow noreferrer'
-                  >
-                    {event.url}
-                  </a>
+                  <LinkSimpleIcon aria-hidden /> <EventUrl url={event.url} />
                 </li>
               )}
               {event.visibility === 'private' && (
