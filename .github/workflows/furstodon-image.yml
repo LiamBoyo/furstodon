@@ -13,6 +13,7 @@ on:
       - main
       - upgrade-5.0
       - events
+      - events-profile
   workflow_dispatch:
 
 permissions:
