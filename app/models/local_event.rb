@@ -30,6 +30,7 @@ class LocalEvent < ApplicationRecord
   UPCOMING_PER_ACCOUNT_LIMIT = 20
   RESERVED_SLUGS = %w(new edit).freeze
   SLUG_FORMAT = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
+  SAFE_URL_FORMAT = %r{\Ahttps?://}i
 
   belongs_to :account
 
@@ -74,6 +75,11 @@ class LocalEvent < ApplicationRecord
     return false if account.nil?
 
     invitations.exists?(account_id: account.id)
+  end
+
+  # The URL when it may be used as a link target (http or https), nil otherwise
+  def safe_url
+    url if url.present? && SAFE_URL_FORMAT.match?(url)
   end
 
   def to_log_human_identifier

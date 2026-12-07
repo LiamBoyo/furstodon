@@ -62,6 +62,22 @@ RSpec.describe LocalEvent do
       expect(Fabricate.build(:local_event, url: '  ')).to be_valid
     end
 
+    it 'rejects javascript: and data: links' do
+      [
+        'javascript:alert(1)',
+        'JavaScript:alert(1)',
+        '  javascript:alert(1)',
+        'javascript://example.com/%0Aalert(1)',
+        'data:text/html,<script>alert(1)</script>',
+        'data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==',
+      ].each do |url|
+        event = Fabricate.build(:local_event, url: url)
+
+        expect(event).to_not be_valid, "expected #{url.inspect} to be rejected"
+        expect(event.errors.details[:url]).to include(error: :invalid)
+      end
+    end
+
     it 'rejects unknown visibilities' do
       expect(Fabricate.build(:local_event, visibility: 'unlisted')).to_not be_valid
     end
@@ -120,6 +136,27 @@ RSpec.describe LocalEvent do
         event.id => { 'interested' => 2, 'going' => 1 },
         other.id => { 'interested' => 0, 'going' => 0 }
       )
+    end
+  end
+
+  describe '#safe_url' do
+    it 'is the URL for http(s) links' do
+      expect(Fabricate.build(:local_event, url: 'https://example.com/meet').safe_url).to eq 'https://example.com/meet'
+      expect(Fabricate.build(:local_event, url: 'http://example.com/meet').safe_url).to eq 'http://example.com/meet'
+    end
+
+    it 'is nil without a URL' do
+      expect(Fabricate.build(:local_event, url: nil).safe_url).to be_nil
+    end
+
+    it 'is nil for other schemes, even when stored without validation' do
+      event = Fabricate(:local_event)
+
+      %w(javascript:alert(1) data:text/html,hi ftp://example.com/file).each do |url|
+        event.update_column(:url, url)
+
+        expect(event.reload.safe_url).to be_nil
+      end
     end
   end
 

@@ -26,6 +26,24 @@ RSpec.describe 'Admin Local Events' do
       expect(response.body).to include(event.slug)
     end
 
+    it 'links http(s) URLs of an event' do
+      event.update!(url: 'https://example.com/meet')
+
+      get admin_local_event_path(event.id)
+
+      expect(response.parsed_body.at_css('a[href="https://example.com/meet"]')).to be_present
+    end
+
+    it 'shows other URLs as plain text, not as links' do
+      event.update_column(:url, 'javascript:alert(1)')
+
+      get admin_local_event_path(event.id)
+
+      expect(response).to have_http_status(200)
+      expect(response.parsed_body.at_css('a[href^="javascript:"]')).to be_nil
+      expect(response.body).to include('javascript:alert(1)')
+    end
+
     it 'hides and unhides an event and logs both' do
       expect { post hide_admin_local_event_path(event.id) }
         .to change { event.reload.hidden? }.from(false).to(true)

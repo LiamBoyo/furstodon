@@ -39,7 +39,11 @@
       - if @local_event.url.present?
         %tr
           %th= t('admin.local_events.url')
-          %td= link_to @local_event.url, @local_event.url, target: '_blank', rel: 'noopener nofollow'
+          %td
+            - if @local_event.safe_url
+              = link_to @local_event.safe_url, @local_event.safe_url, target: '_blank', rel: 'noopener nofollow'
+            - else
+              = @local_event.url
       %tr
         %th= t('admin.local_events.interested')
         %td= @counts['interested']
