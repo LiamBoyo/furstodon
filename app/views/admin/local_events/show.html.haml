@@ -41,7 +41,7 @@
           %th= t('admin.local_events.url')
           %td
             - if @local_event.safe_url
-              = link_to @local_event.safe_url, @local_event.safe_url, target: '_blank', rel: 'noopener nofollow'
+              %a{ href: @local_event.safe_url, target: '_blank', rel: 'noopener nofollow' }= @local_event.safe_url
             - else
               = @local_event.url
       %tr
