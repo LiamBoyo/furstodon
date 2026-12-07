@@ -17,6 +17,7 @@ import {
 import { Helmet } from '@unhead/react/helmet';
 import { isAxiosError } from 'axios';
 
+import { fetchAccount } from 'flavours/glitch/actions/accounts';
 import {
   apiClearLocalEventParticipation,
   apiDeleteLocalEvent,
@@ -34,9 +35,11 @@ import { Column } from 'flavours/glitch/components/column';
 import { ColumnHeader } from 'flavours/glitch/components/column_header';
 import { LoadingIndicator } from 'flavours/glitch/components/loading_indicator';
 import { useIdentity } from 'flavours/glitch/identity_context';
+import { useAppDispatch } from 'flavours/glitch/store';
 
 import { EventUrl } from './components/event_url';
 import { InvitationsSection } from './components/invitations_section';
+import { NameTagButton } from './components/name_tag_button';
 import { eventPath, formatEventDates } from './utils';
 
 const messages = defineMessages({
@@ -118,6 +121,7 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
 }) => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useAppDispatch();
   const { slug } = useParams<{ slug: string }>();
   const { signedIn, accountId } = useIdentity();
   const [result, setResult] = useState<State>({ status: 'loading' });
@@ -154,6 +158,10 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
       : { status: 'loading' };
   const event = state.status === 'loaded' ? state.event : null;
 
+  const handleNameTagUpdated = useCallback((updated: ApiLocalEventJSON) => {
+    setResult({ status: 'loaded', slug: updated.slug, event: updated });
+  }, []);
+
   const handleParticipation = useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
       if (!event) return;
@@ -167,6 +175,9 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
       setBusy(true);
       request
         .then((updated) => {
+          // Withdrawing the mark also removed the name tag taken from it
+          if (event.in_my_name_tag && !updated.in_my_name_tag && accountId)
+            dispatch(fetchAccount(accountId));
           setResult({ status: 'loaded', slug: updated.slug, event: updated });
           setVersion((v) => v + 1);
         })
@@ -177,7 +188,7 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
           setBusy(false);
         });
     },
-    [event],
+    [event, accountId, dispatch],
   );
 
   const handleDelete = useCallback(() => {
@@ -322,6 +333,10 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
                   </Button>
                 ))}
               </div>
+            )}
+
+            {signedIn && (
+              <NameTagButton event={event} onUpdated={handleNameTagUpdated} />
             )}
 
             {event.ended && (

@@ -49,6 +49,81 @@
   }
 }
 
+// Furstodon: local name tag after a display name ("🔜 MFF")
+.name-tag {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin-inline-start: 0.35em;
+  padding: 0 0.4em;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &--link {
+    color: var(--color-text-brand);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.name-tag-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .name-tag {
+      margin-inline-start: 0;
+      font-size: 14px;
+    }
+  }
+
+  &__meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    > :first-child {
+      align-self: stretch;
+    }
+  }
+
+  &__expiry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-text-error);
+  }
+}
+
 .friend-finder {
   padding: 16px;
 
@@ -298,6 +373,25 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  &__name-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__name-tag-preview {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+  }
+
+  &__name-tag-hint {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
   }
 
   &__section h3 {

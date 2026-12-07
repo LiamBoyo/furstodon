@@ -33,6 +33,14 @@ export interface ApiLocalEventJSON {
    * /api/v1/accounts/:id/local_events
    */
   profile_participation?: LocalEventParticipationStatus | null;
+  /**
+   * Name tags (only while they are enabled): the text a tag taken from this
+   * event shows, null when it cannot give one (a private event without a
+   * short tag)
+   */
+  name_tag_text?: string | null;
+  /** Whether the current account shows this event in its name tag */
+  in_my_name_tag?: boolean;
   created_at: string;
   updated_at: string;
   account: ApiAccountJSON;

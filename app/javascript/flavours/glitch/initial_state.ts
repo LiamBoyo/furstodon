@@ -27,6 +27,7 @@ interface InitialStateMeta {
   expand_spoilers?: boolean;
   /** Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED) */
   furstodon_events?: boolean;
+  furstodon_name_tags?: boolean;
   limited_federation_mode: boolean;
   locale: string;
   mascot: string | null;
@@ -155,6 +156,8 @@ export const emojiStyle = getMeta('emoji_style') ?? 'auto';
 export const expandSpoilers = getMeta('expand_spoilers');
 export const forceSingleColumn = !getMeta('advanced_layout');
 export const furstodonEventsEnabled = getMeta('furstodon_events') ?? false;
+/** Furstodon: whether the current user may set a name tag */
+export const furstodonNameTagsEnabled = getMeta('furstodon_name_tags') ?? false;
 export const limitedFederationMode = getMeta('limited_federation_mode');
 export const mascot = getMeta('mascot');
 export const me = getMeta('me');
