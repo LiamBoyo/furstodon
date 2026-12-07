@@ -3,6 +3,7 @@
 import {
   apiRequestDelete,
   apiRequestGet,
+  apiRequestPatch,
   apiRequestPost,
   apiRequestPut,
 } from 'flavours/glitch/api';
@@ -12,6 +13,7 @@ import type {
   ApiLocalEventJSON,
   ApiLocalEventParticipantJSON,
   ApiLocalEventPayload,
+  ApiLocalEventProfileSettingsJSON,
   LocalEventParticipationStatus,
   LocalEventsScope,
 } from '../api_types/local_events';
@@ -82,3 +84,29 @@ export const apiRemoveLocalEventInvitation = (
 
 export const apiLookupAccount = (acct: string) =>
   apiRequestGet<ApiAccountJSON>('v1/accounts/lookup', { acct });
+
+/** Upcoming public events the account marked, for its profile */
+export const apiGetAccountLocalEvents = (
+  accountId: string,
+  signal?: AbortSignal,
+) =>
+  apiRequestGet<ApiLocalEventJSON[]>(
+    `v1/accounts/${encodeURIComponent(accountId)}/local_events`,
+    undefined,
+    { signal },
+  );
+
+export const apiGetLocalEventProfileSettings = (signal?: AbortSignal) =>
+  apiRequestGet<ApiLocalEventProfileSettingsJSON>(
+    'v1/local_events/profile_settings',
+    undefined,
+    { signal },
+  );
+
+export const apiUpdateLocalEventProfileSettings = (
+  settings: Partial<ApiLocalEventProfileSettingsJSON>,
+) =>
+  apiRequestPatch<ApiLocalEventProfileSettingsJSON>(
+    'v1/local_events/profile_settings',
+    settings,
+  );

@@ -26,6 +26,11 @@ export interface ApiLocalEventJSON {
   participants_count: number;
   /** The current user's mark, null when none or logged out */
   participation: LocalEventParticipationStatus | null;
+  /**
+   * The mark of the account whose profile lists the event; only in
+   * /api/v1/accounts/:id/local_events
+   */
+  profile_participation?: LocalEventParticipationStatus | null;
   created_at: string;
   updated_at: string;
   account: ApiAccountJSON;
@@ -44,4 +49,10 @@ export interface ApiLocalEventPayload {
 export interface ApiLocalEventParticipantJSON {
   status: LocalEventParticipationStatus;
   account: ApiAccountJSON;
+}
+
+/** /api/v1/local_events/profile_settings */
+export interface ApiLocalEventProfileSettingsJSON {
+  /** Show upcoming events on the profile and in participant lists */
+  show_on_profile: boolean;
 }

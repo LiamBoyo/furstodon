@@ -6,11 +6,15 @@
 # Options:
 #   counts:         LocalEvent.participant_counts result, to avoid N+1 queries
 #   participations: { event id => status } for the current account
+#   profile_participations: { event id => status } for the account whose
+#                   profile lists the events; adds profile_participation
 class REST::LocalEventSerializer < ActiveModel::Serializer
   attributes :id, :slug, :title, :description, :starts_at, :ends_at,
              :location, :url, :visibility, :hidden, :ended,
              :interested_count, :going_count, :participants_count,
              :participation, :created_at, :updated_at
+
+  attribute :profile_participation, if: -> { instance_options.key?(:profile_participations) }
 
   belongs_to :account, serializer: REST::AccountSerializer
 
@@ -47,6 +51,10 @@ class REST::LocalEventSerializer < ActiveModel::Serializer
     else
       object.participations.find_by(account_id: current_user.account_id)&.status
     end
+  end
+
+  def profile_participation
+    instance_options[:profile_participations][object.id]
   end
 
   private

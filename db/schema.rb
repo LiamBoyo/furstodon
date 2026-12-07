@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_070001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -216,6 +216,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.datetime "sensitized_at", precision: nil
     t.string "shared_inbox_url", default: "", null: false
     t.boolean "show_featured", default: true, null: false
+    t.boolean "show_local_events", default: true, null: false
     t.boolean "show_media", default: true, null: false
     t.boolean "show_media_replies", default: true, null: false
     t.datetime "silenced_at", precision: nil

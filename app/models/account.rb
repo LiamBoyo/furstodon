@@ -49,6 +49,7 @@
 #  sensitized_at                 :datetime
 #  shared_inbox_url              :string           default(""), not null
 #  show_featured                 :boolean          default(TRUE), not null
+#  show_local_events             :boolean          default(TRUE), not null
 #  show_media                    :boolean          default(TRUE), not null
 #  show_media_replies            :boolean          default(TRUE), not null
 #  silenced_at                   :datetime
