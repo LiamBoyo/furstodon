@@ -32,7 +32,7 @@ import { uploadCompose } from '../../actions/compose';
 import { clearHeight } from '../../actions/height_cache';
 import { fetchServer, fetchServerTranslationLanguages } from '../../actions/server';
 import { expandHomeTimeline } from '../../actions/timelines';
-import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain } from '../../initial_state';
+import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain, furstodonEventsEnabled } from '../../initial_state';
 
 import { minimizeComposerToggle, openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 
@@ -47,6 +47,9 @@ import {
   Status,
   KeyboardShortcuts,
   FriendFinder,
+  LocalEvents,
+  LocalEventDetail,
+  LocalEventEditor,
   Firehose,
   AccountTimeline,
   AccountGallery,
@@ -238,6 +241,11 @@ class SwitchingColumnsArea extends PureComponent {
 
             <WrappedRoute path='/bookmarks' component={BookmarkedStatuses} content={children} />
             <WrappedRoute path='/friend_finder' component={FriendFinder} content={children} />
+            {/* Furstodon: local events, only when FURSTODON_EVENTS_ENABLED allows them */}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events' exact component={LocalEvents} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/new' exact component={LocalEventEditor} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/:slug/edit' exact component={LocalEventEditor} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/:slug' exact component={LocalEventDetail} content={children} /> : null}
 
             <WrappedRoute path='/start/profile' exact component={OnboardingProfile} content={children} />
             <WrappedRoute path={['/start', '/start/follows']} exact component={OnboardingFollows} content={children} />

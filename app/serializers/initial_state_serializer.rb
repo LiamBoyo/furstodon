@@ -65,6 +65,9 @@ class InitialStateSerializer < ActiveModel::Serializer
 
     store[:owner] = object.owner&.id&.to_s if Rails.configuration.x.single_user_mode
 
+    # Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED)
+    store[:furstodon_events] = LocalEventsFeature.enabled_for?(object.current_account&.user)
+
     store
   end
 

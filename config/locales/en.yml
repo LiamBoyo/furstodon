@@ -113,6 +113,17 @@ en:
       enable_unconfirmed: Allow confirmation e-mail
       enabled: Enabled
       enabled_msg: Successfully unfroze %{username}'s account
+      event_creation_block:
+        block: Bar from creating events
+        blocked_by: by %{name}
+        blocked_msg: This account can no longer create events.
+        blocked_since: Barred from creating events since %{date}
+        hint: A barred account cannot create new events. Its existing events stay as they are.
+        reason: Reason (only visible to moderators)
+        title: Events
+        unblock: Allow creating events again
+        unblocked_msg: This account can create events again.
+        view_events: View this account's events
       follow_recommendations:
         allowed: Allowed
         suppress: Suppress any follow recommendation
@@ -229,6 +240,7 @@ en:
         approve_appeal: Approve Appeal
         approve_user: Approve User
         assigned_to_self_report: Assign Report
+        block_event_creation_account: Bar from Creating Events
         change_email_user: Change Email for User
         change_role_user: Change Role of User
         confirm_user: Confirm User
@@ -255,6 +267,7 @@ en:
         destroy_email_domain_block: Delete Email Domain Block
         destroy_instance: Purge Domain
         destroy_ip_block: Delete IP rule
+        destroy_local_event: Delete Event
         destroy_relay: Delete Relay
         destroy_status: Delete Post
         destroy_unavailable_domain: Delete Unavailable Domain
@@ -269,6 +282,7 @@ en:
         enable_relay: Enable Relay
         enable_sign_in_token_user: Enable Email Token Auth
         enable_user: Enable User
+        hide_local_event: Hide Event
         memorialize_account: Memorialize Account
         promote_user: Promote User
         publish_terms_of_service: Publish Terms of Service
@@ -285,6 +299,8 @@ en:
         suspend_account: Suspend Account
         unassigned_report: Unassign Report
         unblock_email_account: Unblock email address
+        unblock_event_creation_account: Allow Creating Events
+        unhide_local_event: Unhide Event
         unsensitive_account: Undo Force-Sensitive Account
         unsilence_account: Undo Limit Account
         unsuspend_account: Unsuspend Account
@@ -303,6 +319,7 @@ en:
         approve_appeal_html: "%{name} approved moderation decision appeal from %{target}"
         approve_user_html: "%{name} approved sign-up from %{target}"
         assigned_to_self_report_html: "%{name} assigned report %{target} to themselves"
+        block_event_creation_account_html: "%{name} barred %{target} from creating events"
         change_email_user_html: "%{name} changed the email address of user %{target}"
         change_role_user_html: "%{name} changed role of %{target}"
         confirm_user_html: "%{name} confirmed email address of user %{target}"
@@ -330,6 +347,7 @@ en:
         destroy_email_domain_block_html: "%{name} unblocked email domain %{target}"
         destroy_instance_html: "%{name} purged domain %{target}"
         destroy_ip_block_html: "%{name} deleted rule for IP %{target}"
+        destroy_local_event_html: "%{name} deleted the event %{target}"
         destroy_moderation_subscription_html: "%{name} deleted moderation subscription %{target}"
         destroy_relay_html: "%{name} deleted the relay %{target}"
         destroy_status_html: "%{name} removed post by %{target}"
@@ -345,6 +363,7 @@ en:
         enable_relay_html: "%{name} enabled the relay %{target}"
         enable_sign_in_token_user_html: "%{name} enabled email token authentication for %{target}"
         enable_user_html: "%{name} enabled login for user %{target}"
+        hide_local_event_html: "%{name} hid the event %{target}"
         listable_tag_html: can be suggested
         memorialize_account_html: "%{name} turned %{target}'s account into a memoriam page"
         not_listable_tag_html: won't be suggested
@@ -366,6 +385,8 @@ en:
         trendable_tag_html: can appear under trends
         unassigned_report_html: "%{name} unassigned report %{target}"
         unblock_email_account_html: "%{name} unblocked %{target}'s email address"
+        unblock_event_creation_account_html: "%{name} allowed %{target} to create events again"
+        unhide_local_event_html: "%{name} unhid the event %{target}"
         unsensitive_account_html: "%{name} unmarked %{target}'s media as sensitive"
         unsilence_account_html: "%{name} undid limit of %{target}'s account"
         unsuspend_account_html: "%{name} unsuspended %{target}'s account"
@@ -822,6 +843,40 @@ en:
       reset: Reset
       search: Search
       title: IP rules
+    local_events:
+      created_at: Created
+      delete: Delete
+      delete_confirm: Delete this event permanently? This cannot be undone.
+      description: Description
+      destroyed_msg: Event deleted.
+      ends_at: Ends
+      event_title: Title
+      filter:
+        all: All
+        hidden: Hidden
+        past: Past
+        title: Show
+        upcoming: Upcoming
+      going: Going
+      hidden: Hidden
+      hidden_msg: Event hidden.
+      hide: Hide
+      interested: Interested
+      invited: Invited accounts
+      location: Location
+      open: Open event page
+      organizer: Organizer
+      participants: Interested or going
+      slug: Address
+      starts_at: Starts
+      title: Events
+      unhidden_msg: Event is visible again.
+      unhide: Unhide
+      url: Link
+      visibilities:
+        private: Private (invited only)
+        public: Public
+      visibility: Visibility
     moderation_subscriptions:
       add_new: Add subscription
       advisory_action: 'Action: %{action}'

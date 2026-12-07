@@ -2,6 +2,15 @@
 en:
   activerecord:
     attributes:
+      local_event:
+        description: Description
+        ends_at: End
+        location: Location
+        slug: Address
+        starts_at: Start
+        title: Title
+        url: Link
+        visibility: Visibility
       poll:
         expires_at: Deadline
         options: Choices
@@ -51,6 +60,11 @@ en:
             account_id:
               taken: is already on the list
           must_be_following: must be a followed account
+        local_event:
+          attributes:
+            ends_at:
+              before_start: must not be before the start
+          upcoming_limit_reached: You cannot have more than %{count} upcoming events
         status:
           attributes:
             reblog:

@@ -4,6 +4,14 @@ namespace :admin do
   get '/dashboard', to: 'dashboard#index'
 
   resources :server_checks, only: [:index]
+
+  # Furstodon: local, non-federated events
+  resources :local_events, only: [:index, :show, :destroy] do
+    member do
+      post :hide
+      post :unhide
+    end
+  end
   get '/server_health', to: redirect('/admin/server_checks')
   post '/ignored_server_checks/:key', to: 'ignored_server_checks#create', as: 'ignored_server_check'
   delete '/ignored_server_checks/:key', to: 'ignored_server_checks#destroy'
@@ -192,6 +200,7 @@ namespace :admin do
     # TODO: can be removed after 5.0.0
     resource :action, only: [:new, :create], controller: 'accounts/moderation_actions'
     resource :badge, only: [:update], controller: 'account_badges'
+    resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

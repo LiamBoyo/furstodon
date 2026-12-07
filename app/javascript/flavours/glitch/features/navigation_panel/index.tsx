@@ -1,6 +1,7 @@
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
+  CalendarDotsIcon,
   RssSimpleIcon,
   BookmarkSimpleIcon,
   PlusIcon,
@@ -19,6 +20,7 @@ import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import {
   disabledAccountId,
+  furstodonEventsEnabled,
   trendsEnabled,
 } from '@/flavours/glitch/initial_state';
 import { transientSingleColumn } from '@/flavours/glitch/is_mobile';
@@ -166,6 +168,14 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='Find your friends'
               />
             </NavigationLink>
+            {furstodonEventsEnabled && (
+              <NavigationLink to='/events' icon={CalendarDotsIcon}>
+                <FormattedMessage
+                  id='navigation_bar.local_events'
+                  defaultMessage='Events'
+                />
+              </NavigationLink>
+            )}
             {followRequestsCount > 0 && (
               <NavigationLink
                 to='/follow_requests'

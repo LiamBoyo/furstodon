@@ -1,0 +1,72 @@
+- content_for :page_title do
+  = @local_event.title
+
+- content_for :heading_actions do
+  - if @local_event.hidden?
+    = link_to t('admin.local_events.unhide'), unhide_admin_local_event_path(@local_event.id), method: :post, class: 'button'
+  - else
+    = link_to t('admin.local_events.hide'), hide_admin_local_event_path(@local_event.id), method: :post, class: 'button', data: { confirm: t('admin.accounts.are_you_sure') }
+  = link_to t('admin.local_events.delete'), admin_local_event_path(@local_event.id), method: :delete, class: 'button button--destructive', data: { confirm: t('admin.local_events.delete_confirm') }
+  - if @local_event.public_visibility? && !@local_event.hidden?
+    = link_to t('admin.local_events.open'), "/events/#{@local_event.slug}", class: 'button', target: '_blank', rel: 'noopener'
+
+.table-wrapper
+  %table.table.horizontal-table
+    %tbody
+      %tr
+        %th= t('admin.local_events.organizer')
+        %td= admin_account_link_to @local_event.account
+      %tr
+        %th= t('admin.local_events.slug')
+        %td
+          %samp= @local_event.slug
+      %tr
+        %th= t('admin.local_events.visibility')
+        %td= t("admin.local_events.visibilities.#{@local_event.visibility}")
+      %tr
+        %th= t('admin.local_events.starts_at')
+        %td
+          %time.formatted{ datetime: @local_event.starts_at.iso8601, title: l(@local_event.starts_at) }= l(@local_event.starts_at)
+      - if @local_event.ends_at
+        %tr
+          %th= t('admin.local_events.ends_at')
+          %td
+            %time.formatted{ datetime: @local_event.ends_at.iso8601, title: l(@local_event.ends_at) }= l(@local_event.ends_at)
+      - if @local_event.location.present?
+        %tr
+          %th= t('admin.local_events.location')
+          %td= @local_event.location
+      - if @local_event.url.present?
+        %tr
+          %th= t('admin.local_events.url')
+          %td
+            - if @local_event.safe_url
+              %a{ href: @local_event.safe_url, target: '_blank', rel: 'noopener nofollow' }= @local_event.safe_url
+            - else
+              = @local_event.url
+      %tr
+        %th= t('admin.local_events.interested')
+        %td= @counts['interested']
+      %tr
+        %th= t('admin.local_events.going')
+        %td= @counts['going']
+      - if @local_event.private_visibility?
+        %tr
+          %th= t('admin.local_events.invited')
+          %td= @local_event.invitations.count
+      %tr
+        %th= t('admin.local_events.created_at')
+        %td
+          %time.formatted{ datetime: @local_event.created_at.iso8601, title: l(@local_event.created_at) }= l(@local_event.created_at)
+      - if @local_event.hidden?
+        %tr
+          %th= t('admin.local_events.hidden')
+          %td
+            %time.formatted{ datetime: @local_event.hidden_at.iso8601, title: l(@local_event.hidden_at) }= l(@local_event.hidden_at)
+
+- if @local_event.description.present?
+  %hr.spacer/
+
+  %h3= t('admin.local_events.description')
+
+  .prose= simple_format(h(@local_event.description))

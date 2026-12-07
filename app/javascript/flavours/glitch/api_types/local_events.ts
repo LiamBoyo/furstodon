@@ -1,0 +1,47 @@
+// Furstodon: local, non-federated events (/api/v1/local_events)
+
+import type { ApiAccountJSON } from './accounts';
+
+export type LocalEventVisibility = 'public' | 'private';
+
+export type LocalEventParticipationStatus = 'interested' | 'going';
+
+export type LocalEventsScope = 'upcoming' | 'mine' | 'invited';
+
+export interface ApiLocalEventJSON {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  starts_at: string;
+  ends_at: string | null;
+  location: string;
+  url: string | null;
+  visibility: LocalEventVisibility;
+  hidden: boolean;
+  ended: boolean;
+  interested_count: number;
+  going_count: number;
+  /** interested + going */
+  participants_count: number;
+  /** The current user's mark, null when none or logged out */
+  participation: LocalEventParticipationStatus | null;
+  created_at: string;
+  updated_at: string;
+  account: ApiAccountJSON;
+}
+
+export interface ApiLocalEventPayload {
+  title: string;
+  description: string;
+  starts_at: string;
+  ends_at: string | null;
+  location: string;
+  url: string | null;
+  visibility: LocalEventVisibility;
+}
+
+export interface ApiLocalEventParticipantJSON {
+  status: LocalEventParticipationStatus;
+  account: ApiAccountJSON;
+}
