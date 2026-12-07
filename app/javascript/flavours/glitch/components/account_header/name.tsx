@@ -17,6 +17,7 @@ import { useRelationship } from '@/flavours/glitch/hooks/useRelationship';
 import { useAppSelector } from '@/flavours/glitch/store';
 
 import { FollowsYouBadge } from '../badge';
+import { CommissionBadge } from '../commission_badge';
 import { CopyButton } from '../copy_button';
 import { DisplayName } from '../display_name';
 import { Icon } from '../icon';
@@ -67,6 +68,7 @@ export const AccountName: FC<{ accountId: string }> = ({ accountId }) => {
           <NameTag tag={account.name_tag} asLink />
         </NavigationFocusTarget>
         {relationship?.followed_by && <FollowsYouBadge />}
+        <CommissionBadge commission={account.commission} />
       </div>
 
       {account.invalid_handle ? (

@@ -72,3 +72,28 @@ describe('AccountName name tag', () => {
     expect(link.getAttribute('href')).toBe('/events/mff');
   });
 });
+
+describe('AccountName commission status', () => {
+  it('shows the status next to the heading, not inside it', () => {
+    mockAccount = createAccountFromServerJSON({
+      ...accountFactoryAPI({ id: '1', display_name: 'Alice', acct: 'alice' }),
+      commission: { status: 'open', note: 'Sketches', url: null },
+    });
+    render(<AccountName accountId='1' />);
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    const button = screen.getByRole('button', { name: 'Commissions: open' });
+
+    expect(heading.contains(button)).toBe(false);
+    expect(heading.parentElement?.contains(button)).toBe(true);
+  });
+
+  it('shows nothing without a status', () => {
+    mockAccount = createAccountFromServerJSON({
+      ...accountFactoryAPI({ id: '1', display_name: 'Alice', acct: 'alice' }),
+    });
+    const { container } = render(<AccountName accountId='1' />);
+
+    expect(container.querySelector('.commission-badge')).toBeNull();
+  });
+});
