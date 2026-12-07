@@ -34,6 +34,11 @@ class REST::AccountSerializer < ActiveModel::Serializer
   # the same JSON goes to everyone (e.g. in streaming payloads).
   attribute :name_tag, if: :show_name_tag?
 
+  # Furstodon: local commission status (REST API only, not federated). Read
+  # from columns on the account row, so it costs no query. Left out while
+  # hidden. Must not depend on the reader, like the name tag.
+  attribute :commission, if: :show_commission?
+
   class AccountDecorator < SimpleDelegator
     def self.model_name
       Account.model_name
@@ -156,6 +161,18 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   def show_name_tag?
     NameTagsFeature.enabled? && object.local? && !object.unavailable? && object.name_tag_active?
+  end
+
+  def commission
+    {
+      status: object.commission_status,
+      note: object.commission_note,
+      url: object.commission_safe_url,
+    }
+  end
+
+  def show_commission?
+    CommissionsFeature.enabled? && object.local? && !object.unavailable? && object.commission_visible?
   end
 
   def moved_to_account

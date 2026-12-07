@@ -8,3 +8,7 @@ end
 RSpec.shared_context 'with name tags enabled' do |mode: 'true'|
   around { |example| ClimateControl.modify(FURSTODON_NAME_TAGS_ENABLED: mode) { example.run } }
 end
+
+RSpec.shared_context 'with commissions enabled' do |mode: 'true'|
+  around { |example| ClimateControl.modify(FURSTODON_COMMISSIONS_ENABLED: mode) { example.run } }
+end

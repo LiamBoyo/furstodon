@@ -83,6 +83,15 @@ en:
         no_role: No role
         title: Change role for %{username}
       collections: Collections
+      commission:
+        reset: Reset commission status
+        reset_logged: 'Reset commission status, previously:'
+        reset_msg: Commission status reset.
+        statuses:
+          closed: 'Commissions: closed'
+          hidden: 'Commissions: hidden'
+          open: 'Commissions: open'
+        title: Commission status
       confirm: Confirm
       confirmed: Confirmed
       confirming: Confirming
@@ -314,6 +323,7 @@ en:
         remove_name_tag_account: Remove Name Tag
         reopen_report: Reopen Report
         resend_user: Resend Confirmation Mail
+        reset_commission_account: Reset Commission Status
         reset_password_user: Reset Password
         resolve_report: Resolve Report
         sensitive_account: Force-Sensitive Account
@@ -401,6 +411,7 @@ en:
         remove_name_tag_account_html: "%{name} removed the name tag of %{target}"
         reopen_report_html: "%{name} reopened report %{target}"
         resend_user_html: "%{name} resent confirmation email for %{target}"
+        reset_commission_account_html: "%{name} reset the commission status of %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
         resolve_report_html: "%{name} resolved report %{target}"
         sensitive_account_html: "%{name} marked %{target}'s media as sensitive"
@@ -1848,6 +1859,13 @@ en:
     lime: Lime
     orange: Orange
     pink: Pink
+  commissions:
+    errors:
+      note_has_link: The note cannot contain links. Put the link in the link field.
+      note_too_long: The note can be at most %{limit} characters long.
+      status_invalid: Choose open, closed or hidden.
+      url_invalid: The link must be a valid http:// or https:// address.
+      url_too_long: The link can be at most %{limit} characters long.
   contrast:
     auto: Auto
     high: High

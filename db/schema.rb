@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_070004) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_070005) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -182,6 +182,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_070004) do
     t.datetime "avatar_updated_at", precision: nil
     t.integer "badge_level", default: 0, null: false
     t.string "collections_url"
+    t.string "commission_note"
+    t.integer "commission_status"
+    t.string "commission_url"
     t.datetime "created_at", precision: nil, null: false
     t.boolean "discoverable"
     t.string "display_name", default: "", null: false

@@ -69,6 +69,8 @@ class InitialStateSerializer < ActiveModel::Serializer
     store[:furstodon_events] = LocalEventsFeature.enabled_for?(object.current_account&.user)
     # Furstodon: whether this user may set a name tag (FURSTODON_NAME_TAGS_ENABLED)
     store[:furstodon_name_tags] = NameTagsFeature.settable_by?(object.current_account&.user)
+    # Furstodon: whether this user may set a commission status (FURSTODON_COMMISSIONS_ENABLED)
+    store[:furstodon_commissions] = CommissionsFeature.settable_by?(object.current_account&.user)
 
     store
   end
