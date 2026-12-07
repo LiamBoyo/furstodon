@@ -83,6 +83,15 @@ hu:
         no_role: Nincs szerep
         title: "%{username} szerepének megváltoztatása"
       collections: Gyűjtemények
+      commission:
+        reset: Commission státusz alaphelyzetbe állítása
+        reset_logged: 'Alaphelyzetbe állított commission státusz, korábban:'
+        reset_msg: A commission státusz alaphelyzetbe állítva.
+        statuses:
+          closed: 'Commission: zárva'
+          hidden: 'Commission: rejtett'
+          open: 'Commission: nyitva'
+        title: Commission státusz
       confirm: Megerősítés
       confirmed: Megerősítve
       confirming: Megerősítés alatt
@@ -310,6 +319,7 @@ hu:
         remove_name_tag_account: Név-címke eltávolítása
         reopen_report: Jelentés újranyitása
         resend_user: Megerősítő e-mail újraküldése
+        reset_commission_account: Commission státusz alaphelyzetbe állítása
         reset_password_user: Jelszó visszaállítása
         resolve_report: Jelentés megoldása
         sensitive_account: A fiókodban minden média kényesnek jelölése
@@ -393,6 +403,7 @@ hu:
         remove_name_tag_account_html: "%{name} eltávolította %{target} név-címkéjét"
         reopen_report_html: "%{name} újranyitotta a %{target} bejelentést"
         resend_user_html: "%{name} újraküldte %{target} megerősítő e-mailjét"
+        reset_commission_account_html: "%{name} alaphelyzetbe állította %{target} commission státuszát"
         reset_password_user_html: "%{name} visszaállította %{target} felhasználó jelszavát"
         resolve_report_html: "%{name} megoldotta a %{target} bejelentést"
         sensitive_account_html: "%{name} kényesnek jelölte %{target} médiatartalmát"
@@ -1813,6 +1824,13 @@ hu:
     lime: Lime
     orange: Narancs
     pink: Rózsaszín
+  commissions:
+    errors:
+      note_has_link: A tájékoztató szöveg nem tartalmazhat linket. A linket a link mezőbe írd.
+      note_too_long: A tájékoztató szöveg legfeljebb %{limit} karakter lehet.
+      status_invalid: Válassz a nyitva, zárva és rejtett közül.
+      url_invalid: A link csak érvényes http:// vagy https:// cím lehet.
+      url_too_long: A link legfeljebb %{limit} karakter lehet.
   contrast:
     auto: Automatikus
     high: Magas

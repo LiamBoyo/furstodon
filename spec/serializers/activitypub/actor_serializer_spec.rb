@@ -25,6 +25,18 @@ RSpec.describe ActivityPub::ActorSerializer do
     end
   end
 
+  describe 'commission status' do
+    let(:record) { Fabricate :account }
+
+    around { |example| ClimateControl.modify(FURSTODON_COMMISSIONS_ENABLED: 'true') { example.run } }
+
+    before { record.set_commission!(status: 'open', note: 'Local note', url: 'https://example.com/local-tos') }
+
+    it 'does not federate the local commission status' do
+      expect(subject.to_json).to_not include('commission', 'Local note', 'https://example.com/local-tos')
+    end
+  end
+
   describe '#type' do
     context 'with the instance actor' do
       let(:record) { Account.find(Account::INSTANCE_ACTOR_ID) }

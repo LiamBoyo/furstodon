@@ -17,6 +17,9 @@
 #  avatar_updated_at             :datetime
 #  badge_level                   :integer          default("unverified"), not null
 #  collections_url               :string
+#  commission_note               :string
+#  commission_status             :integer
+#  commission_url                :string
 #  discoverable                  :boolean
 #  display_name                  :string           default(""), not null
 #  domain                        :string
@@ -106,6 +109,7 @@ class Account < ApplicationRecord
 
   include Account::Associations
   include Account::Avatar
+  include Account::Commission # Furstodon
   include Account::Counters
   include Account::FaspConcern
   include Account::FinderConcern

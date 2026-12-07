@@ -1,0 +1,18 @@
+-# Furstodon: the local commission status of an account, with a reset for moderation
+- if can?(:reset_commission, account) && (account.commission_status.present? || account.commission_note.present? || account.commission_url.present?)
+  %hr.spacer/
+
+  %h3= t('admin.accounts.commission.title')
+
+  %p
+    %strong= t("admin.accounts.commission.statuses.#{account.commission_status || 'hidden'}")
+  - if account.commission_note.present?
+    %p= account.commission_note
+  - if account.commission_url.present?
+    %p
+      - if account.commission_safe_url
+        %a{ href: account.commission_safe_url, target: '_blank', rel: 'noopener nofollow ugc' }= account.commission_safe_url
+      - else
+        = account.commission_url
+
+  = link_to t('admin.accounts.commission.reset'), admin_account_commission_path(account.id), method: :delete, class: 'button button--destructive', data: { confirm: t('admin.accounts.are_you_sure') }
