@@ -232,7 +232,7 @@ RSpec.describe AccountPolicy do
     end
   end
 
-  permissions :remove_name_tag? do
+  permissions :remove_name_tag?, :reset_commission? do
     it 'permits staff with manage_users on local accounts' do
       expect(subject).to permit(admin, Fabricate(:user).account)
       expect(subject).to permit(Fabricate(:moderator_user).account, Fabricate(:user).account)
