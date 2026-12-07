@@ -606,3 +606,28 @@
     white-space: nowrap;
   }
 }
+
+// Furstodon: "Commissions" section of the profile editor
+.commission-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-text-error);
+    font-size: 14px;
+  }
+}
