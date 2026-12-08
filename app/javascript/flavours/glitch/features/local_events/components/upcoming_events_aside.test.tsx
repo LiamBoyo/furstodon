@@ -67,11 +67,23 @@ describe('UpcomingEventsAside', () => {
     expect(container.querySelector('aside')).toBeNull();
   });
 
-  it('is hidden on other pages', () => {
-    const { container } = renderAt('/notifications');
+  it.each(['/public/local', '/explore', '/notifications', '/bookmarks'])(
+    'shows the card on the main view %s too',
+    (path) => {
+      const { container } = renderAt(path);
 
-    expect(container.querySelector('aside')).toBeNull();
-  });
+      expect(container.querySelector('aside.aside')).not.toBeNull();
+    },
+  );
+
+  it.each(['/events', '/events/mff', '/@fox', '/@fox/109876543210'])(
+    'is hidden on %s',
+    (path) => {
+      const { container } = renderAt(path);
+
+      expect(container.querySelector('aside')).toBeNull();
+    },
+  );
 
   it('is hidden when local events are switched off', () => {
     state.eventsEnabled = false;
