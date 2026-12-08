@@ -1,7 +1,10 @@
-// Furstodon: when the events block may appear in the home feed. At most once
-// a day: not within 24 hours of the last time it was shown or dismissed. Both
-// times live in localStorage; when it cannot be read or written, the block
+// Furstodon: when the events block may appear in the home feed. Always,
+// unless the user closed it with the X: then it stays away for 24 hours.
+// The time of that lives in localStorage; when it cannot be read, the block
 // stays away.
+//
+// The time it was last shown is still written (LAST_SHOWN_KEY), but no
+// longer counts: the block used to appear at most once a day.
 //
 // The decision is taken once per page load and then kept, so the block does
 // not vanish from the timeline when the user navigates away and back (which
@@ -25,10 +28,7 @@ const isRecent = (time: number | null, now: number) =>
 
 const decide = (now: number) => {
   try {
-    return (
-      !isRecent(readTime(LAST_SHOWN_KEY), now) &&
-      !isRecent(readTime(DISMISSED_KEY), now)
-    );
+    return !isRecent(readTime(DISMISSED_KEY), now);
   } catch {
     return false;
   }
@@ -49,7 +49,7 @@ const writeTime = (key: string, now: number) => {
   }
 };
 
-/** Call when the block appears with events */
+/** Call when the block appears with events; kept for the record only */
 export const markFeedBlockShown = (now = Date.now()) =>
   writeTime(LAST_SHOWN_KEY, now);
 

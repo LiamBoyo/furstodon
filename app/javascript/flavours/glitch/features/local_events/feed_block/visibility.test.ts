@@ -25,37 +25,49 @@ describe('events feed block visibility', () => {
     expect(isFeedBlockAllowed(NOW)).toBe(true);
   });
 
-  it('waits a day after it was shown', () => {
-    window.localStorage.setItem(LAST_SHOWN_KEY, (NOW - 23 * HOUR).toString());
+  it('comes back on every page load after it was shown', () => {
+    expect(isFeedBlockAllowed(NOW)).toBe(true);
+    markFeedBlockShown(NOW);
+
+    resetFeedBlockSession(); // a new page load, a minute later
+    expect(isFeedBlockAllowed(NOW + 60 * 1000)).toBe(true);
+  });
+
+  it('ignores the time it was last shown', () => {
+    window.localStorage.setItem(LAST_SHOWN_KEY, (NOW - HOUR).toString());
+
+    expect(isFeedBlockAllowed(NOW)).toBe(true);
+  });
+
+  it('stays away for 24 hours after it was dismissed', () => {
+    window.localStorage.setItem(DISMISSED_KEY, (NOW - 23 * HOUR).toString());
     expect(isFeedBlockAllowed(NOW)).toBe(false);
 
     resetFeedBlockSession();
     window.localStorage.setItem(
-      LAST_SHOWN_KEY,
+      DISMISSED_KEY,
       (NOW - FEED_BLOCK_INTERVAL_MS).toString(),
     );
     expect(isFeedBlockAllowed(NOW)).toBe(true);
   });
 
-  it('waits a day after it was dismissed', () => {
-    window.localStorage.setItem(DISMISSED_KEY, (NOW - HOUR).toString());
+  it('ignores a dismissal in the future and garbage', () => {
+    window.localStorage.setItem(DISMISSED_KEY, (NOW + HOUR).toString());
+    expect(isFeedBlockAllowed(NOW)).toBe(true);
 
-    expect(isFeedBlockAllowed(NOW)).toBe(false);
-  });
-
-  it('ignores times in the future and garbage', () => {
-    window.localStorage.setItem(LAST_SHOWN_KEY, (NOW + HOUR).toString());
+    resetFeedBlockSession();
     window.localStorage.setItem(DISMISSED_KEY, 'yesterday');
-
     expect(isFeedBlockAllowed(NOW)).toBe(true);
   });
 
-  it('keeps its decision for the page load once shown', () => {
+  it('keeps its decision for the page load', () => {
     expect(isFeedBlockAllowed(NOW)).toBe(true);
 
     markFeedBlockShown(NOW);
-
     expect(window.localStorage.getItem(LAST_SHOWN_KEY)).toBe(NOW.toString());
+
+    // Dismissed in another tab: this page keeps the block until reloaded
+    window.localStorage.setItem(DISMISSED_KEY, NOW.toString());
     expect(isFeedBlockAllowed(NOW + HOUR)).toBe(true);
 
     resetFeedBlockSession(); // a new page load
@@ -69,6 +81,9 @@ describe('events feed block visibility', () => {
 
     expect(isFeedBlockAllowed(NOW)).toBe(false);
     expect(window.localStorage.getItem(DISMISSED_KEY)).toBe(NOW.toString());
+
+    resetFeedBlockSession(); // still away after a reload the same day
+    expect(isFeedBlockAllowed(NOW + HOUR)).toBe(false);
   });
 
   it('stays away when localStorage throws', () => {
