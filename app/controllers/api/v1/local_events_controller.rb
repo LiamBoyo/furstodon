@@ -94,13 +94,11 @@ class Api::V1::LocalEventsController < Api::BaseController
   # Furstodon events-social: the home feed block. Events with followed
   # participants first (going counts twice), then the earliest.
   def feed_events
-    score = LocalEventFollowedAttending.new(current_account).score_sql
+    score = LocalEventFollowedAttending.new(current_account).score
+    events = LocalEvent.listed_publicly.upcoming.where.not(account_id: blocking_account_ids)
+    events = events.order(Arel::Nodes::Descending.new(score)) unless score.nil?
 
-    LocalEvent
-      .listed_publicly
-      .upcoming
-      .where.not(account_id: blocking_account_ids)
-      .order(Arel.sql("#{score} DESC"), starts_at: :asc, id: :asc)
+    events.order(starts_at: :asc, id: :asc)
   end
 
   def events_limit

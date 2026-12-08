@@ -61,18 +61,24 @@ class LocalEventFollowedAttending
       .to_a
   end
 
-  # Feed ranking as an SQL expression for ORDER BY on local_events: per event,
-  # going counts twice and interested once; 0 without followed participants.
-  # A correlated subquery, so it uses the (local_event_id, account_id) index.
-  def score_sql
-    return '0' if @viewer.nil?
+  # Feed ranking as an Arel expression for ORDER BY on local_events: per
+  # event, going counts twice and interested once; 0 without followed
+  # participants; nil for a signed-out viewer. A correlated subquery, so it
+  # uses the (local_event_id, account_id) index. Built from Arel nodes, so no
+  # SQL is written as a string.
+  def score
+    return nil if @viewer.nil?
 
-    going = LocalEventParticipation.statuses[:going]
+    participations = LocalEventParticipation.arel_table
+    weight = Arel::Nodes::Case.new
+      .when(participations[:status].eq(LocalEventParticipation.statuses[:going])).then(2)
+      .else(1)
+
     subquery = scope(nil)
-      .where('local_event_participations.local_event_id = local_events.id')
-      .select(Arel.sql("SUM(CASE WHEN local_event_participations.status = #{going} THEN 2 ELSE 1 END)"))
+      .where(participations[:local_event_id].eq(LocalEvent.arel_table[:id]))
+      .select(Arel::Nodes::Sum.new([weight]))
 
-    "COALESCE((#{subquery.to_sql}), 0)"
+    Arel::Nodes::NamedFunction.new('COALESCE', [subquery.arel, Arel::Nodes.build_quoted(0)])
   end
 
   private
