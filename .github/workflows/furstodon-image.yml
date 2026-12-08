@@ -16,6 +16,7 @@ on:
       - events-profile
       - name-tags
       - commissions
+      - events-social
   workflow_dispatch:
 
 permissions:
