@@ -669,21 +669,25 @@
   font-size: 14px;
 }
 
-// Furstodon: upcoming events between the posts of the home timeline. One
-// fixed height while loading and loaded, so nothing around it moves.
+// Furstodon: upcoming events between the posts of the home timeline. The
+// block has one fixed height, loading or loaded: the timeline's virtualized
+// list and scroll restoration rely on it. Change it only here.
+$events-feed-block-height: 196px;
+
 .events-feed-block {
   display: flex;
   flex-direction: column;
   gap: 8px;
   box-sizing: border-box;
-  height: 196px;
-  padding: 12px 0 16px;
+  height: $events-feed-block-height;
+  padding: 10px 0 12px;
   overflow: hidden;
   border-bottom: 1px solid var(--color-border-primary);
   color: var(--color-text-primary);
 
   &__header {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -692,8 +696,32 @@
 
   &__title {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__all {
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--color-text-brand);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-brand);
+      outline-offset: 1px;
+    }
   }
 
   &__dismiss {
@@ -714,8 +742,15 @@
     &:focus-visible {
       color: var(--color-text-primary);
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-brand);
+      outline-offset: 1px;
+    }
   }
 
+  // Scrolls sideways and snaps to cards; the right edge fades out to hint
+  // at more cards (the mask only uses alpha)
   &__scroller {
     display: flex;
     flex: 1;
@@ -723,62 +758,243 @@
     min-height: 0;
     margin: 0;
     padding: 0 16px;
-    overflow-x: auto;
+    overflow: auto hidden;
     overscroll-behavior-x: contain;
     list-style: none;
     scroll-padding-inline: 16px;
     scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-primary) transparent;
+    mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+
+    // Room at the end, so the last card scrolls out of the faded edge
+    &::after {
+      content: '';
+      flex: 0 0 24px;
+    }
   }
 
   &__item {
     display: flex;
     flex: 0 0 auto;
-    width: 200px;
+    width: 232px;
     scroll-snap-align: start;
   }
+}
 
-  &__card,
-  &__more {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 12px;
-    overflow: hidden;
-    border: 1px solid var(--color-border-primary);
-    border-radius: 12px;
-    background: var(--color-bg-secondary);
-    color: var(--color-text-primary);
-    text-decoration: none;
+.events-feed-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 34px 10px 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  text-decoration: none;
 
-    &:hover,
-    &:focus-visible {
-      border-color: var(--color-text-brand);
+  &:hover {
+    border-color: var(--color-text-brand);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: -2px;
+  }
+
+  // Someone the user follows takes part: a soft purple edge
+  &--followed {
+    border-color: color-mix(
+      in srgb,
+      var(--color-text-brand) 65%,
+      var(--color-border-primary)
+    );
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--color-text-brand) 25%, transparent);
+  }
+
+  &--placeholder {
+    padding: 0;
+    opacity: 0.6;
+  }
+
+  // Top half: a cover image or a gradient, fading into the card
+  &__banner {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black 30%, transparent);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--cover {
+      opacity: 1;
+    }
+
+    // Picked from the slug (bannerVariant): purple and gold only
+    &--0 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-600),
+        var(--color-indigo-300)
+      );
+    }
+
+    &--1 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-700),
+        var(--color-orange-400)
+      );
+    }
+
+    &--2 {
+      background: linear-gradient(
+        135deg,
+        var(--color-orange-300),
+        var(--color-indigo-500)
+      );
+    }
+
+    &--3 {
+      background: linear-gradient(
+        160deg,
+        var(--color-indigo-400),
+        var(--color-indigo-800)
+      );
+    }
+
+    &--4 {
+      background: linear-gradient(
+        120deg,
+        var(--color-orange-500),
+        var(--color-orange-200)
+      );
+    }
+
+    &--5 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-300),
+        var(--color-orange-300)
+      );
     }
   }
 
-  &__more {
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-brand);
-    font-weight: 600;
+  &__top {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    min-width: 0;
   }
 
-  &__card__title {
+  &__date {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 48px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 8px;
+    background: var(--color-bg-primary);
+    line-height: 1.1;
+
+    &__month {
+      color: var(--color-text-brand);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    &__day {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    &__time {
+      color: var(--color-text-secondary);
+      font-size: 10px;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__title {
     display: -webkit-box;
     overflow: hidden;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 16px;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
 
-  &__card__date,
-  &__card__followed {
+  &__location {
     overflow: hidden;
     color: var(--color-text-secondary);
-    font-size: 14px;
+    font-size: 12px;
+    line-height: 15px;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  &__attendance {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    height: 18px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+
+    &__text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__avatars {
+    display: flex;
+    flex: 0 0 auto;
+
+    img {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border: 2px solid var(--color-bg-secondary);
+      border-radius: 50%;
+      background: var(--color-bg-primary);
+      object-fit: cover;
+
+      & + img {
+        margin-inline-start: -6px;
+      }
+    }
+  }
+
+  .followed-attending__name {
+    color: var(--color-text-primary);
+    font-weight: 600;
   }
 }

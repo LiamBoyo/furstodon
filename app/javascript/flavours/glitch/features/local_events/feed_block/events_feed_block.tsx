@@ -1,7 +1,7 @@
 // Furstodon: a block of upcoming events between the posts of the home
 // timeline (see ./insert.ts): a horizontally scrolling row of up to six event
-// cards and a "More events" link. Events with followed participants come
-// first (/api/v1/local_events?scope=feed).
+// cards (see ./event_feed_card.tsx) and a "More events" link. Events with
+// followed participants come first (/api/v1/local_events?scope=feed).
 //
 // The block keeps one fixed height whether loading or loaded, and the events
 // are fetched once per page load, so it never shifts the posts around it or
@@ -24,9 +24,7 @@ import { XIcon } from '@phosphor-icons/react';
 import { apiGetLocalEvents } from 'flavours/glitch/api/local_events';
 import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
 
-import { FollowedAttendingCount } from '../components/followed_attending';
-import { eventPath, formatEventStart } from '../utils';
-
+import { EventFeedCard } from './event_feed_card';
 import {
   dismissFeedBlock,
   isFeedBlockAllowed,
@@ -96,26 +94,8 @@ export const resetFeedBlockEvents = () => {
   feedState = { status: 'idle' };
 };
 
-const EventCard: React.FC<{ event: ApiLocalEventJSON }> = ({ event }) => {
-  const intl = useIntl();
-
-  return (
-    <li className='events-feed-block__item'>
-      <Link to={eventPath(event.slug)} className='events-feed-block__card'>
-        <span className='events-feed-block__card__title'>{event.title}</span>
-        <time
-          dateTime={event.starts_at}
-          className='events-feed-block__card__date'
-        >
-          {formatEventStart(intl, event.starts_at)}
-        </time>
-        <span className='events-feed-block__card__followed'>
-          <FollowedAttendingCount summary={event.followed_attending} />
-        </span>
-      </Link>
-    </li>
-  );
-};
+/** Cards shown while loading, so the row is not empty */
+const PLACEHOLDER_CARDS = 3;
 
 export const EventsFeedBlock: React.FC = () => {
   const intl = useIntl();
@@ -154,23 +134,34 @@ export const EventsFeedBlock: React.FC = () => {
             defaultMessage='Upcoming events'
           />
         </h2>
-        <button
-          type='button'
-          className='events-feed-block__dismiss'
-          aria-label={intl.formatMessage(messages.dismiss)}
-          title={intl.formatMessage(messages.dismiss)}
-          onClick={handleDismiss}
-        >
-          <XIcon aria-hidden />
-        </button>
+        <div className='events-feed-block__actions'>
+          <Link to='/events' className='events-feed-block__all'>
+            <FormattedMessage id='events_feed_block.all' defaultMessage='All' />
+          </Link>
+          <button
+            type='button'
+            className='events-feed-block__dismiss'
+            aria-label={intl.formatMessage(messages.dismiss)}
+            title={intl.formatMessage(messages.dismiss)}
+            onClick={handleDismiss}
+          >
+            <XIcon aria-hidden />
+          </button>
+        </div>
       </div>
 
       {loading ? (
-        <div className='events-feed-block__scroller' aria-hidden />
+        <div className='events-feed-block__scroller' aria-hidden>
+          {Array.from({ length: PLACEHOLDER_CARDS }, (_, i) => (
+            <div key={i} className='events-feed-block__item'>
+              <div className='events-feed-card events-feed-card--placeholder' />
+            </div>
+          ))}
+        </div>
       ) : (
         <ul className='events-feed-block__scroller' aria-labelledby={headingId}>
           {state.events.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventFeedCard key={event.id} event={event} coverUrl={null} />
           ))}
           <li className='events-feed-block__item'>
             <Link to='/events' className='events-feed-block__more'>

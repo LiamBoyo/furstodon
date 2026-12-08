@@ -149,7 +149,9 @@ export const FollowedAttending: React.FC<{
   onShowAll?: () => void;
   /** Whether that list is open (aria-expanded) */
   showAllExpanded?: boolean;
-}> = ({ summary, onShowAll, showAllExpanded }) => {
+  /** Plain names instead of profile links, e.g. inside a card that is a link */
+  linkNames?: boolean;
+}> = ({ summary, onShowAll, showAllExpanded, linkNames = true }) => {
   if (!summary) return null;
 
   const total = summary.going_count + summary.interested_count;
@@ -157,15 +159,21 @@ export const FollowedAttending: React.FC<{
   if (total === 0) return null;
   if (samples.length === 0) return <FollowedAttendingCount summary={summary} />;
 
-  const names = samples.map(({ account }) => (
-    <Link
-      key={account.id}
-      to={`/@${account.acct}`}
-      className='followed-attending__name'
-    >
-      <bdi>{account.display_name || account.username}</bdi>
-    </Link>
-  ));
+  const names = samples.map(({ account }) =>
+    linkNames ? (
+      <Link
+        key={account.id}
+        to={`/@${account.acct}`}
+        className='followed-attending__name'
+      >
+        <bdi>{account.display_name || account.username}</bdi>
+      </Link>
+    ) : (
+      <bdi key={account.id} className='followed-attending__name'>
+        {account.display_name || account.username}
+      </bdi>
+    ),
+  );
 
   const kind = kindOf(summary);
   const others = total - samples.length;
