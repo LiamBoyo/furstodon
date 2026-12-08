@@ -134,3 +134,30 @@ describe('UpcomingEventsCard', () => {
     });
   });
 });
+
+describe('UpcomingEventsCard followed attending', () => {
+  it('shows which followed accounts take part', async () => {
+    api.apiGetLocalEvents.mockResolvedValue([
+      makeEvent({
+        followed_attending: {
+          going_count: 0,
+          interested_count: 1,
+          accounts: [
+            {
+              status: 'interested',
+              account: accountFactoryAPI({ display_name: 'ThunderWolf' }),
+            },
+          ],
+        },
+      }),
+      makeEvent({ followed_attending: null }),
+    ]);
+
+    const { container } = render(<UpcomingEventsCard />);
+
+    await screen.findByText('ThunderWolf');
+    const followed = container.querySelectorAll('.followed-attending');
+    expect(followed).toHaveLength(1);
+    expect(followed[0]?.textContent).toBe('ThunderWolf is interested');
+  });
+});

@@ -1,6 +1,7 @@
 // Furstodon: "Upcoming events" card in the empty right-hand column of the
 // single-column layout. Shows the next public events with their dates and
-// how many people are interested (interested + going).
+// how many people are interested (interested + going), and which followed
+// accounts take part.
 
 import { useEffect, useId, useState } from 'react';
 
@@ -12,6 +13,8 @@ import { apiGetLocalEvents } from 'flavours/glitch/api/local_events';
 import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
 
 import { eventPath, formatEventStart } from '../utils';
+
+import { FollowedAttending } from './followed_attending';
 
 export const UPCOMING_EVENTS_LIMIT = 5;
 
@@ -95,6 +98,11 @@ export const UpcomingEventsCard: React.FC = () => {
                   values={{ count: event.participants_count }}
                 />
               </span>
+              {event.followed_attending && (
+                <span className='upcoming-events-card__followed'>
+                  <FollowedAttending summary={event.followed_attending} />
+                </span>
+              )}
             </li>
           ))}
         </ul>
