@@ -26,6 +26,7 @@ module LocalEventsApiConcern
         .where(account_id: current_account.id, local_event_id: events.map(&:id))
         .pluck(:local_event_id, :status)
         .to_h
+      options[:followed_attending] = LocalEventFollowedAttending.new(current_account).summaries(events)
     end
 
     options

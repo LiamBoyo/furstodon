@@ -35,7 +35,7 @@ class LocalEventFollowedAttending
     rows = sample_rows(event_ids)
     return {} if rows.empty?
 
-    accounts = Account.includes(:account_stat, :user).where(id: rows.pluck('account_id')).index_by(&:id)
+    accounts = Account.includes(:account_stat, user: :role).where(id: rows.pluck('account_id')).index_by(&:id)
 
     rows.group_by { |row| row['local_event_id'] }.transform_values do |event_rows|
       first = event_rows.first
@@ -55,7 +55,7 @@ class LocalEventFollowedAttending
     return [] if @viewer.nil? || eligible_event_ids([event]).empty?
 
     scope([event.id])
-      .includes(account: [:account_stat, :user])
+      .includes(account: [:account_stat, { user: :role }])
       .order(status: :desc, created_at: :asc, id: :asc)
       .limit(PARTICIPANTS_LIMIT)
       .to_a
