@@ -38,6 +38,7 @@ import { useIdentity } from 'flavours/glitch/identity_context';
 import { useAppDispatch } from 'flavours/glitch/store';
 
 import { EventUrl } from './components/event_url';
+import { FollowedAttendingSection } from './components/followed_attending_section';
 import { InvitationsSection } from './components/invitations_section';
 import { NameTagButton } from './components/name_tag_button';
 import { eventPath, formatEventDates } from './utils';
@@ -372,6 +373,10 @@ export const LocalEventDetail: React.FC<{ multiColumn?: boolean }> = ({
                   />
                 </Button>
               </div>
+            )}
+
+            {signedIn && (
+              <FollowedAttendingSection key={event.slug} event={event} />
             )}
 
             {signedIn && <Participants slug={event.slug} version={version} />}

@@ -17,6 +17,7 @@
   "commission.settings.url": "Link",
   "commission.settings.url_hint": "http:// vagy https:// cím, pl. a feltételeid vagy az árlistád.",
   "followed_attending.compact": "{count} követett fiók",
+  "followed_attending.load_error": "A listát nem sikerült betölteni.",
   "followed_attending.more_going": "{a}, {b} és még <more>{others} követett fiók</more> részt vesznek",
   "followed_attending.more_interested": "{a}, {b} és még <more>{others} követett fiók</more> érdeklődnek",
   "followed_attending.more_mixed": "{a}, {b} és még <more>{others} követett fiók</more> részt vesznek vagy érdeklődnek",

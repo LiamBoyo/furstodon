@@ -55,6 +55,7 @@
   "federation.local_only.short": "Local-only",
   "firehose.column_settings.allow_local_only": "Show local-only posts in \"All\"",
   "followed_attending.compact": "{count, plural, one {# account you follow} other {# accounts you follow}}",
+  "followed_attending.load_error": "The list could not be loaded.",
   "followed_attending.more_going": "{a}, {b} and <more>{others, plural, one {# other account you follow} other {# other accounts you follow}}</more> are going",
   "followed_attending.more_interested": "{a}, {b} and <more>{others, plural, one {# other account you follow} other {# other accounts you follow}}</more> are interested",
   "followed_attending.more_mixed": "{a}, {b} and <more>{others, plural, one {# other account you follow} other {# other accounts you follow}}</more> are going or interested",

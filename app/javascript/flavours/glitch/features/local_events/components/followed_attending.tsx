@@ -78,12 +78,14 @@ const MoreNames: React.FC<{
   others: number;
   kind: Kind;
   onShowAll?: () => void;
-}> = ({ a, b, others, kind, onShowAll }) => {
+  expanded?: boolean;
+}> = ({ a, b, others, kind, onShowAll, expanded }) => {
   const more = (chunks: React.ReactNode) =>
     onShowAll ? (
       <button
         type='button'
         className='link-button followed-attending__more'
+        aria-expanded={expanded}
         onClick={onShowAll}
       >
         {chunks}
@@ -145,7 +147,9 @@ export const FollowedAttending: React.FC<{
   summary: ApiLocalEventFollowedAttendingJSON | null | undefined;
   /** Makes "N other accounts you follow" a button that opens the full list */
   onShowAll?: () => void;
-}> = ({ summary, onShowAll }) => {
+  /** Whether that list is open (aria-expanded) */
+  showAllExpanded?: boolean;
+}> = ({ summary, onShowAll, showAllExpanded }) => {
   if (!summary) return null;
 
   const total = summary.going_count + summary.interested_count;
@@ -180,6 +184,7 @@ export const FollowedAttending: React.FC<{
         others={others}
         kind={kind}
         onShowAll={onShowAll}
+        expanded={showAllExpanded}
       />
     );
   }
