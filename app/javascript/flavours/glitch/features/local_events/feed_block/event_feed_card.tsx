@@ -1,6 +1,7 @@
 // Furstodon: one event card in the home feed events block. A banner over the
-// top half fades into the card; a date badge, the name and the place sit on
-// it, and a bottom row tells who takes part. The card is one link.
+// top half fades into the card; a date badge (month and day), the name and a
+// meta line (start time · place) sit on it, and a bottom row tells who takes
+// part. The card is one link.
 //
 // The banner shows coverUrl when there is one (event covers are planned, so
 // it is always null for now), otherwise one of a few purple and gold
@@ -13,7 +14,12 @@ import { Link } from 'react-router-dom';
 import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
 
 import { FollowedAttending } from '../components/followed_attending';
-import { eventPath, formatEventStart, safeEventUrl } from '../utils';
+import {
+  eventPath,
+  formatEventStart,
+  formatEventTime,
+  safeEventUrl,
+} from '../utils';
 
 /** Number of banner gradients, see .events-feed-card__banner--N in the styles */
 export const BANNER_VARIANTS = 6;
@@ -68,10 +74,33 @@ const DateBadge: React.FC<{ startsAt: string }> = ({ startsAt }) => {
       <span className='events-feed-card__date__day' aria-hidden>
         {intl.formatDate(date, { day: 'numeric' })}
       </span>
-      <span className='events-feed-card__date__time' aria-hidden>
-        {intl.formatTime(date, { hour: '2-digit', minute: '2-digit' })}
-      </span>
     </time>
+  );
+};
+
+/**
+ * "18:30 · Place", or the time alone. The time is only for the eye (the
+ * badge's sr-only date says it); the place is read out.
+ */
+const Meta: React.FC<{ event: ApiLocalEventJSON }> = ({ event }) => {
+  const intl = useIntl();
+
+  return (
+    <span className='events-feed-card__meta'>
+      <span className='events-feed-card__meta__time' aria-hidden>
+        {formatEventTime(intl, event.starts_at)}
+      </span>
+      {event.location && (
+        <>
+          <span className='events-feed-card__meta__separator' aria-hidden>
+            {' · '}
+          </span>
+          <span className='events-feed-card__meta__location'>
+            {event.location}
+          </span>
+        </>
+      )}
+    </span>
   );
 };
 
@@ -139,11 +168,7 @@ export const EventFeedCard: React.FC<{
           <DateBadge startsAt={event.starts_at} />
           <span className='events-feed-card__text'>
             <span className='events-feed-card__title'>{event.title}</span>
-            {event.location && (
-              <span className='events-feed-card__location'>
-                {event.location}
-              </span>
-            )}
+            <Meta event={event} />
           </span>
         </span>
 

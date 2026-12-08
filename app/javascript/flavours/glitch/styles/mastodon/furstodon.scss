@@ -915,35 +915,36 @@ $events-feed-block-height: 196px;
     min-width: 0;
   }
 
+  // Month over day, centred; the time is in the meta line under the title
   &__date {
     display: flex;
     flex: 0 0 auto;
     flex-direction: column;
+    gap: 2px;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 44px;
-    height: 48px;
+    width: 40px;
+    height: 42px;
+    overflow: hidden;
     border: 1px solid var(--color-border-primary);
     border-radius: 8px;
     background: var(--color-bg-primary);
-    line-height: 1.1;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
 
     &__month {
       color: var(--color-text-brand);
       font-size: 10px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
     &__day {
       font-size: 18px;
       font-weight: 700;
-    }
-
-    &__time {
-      color: var(--color-text-secondary);
-      font-size: 10px;
     }
   }
 
@@ -954,23 +955,31 @@ $events-feed-block-height: 196px;
     min-width: 0;
   }
 
+  // At most two lines; a long word breaks instead of running out
   &__title {
     display: -webkit-box;
     overflow: hidden;
     font-size: 14px;
     font-weight: 600;
     line-height: 16px;
+    overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
 
-  &__location {
+  // "18:30 · Place": always one line, a long place ends in an ellipsis
+  &__meta {
+    display: block;
     overflow: hidden;
     color: var(--color-text-secondary);
     font-size: 12px;
     line-height: 15px;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    &__time {
+      font-variant-numeric: tabular-nums;
+    }
   }
 
   &__attendance {

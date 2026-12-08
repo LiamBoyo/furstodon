@@ -78,6 +78,10 @@ export const formatEventDates = (
   return `${startText} – ${endText}`;
 };
 
+/** "18:30" (or "6:30 PM"), the start time alone in the user's locale */
+export const formatEventTime = (intl: IntlShape, iso: string) =>
+  intl.formatTime(new Date(iso), TIME);
+
 /** "Dec 24, 18:30", short form for the sidebar card */
 export const formatEventStart = (intl: IntlShape, iso: string) =>
   intl.formatDate(new Date(iso), {
