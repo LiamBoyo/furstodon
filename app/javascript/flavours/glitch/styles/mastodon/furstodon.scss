@@ -822,6 +822,22 @@ $events-feed-block-height: 196px;
     opacity: 0.6;
   }
 
+  // "More events": same box as an event card, icon over the label
+  &--more {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    color: var(--color-text-brand);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__more-icon {
+    width: 32px;
+    height: 32px;
+  }
+
   // Top half: a cover image or a gradient, fading into the card
   &__banner {
     position: absolute;

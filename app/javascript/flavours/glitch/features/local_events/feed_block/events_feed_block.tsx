@@ -19,7 +19,7 @@ import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import { Link } from 'react-router-dom';
 
-import { XIcon } from '@phosphor-icons/react';
+import { CalendarDotsIcon, XIcon } from '@phosphor-icons/react';
 
 import { apiGetLocalEvents } from 'flavours/glitch/api/local_events';
 import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
@@ -94,6 +94,21 @@ export const resetFeedBlockEvents = () => {
   feedState = { status: 'idle' };
 };
 
+/** The last card of the row: to the events page, as big as the others */
+const MoreEventsCard: React.FC = () => (
+  <li className='events-feed-block__item'>
+    <Link to='/events' className='events-feed-card events-feed-card--more'>
+      <CalendarDotsIcon aria-hidden className='events-feed-card__more-icon' />
+      <span className='events-feed-card__more-label'>
+        <FormattedMessage
+          id='events_feed_block.more'
+          defaultMessage='More events'
+        />
+      </span>
+    </Link>
+  </li>
+);
+
 /** Cards shown while loading, so the row is not empty */
 const PLACEHOLDER_CARDS = 3;
 
@@ -163,14 +178,7 @@ export const EventsFeedBlock: React.FC = () => {
           {state.events.map((event) => (
             <EventFeedCard key={event.id} event={event} coverUrl={null} />
           ))}
-          <li className='events-feed-block__item'>
-            <Link to='/events' className='events-feed-block__more'>
-              <FormattedMessage
-                id='events_feed_block.more'
-                defaultMessage='More events'
-              />
-            </Link>
-          </li>
+          <MoreEventsCard />
         </ul>
       )}
     </div>
