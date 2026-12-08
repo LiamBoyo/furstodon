@@ -17,6 +17,7 @@ on:
       - name-tags
       - commissions
       - events-social
+      - events-feed-polish
   workflow_dispatch:
 
 permissions:

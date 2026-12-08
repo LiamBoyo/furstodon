@@ -161,3 +161,46 @@ describe('EventsFeedBlock', () => {
     expect(api.apiGetLocalEvents).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('EventsFeedBlock layout', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    resetFeedBlockSession();
+    resetFeedBlockEvents();
+    api.apiGetLocalEvents.mockReset();
+  });
+
+  it('has an All link in the header and a More events card at the end', async () => {
+    api.apiGetLocalEvents.mockResolvedValue([makeEvent(), makeEvent()]);
+
+    const { container } = render(<EventsFeedBlock />);
+
+    const more = await screen.findByRole('link', { name: 'More events' });
+    expect(more.classList.contains('events-feed-card--more')).toBe(true);
+    expect(more.getAttribute('href')).toBe('/events');
+
+    const items = container.querySelectorAll(
+      '.events-feed-block__scroller > li',
+    );
+    expect(items).toHaveLength(3);
+    expect(items[2]?.contains(more)).toBe(true);
+
+    const all = screen.getByRole('link', { name: 'All' });
+    expect(all.getAttribute('href')).toBe('/events');
+    expect(
+      container.querySelector('.events-feed-block__header')?.contains(all),
+    ).toBe(true);
+  });
+
+  it('fills the row with hidden placeholder cards while loading', () => {
+    api.apiGetLocalEvents.mockReturnValue(new Promise(() => undefined));
+
+    const { container } = render(<EventsFeedBlock />);
+
+    const scroller = container.querySelector('.events-feed-block__scroller');
+    expect(scroller?.getAttribute('aria-hidden')).toBe('true');
+    expect(
+      scroller?.querySelectorAll('.events-feed-card--placeholder'),
+    ).toHaveLength(3);
+  });
+});
