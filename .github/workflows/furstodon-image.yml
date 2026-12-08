@@ -18,6 +18,7 @@ on:
       - commissions
       - events-social
       - events-feed-polish
+      - events-feed-polish-2
   workflow_dispatch:
 
 permissions:
