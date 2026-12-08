@@ -76,7 +76,7 @@ describe('bannerVariant', () => {
 });
 
 describe('EventFeedCard', () => {
-  it('is one link to the event with the name, place and date badge', () => {
+  it('is one link to the event with the name, a meta line and the date badge', () => {
     const { container } = renderCard(makeEvent());
 
     const links = screen.getAllByRole('link');
@@ -93,17 +93,55 @@ describe('EventFeedCard', () => {
     expect(
       container.querySelector('.events-feed-card__date__day')?.textContent,
     ).toBe('24');
-    expect(
-      container.querySelector('.events-feed-card__date__time')?.textContent,
-    ).toMatch(/\d{1,2}:\d{2}/);
-    // The visual parts are hidden from screen readers, the full date is not
-    expect(badge?.querySelector('.sr-only')?.textContent).toContain('Dec');
+    // Month and day only: the time is in the meta line
+    expect(badge?.querySelectorAll('[aria-hidden]')).toHaveLength(2);
+    expect(container.querySelector('.events-feed-card__date__time')).toBeNull();
   });
 
-  it('leaves the place out when there is none', () => {
+  it('puts the time and the place in one meta line under the title', () => {
+    const { container } = renderCard(makeEvent());
+
+    const meta = container.querySelector('.events-feed-card__meta');
+    expect(
+      container.querySelector('.events-feed-card__title')?.nextElementSibling,
+    ).toBe(meta);
+    expect(meta?.textContent).toMatch(/^\d{1,2}:\d{2}\s?[AP]M · Rosemont, IL$/);
+  });
+
+  it('keeps the full date with the time for screen readers', () => {
+    const { container } = renderCard(makeEvent());
+
+    const time = container.querySelector('.events-feed-card__meta__time');
+    const srOnly = container.querySelector('.events-feed-card__date .sr-only');
+
+    expect(srOnly?.textContent).toContain('Dec');
+    expect(srOnly?.textContent).toContain(time?.textContent);
+    // The time and the dot are only for the eye, the place is read out
+    expect(time?.getAttribute('aria-hidden')).toBe('true');
+    expect(
+      container
+        .querySelector('.events-feed-card__meta__separator')
+        ?.getAttribute('aria-hidden'),
+    ).toBe('true');
+    expect(
+      container
+        .querySelector('.events-feed-card__meta__location')
+        ?.hasAttribute('aria-hidden'),
+    ).toBe(false);
+  });
+
+  it('shows only the time when there is no place', () => {
     const { container } = renderCard(makeEvent({ location: '' }));
 
-    expect(container.querySelector('.events-feed-card__location')).toBeNull();
+    expect(
+      container.querySelector('.events-feed-card__meta')?.textContent,
+    ).toMatch(/^\d{1,2}:\d{2}\s?[AP]M$/);
+    expect(
+      container.querySelector('.events-feed-card__meta__separator'),
+    ).toBeNull();
+    expect(
+      container.querySelector('.events-feed-card__meta__location'),
+    ).toBeNull();
   });
 
   it('shows a gradient banner picked from the slug without a cover', () => {
@@ -185,6 +223,13 @@ describe('EventFeedCard', () => {
     expect(
       container.querySelector('.events-feed-card__attendance')?.textContent,
     ).toBe('5 részt vesz');
+    // 24-hour time in Hungarian, as everywhere else in the UI
+    expect(
+      container.querySelector('.events-feed-card__meta')?.textContent,
+    ).toMatch(/^\d{2}:\d{2} · Rosemont, IL$/);
+    expect(
+      container.querySelector('.events-feed-card__date__month')?.textContent,
+    ).toBe('dec.');
   });
 
   it('has no bottom row when nobody is going', () => {
