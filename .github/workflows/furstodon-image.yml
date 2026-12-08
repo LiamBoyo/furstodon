@@ -19,6 +19,7 @@ on:
       - events-social
       - events-feed-polish
       - events-feed-polish-2
+      - events-feed-always
   workflow_dispatch:
 
 permissions:
