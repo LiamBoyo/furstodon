@@ -10,6 +10,8 @@ import type { ApiLocalEventJSON } from 'flavours/glitch/api_types/local_events';
 
 import { eventPath, formatEventDates } from '../utils';
 
+import { FollowedAttending } from './followed_attending';
+
 export const EventListItem: React.FC<{ event: ApiLocalEventJSON }> = ({
   event,
 }) => {
@@ -64,6 +66,12 @@ export const EventListItem: React.FC<{ event: ApiLocalEventJSON }> = ({
           </span>
         )}
       </span>
+
+      {event.followed_attending && (
+        <span className='local-events__item__meta'>
+          <FollowedAttending summary={event.followed_attending} />
+        </span>
+      )}
     </li>
   );
 };

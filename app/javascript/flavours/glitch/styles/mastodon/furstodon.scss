@@ -473,7 +473,8 @@
   }
 
   &__meta,
-  &__empty {
+  &__empty,
+  &__followed {
     margin: 0;
     color: var(--color-text-secondary);
     font-size: 14px;
@@ -629,5 +630,155 @@
     margin: 0;
     color: var(--color-text-error);
     font-size: 14px;
+  }
+}
+
+// Furstodon: "X, Y and 3 other accounts you follow are going" on events
+.followed-attending {
+  overflow-wrap: anywhere;
+
+  &__name {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__more {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-brand);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.local-event__followed-summary {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+// Furstodon: upcoming events between the posts of the home timeline. One
+// fixed height while loading and loaded, so nothing around it moves.
+.events-feed-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 196px;
+  padding: 12px 0 16px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-primary);
+  color: var(--color-text-primary);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__dismiss {
+    display: flex;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__scroller {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    list-style: none;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+  }
+
+  &__item {
+    display: flex;
+    flex: 0 0 auto;
+    width: 200px;
+    scroll-snap-align: start;
+  }
+
+  &__card,
+  &__more {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 12px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-text-brand);
+    }
+  }
+
+  &__more {
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-brand);
+    font-weight: 600;
+  }
+
+  &__card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-weight: 600;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__card__date,
+  &__card__followed {
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

@@ -54,3 +54,40 @@ describe('EventListItem short name', () => {
     expect(container.querySelector('.local-event__short-tag')).toBeNull();
   });
 });
+
+describe('EventListItem followed attending', () => {
+  it('shows the followed accounts that take part', () => {
+    const { container } = render(
+      <ul>
+        <EventListItem
+          event={makeEvent({
+            followed_attending: {
+              going_count: 1,
+              interested_count: 0,
+              accounts: [
+                {
+                  status: 'going',
+                  account: accountFactoryAPI({ display_name: 'FastFox' }),
+                },
+              ],
+            },
+          })}
+        />
+      </ul>,
+    );
+
+    expect(container.querySelector('.followed-attending')?.textContent).toBe(
+      'FastFox is going',
+    );
+  });
+
+  it('shows nothing when no followed account takes part', () => {
+    const { container } = render(
+      <ul>
+        <EventListItem event={makeEvent({ followed_attending: null })} />
+      </ul>,
+    );
+
+    expect(container.querySelector('.followed-attending')).toBeNull();
+  });
+});

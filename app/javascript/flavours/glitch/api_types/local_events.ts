@@ -8,6 +8,12 @@ export type LocalEventParticipationStatus = 'interested' | 'going';
 
 export type LocalEventsScope = 'upcoming' | 'mine' | 'invited';
 
+/**
+ * Scopes of /api/v1/local_events; feed: up to 6 events for the home feed
+ * block, those with followed participants first
+ */
+export type LocalEventsApiScope = LocalEventsScope | 'feed';
+
 export interface ApiLocalEventJSON {
   id: string;
   slug: string;
@@ -41,6 +47,11 @@ export interface ApiLocalEventJSON {
   name_tag_text?: string | null;
   /** Whether the current account shows this event in its name tag */
   in_my_name_tag?: boolean;
+  /**
+   * Accounts the current user follows that are going or interested (public
+   * events only, signed in); null when none, missing when not computed
+   */
+  followed_attending?: ApiLocalEventFollowedAttendingJSON | null;
   created_at: string;
   updated_at: string;
   account: ApiAccountJSON;
@@ -60,6 +71,14 @@ export interface ApiLocalEventPayload {
 export interface ApiLocalEventParticipantJSON {
   status: LocalEventParticipationStatus;
   account: ApiAccountJSON;
+}
+
+/** Followed accounts going to or interested in an event: counts, 2 samples */
+export interface ApiLocalEventFollowedAttendingJSON {
+  going_count: number;
+  interested_count: number;
+  /** Up to two, going first */
+  accounts: ApiLocalEventParticipantJSON[];
 }
 
 /** /api/v1/local_events/profile_settings */

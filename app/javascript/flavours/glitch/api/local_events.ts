@@ -15,14 +15,14 @@ import type {
   ApiLocalEventPayload,
   ApiLocalEventProfileSettingsJSON,
   LocalEventParticipationStatus,
-  LocalEventsScope,
+  LocalEventsApiScope,
 } from '../api_types/local_events';
 
 const eventUrl = (slug: string) =>
   `v1/local_events/${encodeURIComponent(slug)}` as const;
 
 export const apiGetLocalEvents = (
-  params: { scope?: LocalEventsScope; limit?: number; offset?: number } = {},
+  params: { scope?: LocalEventsApiScope; limit?: number; offset?: number } = {},
   signal?: AbortSignal,
 ) => apiRequestGet<ApiLocalEventJSON[]>('v1/local_events', params, { signal });
 
@@ -57,6 +57,17 @@ export const apiGetLocalEventParticipants = (
 ) =>
   apiRequestGet<ApiLocalEventParticipantJSON[]>(
     `${eventUrl(slug)}/participants`,
+    undefined,
+    { signal },
+  );
+
+/** Followed accounts going to or interested in a public event, going first */
+export const apiGetLocalEventFollowedParticipants = (
+  slug: string,
+  signal?: AbortSignal,
+) =>
+  apiRequestGet<ApiLocalEventParticipantJSON[]>(
+    `${eventUrl(slug)}/followed_participants`,
     undefined,
     { signal },
   );

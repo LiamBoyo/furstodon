@@ -8,7 +8,8 @@ class Api::V1::LocalEventsController < Api::BaseController
 
   DEFAULT_LIMIT = 20
   MAX_LIMIT = 40
-  SCOPES = %w(upcoming mine invited).freeze
+  SCOPES = %w(upcoming mine invited feed).freeze
+  FEED_LIMIT = 6
 
   rescue_from ActiveRecord::RecordInvalid do |e|
     render json: { error: ValidationErrorFormatter.new(e).as_json }, status: 422
@@ -25,7 +26,7 @@ class Api::V1::LocalEventsController < Api::BaseController
   def index
     authorize LocalEvent, :index?
 
-    events = scoped_events.offset(offset_param).limit(limit_param(DEFAULT_LIMIT, MAX_LIMIT)).to_a
+    events = scoped_events.offset(offset_param).limit(events_limit).to_a
 
     render json: events, each_serializer: REST::LocalEventSerializer, **serializer_options_for(events)
   end
@@ -75,6 +76,8 @@ class Api::V1::LocalEventsController < Api::BaseController
                  .where(id: current_account.local_event_invitations.select(:local_event_id))
                  .where.not(account_id: blocking_account_ids)
                  .chronological
+             when 'feed'
+               feed_events
              else
                LocalEvent
                  .listed_publicly
@@ -83,7 +86,24 @@ class Api::V1::LocalEventsController < Api::BaseController
                  .chronological
              end
 
-    events.includes(:account)
+    # preload, not includes: the feed's ORDER BY names other tables, which
+    # would turn includes into a second JOIN of accounts
+    events.preload(:account)
+  end
+
+  # Furstodon events-social: the home feed block. Events with followed
+  # participants first (going counts twice), then the earliest.
+  def feed_events
+    score = LocalEventFollowedAttending.new(current_account).score
+    events = LocalEvent.listed_publicly.upcoming.where.not(account_id: blocking_account_ids)
+    events = events.order(Arel::Nodes::Descending.new(score)) unless score.nil?
+
+    events.order(starts_at: :asc, id: :asc)
+  end
+
+  def events_limit
+    limit = limit_param(DEFAULT_LIMIT, MAX_LIMIT)
+    params[:scope] == 'feed' ? [limit, FEED_LIMIT].min : limit
   end
 
   def blocking_account_ids
