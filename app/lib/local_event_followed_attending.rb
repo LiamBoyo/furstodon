@@ -61,16 +61,32 @@ class LocalEventFollowedAttending
       .to_a
   end
 
+  # Feed ranking as an SQL expression for ORDER BY on local_events: per event,
+  # going counts twice and interested once; 0 without followed participants.
+  # A correlated subquery, so it uses the (local_event_id, account_id) index.
+  def score_sql
+    return '0' if @viewer.nil?
+
+    going = LocalEventParticipation.statuses[:going]
+    subquery = scope(nil)
+      .where('local_event_participations.local_event_id = local_events.id')
+      .select(Arel.sql("SUM(CASE WHEN local_event_participations.status = #{going} THEN 2 ELSE 1 END)"))
+
+    "COALESCE((#{subquery.to_sql}), 0)"
+  end
+
   private
 
   def eligible_event_ids(events)
     events.select { |event| event.public_visibility? && !event.hidden? }.map(&:id)
   end
 
-  # Participations in the given events by accounts the viewer may see here
+  # Participations in the given events (all with nil) by accounts the viewer
+  # may see here
   def scope(event_ids)
-    LocalEventParticipation
-      .where(local_event_id: event_ids)
+    participations = event_ids.nil? ? LocalEventParticipation.all : LocalEventParticipation.where(local_event_id: event_ids)
+
+    participations
       .joins(:account)
       .merge(Account.without_suspended)
       .where(accounts: { show_local_events: true })
