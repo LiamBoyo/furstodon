@@ -8,6 +8,7 @@ import {
 import {
   FEED_BLOCK_AFTER_POSTS,
   FEED_BLOCK_KEY,
+  isFeedBlockTimeline,
   resetFeedBlockAnchors,
   withEventsFeedBlock,
 } from './insert';
@@ -120,8 +121,36 @@ describe('withEventsFeedBlock', () => {
     expect(keys?.[keys.indexOf(FEED_BLOCK_KEY) - 1]).toBe('post-111');
   });
 
-  it('is only on the home timeline', () => {
-    expect(blockPosition(ids(40), 'public')).toBe(-1);
+  it.each(['home', 'community', 'public'])(
+    'comes after the twelfth post on the %s timeline',
+    (timelineId) => {
+      expect(blockPosition(ids(40), timelineId)).toBe(12);
+    },
+  );
+
+  it.each([
+    'explore',
+    'account:1',
+    'hashtag:furry',
+    'hashtag:furry:local',
+    'list:1',
+    'link:https://example.com/',
+    'public:remote',
+    'direct',
+    'bookmarks',
+  ])('stays out of the %s list', (timelineId) => {
+    expect(blockPosition(ids(40), timelineId)).toBe(-1);
+  });
+
+  it('keeps a separate place on each timeline', () => {
+    blockPosition(ids(40), 'home'); // after post-12 on home
+    blockPosition(ids(40, 100), 'public'); // after post-111 on public
+
+    // post-5 … post-44: counted afresh, the twelfth post would be post-16
+    const home = ids(40, 5);
+    const keys = keysOf(withEventsFeedBlock(itemsFor(home), home, 'home'));
+    // Home still finds its own post-12, untouched by the public timeline
+    expect(keys?.[keys.indexOf(FEED_BLOCK_KEY) - 1]).toBe('post-12');
   });
 
   it('stays out when switched off, not allowed today or empty', () => {
@@ -136,6 +165,37 @@ describe('withEventsFeedBlock', () => {
   });
 
   it('passes no items through', () => {
+    expect(withEventsFeedBlock(null, ids(40), 'public')).toBeNull();
     expect(withEventsFeedBlock(null, ids(40), 'home')).toBeNull();
+  });
+});
+
+describe('isFeedBlockTimeline', () => {
+  it.each([
+    'home',
+    'community',
+    'community:media',
+    'public',
+    'public:media',
+    'public:allow_local_only',
+    'public:allow_local_only:media',
+  ])('takes %s', (timelineId) => {
+    expect(isFeedBlockTimeline(timelineId)).toBe(true);
+  });
+
+  it.each([
+    undefined,
+    '',
+    'explore',
+    'public:remote',
+    'public:remote:media',
+    'public:local',
+    'account:1',
+    'account:1:with_replies',
+    'hashtag:furry',
+    'list:1',
+    'homes',
+  ])('leaves out %s', (timelineId) => {
+    expect(isFeedBlockTimeline(timelineId)).toBe(false);
   });
 });

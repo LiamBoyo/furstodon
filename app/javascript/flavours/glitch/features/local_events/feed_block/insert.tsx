@@ -1,4 +1,5 @@
-// Furstodon: puts the events block into the home timeline, after the
+// Furstodon: puts the events block into the home, local and federated
+// timelines (see isFeedBlockTimeline), after the
 // FEED_BLOCK_AFTER_POSTS-th post. StatusList calls this once, after it has
 // built its items, so the items, their keys and LoadGap's neighbours stay as
 // they are; the timeline state, reducer and API are not touched.
@@ -22,7 +23,22 @@ export const FEED_BLOCK_AFTER_POSTS = 12;
 
 export const FEED_BLOCK_KEY = 'furstodon-events-feed';
 
-const FEED_BLOCK_TIMELINE = 'home';
+// The timelines that get the block: home, local (community) and federated
+// (public), also with their "media only" and "allow local-only" settings.
+// Not Explore, profiles, hashtags, lists or the remote-only timeline.
+const FEED_BLOCK_TIMELINES = new Set([
+  'home',
+  'community',
+  'community:media',
+  'public',
+  'public:media',
+  'public:allow_local_only',
+  'public:allow_local_only:media',
+]);
+
+/** Whether the block belongs in the status list with this timeline id */
+export const isFeedBlockTimeline = (timelineId: string | undefined) =>
+  timelineId !== undefined && FEED_BLOCK_TIMELINES.has(timelineId);
 
 // timeline id => id of the post the block follows
 const anchors = new Map<string, string>();
@@ -62,7 +78,7 @@ export const withEventsFeedBlock = <T extends List<ReactElement> | null>(
   statusIds: List<string | null>,
   timelineId: string,
 ): T => {
-  if (!items || timelineId !== FEED_BLOCK_TIMELINE || !furstodonEventsEnabled)
+  if (!items || !isFeedBlockTimeline(timelineId) || !furstodonEventsEnabled)
     return items;
   if (isFeedBlockEmpty() || !isFeedBlockAllowed()) return items;
 
