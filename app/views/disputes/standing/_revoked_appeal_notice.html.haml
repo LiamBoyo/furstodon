@@ -1,0 +1,3 @@
+-# Furstodon: a pending appeal on a strike an admin already revoked
+- if strike.revoked? && strike.appeal&.pending?
+  %span.warning-hint.revoked-appeal-notice= t('standing.admin.appeal_on_revoked_strike')

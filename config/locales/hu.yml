@@ -2519,6 +2519,7 @@ hu:
       one: Aktív szabálysértések (%{count})
       other: Aktív szabálysértések (%{count})
     admin:
+      appeal_on_revoked_strike: A figyelmeztetés már visszavonva
       back_to_account: Vissza a fiókhoz
       expire_now: Lejáratás most
       expired_now: A figyelmeztetés lejárt, már nem számít bele a fiók állapotába.

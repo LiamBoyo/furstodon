@@ -2559,6 +2559,7 @@ en:
       one: Active violations (%{count})
       other: Active violations (%{count})
     admin:
+      appeal_on_revoked_strike: The strike has already been revoked
       back_to_account: Back to account
       expire_now: Expire now
       expired_now: The strike has expired and no longer counts towards the standing.

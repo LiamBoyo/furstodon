@@ -182,6 +182,60 @@ RSpec.describe 'Admin account standing' do
     end
   end
 
+  describe 'a pending appeal on a revoked strike' do
+    let(:notice) { 'The strike has already been revoked' }
+
+    before do
+      Fabricate(:appeal, strike: strike, account: account)
+      strike.revoke!(by: admin.account, reason: 'Mistake')
+    end
+
+    it 'is marked wherever staff see the appeal' do
+      sign_in moderator
+
+      get admin_account_standing_path(account.id)
+      expect(page).to have_css('.revoked-appeal-notice', text: notice)
+
+      get admin_account_path(account.id)
+      expect(page).to have_css('.revoked-appeal-notice', text: notice)
+
+      # The fabricated moderator role cannot manage appeals
+      sign_in admin
+      get admin_disputes_appeals_path
+      expect(page).to have_css('.revoked-appeal-notice', text: notice)
+
+      get disputes_strike_path(strike)
+      expect(page).to have_css('.revoked-appeal-notice', text: notice)
+    end
+
+    it 'is not shown to the account owner on the strike page' do
+      sign_in account.user
+
+      get disputes_strike_path(strike)
+
+      expect(response).to have_http_status(200)
+      expect(page).to have_no_css('.revoked-appeal-notice')
+    end
+
+    it 'is not shown once the appeal is handled, or for strikes that are not revoked' do
+      strike.appeal.reject!(admin.account)
+      other = Fabricate(:account_warning, target_account: account)
+      Fabricate(:appeal, strike: other, account: account)
+      sign_in admin
+
+      get admin_disputes_appeals_path
+      expect(page).to have_css('.log-entry', count: 1)
+      expect(page).to have_no_css('.revoked-appeal-notice')
+
+      get admin_disputes_appeals_path(status: 'rejected')
+      expect(page).to have_css('.log-entry', count: 1)
+      expect(page).to have_no_css('.revoked-appeal-notice')
+
+      get admin_account_standing_path(account.id)
+      expect(page).to have_no_css('.revoked-appeal-notice')
+    end
+  end
+
   context 'when the feature is off' do
     let(:feature_mode) { 'false' }
 

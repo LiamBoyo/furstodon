@@ -27,6 +27,7 @@
         - elsif account_warning.appeal&.pending?
           ·
           %span.warning-hint= t('admin.strikes.appeal_pending')
+          = render 'disputes/standing/revoked_appeal_notice', strike: account_warning
         - elsif account_warning.appeal&.rejected?
           ·
           %span.negative-hint= t('admin.strikes.appeal_rejected')
