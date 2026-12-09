@@ -6,6 +6,7 @@
 #
 #  id                      :bigint(8)        not null, primary key
 #  action                  :integer          default("none"), not null
+#  expires_at              :datetime
 #  include_rule_violations :boolean          default(TRUE), not null
 #  overruled_at            :datetime
 #  status_ids              :string           is an Array
@@ -18,6 +19,8 @@
 #
 
 class AccountWarning < ApplicationRecord
+  include AccountWarning::Expiry # Furstodon
+
   enum :action, {
     none: 0,
     disable: 1_000,
