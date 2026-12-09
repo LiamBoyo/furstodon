@@ -9,17 +9,21 @@
 #  expires_at              :datetime
 #  include_rule_violations :boolean          default(TRUE), not null
 #  overruled_at            :datetime
+#  revocation_reason       :text
+#  revoked_at              :datetime
 #  status_ids              :string           is an Array
 #  text                    :text             default(""), not null
 #  created_at              :datetime         not null
 #  updated_at              :datetime         not null
 #  account_id              :bigint(8)
 #  report_id               :bigint(8)
+#  revoked_by_account_id   :bigint(8)
 #  target_account_id       :bigint(8)
 #
 
 class AccountWarning < ApplicationRecord
   include AccountWarning::Expiry # Furstodon
+  include AccountWarning::Revocation # Furstodon
 
   enum :action, {
     none: 0,

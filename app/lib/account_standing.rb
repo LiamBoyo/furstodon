@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # Furstodon: the standing of a local account, worked out from its active
-# (not overruled, not expired) strikes. Shown only to the account owner and
-# to moderators; it never federates and is not part of any API.
+# (not overruled, not revoked, not expired) strikes. Shown only to the account
+# owner and to staff; it never federates and is not part of any API.
 #
 #   points = sum of StandingFeature.weights[action] over active strikes
 #
@@ -24,7 +24,7 @@ class AccountStanding
 
   # @return [Array<AccountWarning>] newest first
   def strikes
-    @strikes ||= account.strikes.includes(:appeal, :report).latest.to_a
+    @strikes ||= account.strikes.includes(:appeal, :report, :account, :revoked_by_account).latest.to_a
   end
 
   def active_strikes

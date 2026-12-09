@@ -43,15 +43,16 @@ RSpec.describe AccountStanding do
     expect(standing.level).to eq 'at_risk'
   end
 
-  it 'ignores expired and overruled strikes' do
+  it 'ignores expired, overruled and revoked strikes' do
     active = strike!(:none, expires_at: 1.day.from_now)
     expired = strike!(:suspend, expires_at: 1.day.ago)
     overruled = strike!(:silence, overruled_at: 1.hour.ago)
+    revoked = strike!(:silence, revoked_at: 1.hour.ago, revocation_reason: 'Mistake')
 
     expect(standing.points).to eq 1
     expect(standing.level).to eq 'warned'
     expect(standing.active_strikes).to eq [active]
-    expect(standing.inactive_strikes).to contain_exactly(expired, overruled)
+    expect(standing.inactive_strikes).to contain_exactly(expired, overruled, revoked)
   end
 
   it 'is at least limited while the account is limited' do

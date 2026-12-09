@@ -9,6 +9,7 @@ RSpec.describe StandingExpiryBackfill do
   let!(:old_strike) { Fabricate(:account_warning, target_account: account, created_at: 200.days.ago) }
   let!(:recent_strike) { Fabricate(:account_warning, target_account: account, created_at: 10.days.ago) }
   let!(:overruled_strike) { Fabricate(:account_warning, target_account: account, created_at: 10.days.ago, overruled_at: 1.day.ago) }
+  let!(:revoked_strike) { Fabricate(:account_warning, target_account: account, created_at: 10.days.ago, revoked_at: 1.day.ago, revocation_reason: 'Mistake') }
   let!(:with_expiry) { Fabricate(:account_warning, target_account: account, created_at: 10.days.ago, expires_at: 5.days.from_now) }
   let!(:explicitly_never) do
     Fabricate(:account_warning, target_account: account, created_at: 1.day.ago).tap do |strike|
@@ -38,6 +39,7 @@ RSpec.describe StandingExpiryBackfill do
     expect(recent_strike).to_not be_expired
 
     expect(overruled_strike.reload.expires_at).to be_nil
+    expect(revoked_strike.reload.expires_at).to be_nil
     expect(explicitly_never.reload.expires_at).to be_nil
     expect(with_expiry.reload.expires_at).to be_within(1.second).of(5.days.from_now)
   end

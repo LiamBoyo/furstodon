@@ -2,9 +2,10 @@
 
 # Furstodon: opt-in backfill of expires_at for strikes issued before strike
 # expiry existed (see the furstodon:standing:backfill_expiry rake task).
-# Strikes with no expiry, not overruled, and without a logged expiry choice
-# get expires_at = created_at + days. Strikes a moderator explicitly issued
-# with "never expires" have a set_expiry log entry and are left alone.
+# Strikes with no expiry, not overruled or revoked, and without a logged
+# expiry choice get expires_at = created_at + days. Strikes a moderator issued
+# with "never expires", or an admin later set to it, have a set_expiry or
+# update_expiry log entry and are left alone.
 class StandingExpiryBackfill
   Result = Data.define(:total, :expired, :active)
 
@@ -20,8 +21,8 @@ class StandingExpiryBackfill
   end
 
   def scope
-    logged = Admin::ActionLog.where(action: 'set_expiry', target_type: 'AccountWarning').select(:target_id)
-    strikes = AccountWarning.where(expires_at: nil, overruled_at: nil).where.not(id: logged)
+    logged = Admin::ActionLog.where(action: %w(set_expiry update_expiry), target_type: 'AccountWarning').select(:target_id)
+    strikes = AccountWarning.where(expires_at: nil, overruled_at: nil, revoked_at: nil).where.not(id: logged)
     before ? strikes.where(created_at: ...before) : strikes
   end
 
