@@ -185,8 +185,15 @@ describe('StatusList with the events block', () => {
     expect(document.activeElement).toBe(screen.getByTestId('post-13'));
   });
 
-  it('is not on other timelines', () => {
+  it('is on the local and federated timelines too', () => {
     renderList(ids(40), 'public');
+
+    expect(listItems()).toHaveLength(41);
+    expect(api.apiGetLocalEvents).toHaveBeenCalled();
+  });
+
+  it('is not on other lists, such as hashtags', () => {
+    renderList(ids(40), 'hashtag:furry');
 
     expect(listItems()).toHaveLength(40);
     expect(api.apiGetLocalEvents).not.toHaveBeenCalled();

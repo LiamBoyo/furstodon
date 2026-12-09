@@ -20,6 +20,7 @@ on:
       - events-feed-polish
       - events-feed-polish-2
       - events-feed-always
+      - events-everywhere
   workflow_dispatch:
 
 permissions:
