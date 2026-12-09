@@ -2551,6 +2551,9 @@ en:
     purged: Information about this server has been purged by your server's administrators.
     type: Event
   standing:
+    active_strikes:
+      one: Active violations (%{count})
+      other: Active violations (%{count})
     admin:
       expires_in_days: Counts towards the account standing for
       expires_in_days_hint: Only changes the standing level the user sees, it never lifts a limit or suspension. Recorded in the audit log.
@@ -2563,9 +2566,34 @@ en:
       expiry_default_never: Default (never expires)
       expiry_logged: 'Counts towards the account standing until:'
       expiry_never: Never expires
+    details: Details
     expired_on: Expired %{date}
+    expiry_note: Expiry only changes the standing shown here, it does not automatically lift a limit or suspension that is in force.
     expires_on: Expires %{date}
+    headline_html: 'Your account is: %{level}'
+    inactive_strikes:
+      one: Expired violations (%{count})
+      other: Expired violations (%{count})
+    ladder_label: Account standing levels
+    levels:
+      at_risk:
+        description: You have serious active violations. Another one may get your account suspended.
+        title: At risk
+      good:
+        description: You have no active violations. Thank you for following the rules!
+        title: All good
+      limited:
+        description: You have several active violations, or the moderators have limited your account. Further violations may lead to stronger action.
+        title: Limited
+      suspended:
+        description: The moderators have suspended or frozen your account.
+        title: Suspended
+      warned:
+        description: You have an active warning. Further violations may lead to limits on your account.
+        title: Warned
     never_expires: Never expires
+    no_active_strikes: You have no active violations.
+    no_inactive_strikes: You have no expired violations.
   statuses:
     attached:
       audio:

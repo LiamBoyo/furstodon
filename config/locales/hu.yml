@@ -2511,6 +2511,9 @@ hu:
     purged: A kiszolgáló információit a kiszolgálód rendszergazdái véglegesen eltávolították.
     type: Esemény
   standing:
+    active_strikes:
+      one: Aktív szabálysértések (%{count})
+      other: Aktív szabálysértések (%{count})
     admin:
       expires_in_days: A fiók állapotába ennyi ideig számít bele
       expires_in_days_hint: Csak a felhasználónak mutatott állapotszintet érinti, érvényben lévő korlátozást vagy felfüggesztést nem old fel. Bekerül a naplóba.
@@ -2523,9 +2526,34 @@ hu:
       expiry_default_never: Alapértelmezett (nem jár le)
       expiry_logged: 'A fiók állapotába eddig számít bele:'
       expiry_never: Soha nem jár le
+    details: Részletek
     expired_on: 'Lejárt: %{date}'
+    expiry_note: A lejárat csak az itt mutatott szintet érinti, a ténylegesen érvényben lévő korlátozásokat (némítás, felfüggesztés) nem oldja fel automatikusan.
     expires_on: 'Lejár: %{date}'
+    headline_html: 'A fiókod állapota: %{level}'
+    inactive_strikes:
+      one: Lejárt szabálysértések (%{count})
+      other: Lejárt szabálysértések (%{count})
+    ladder_label: Fiókállapot-szintek
+    levels:
+      at_risk:
+        description: Súlyos aktív szabálysértéseid vannak. Egy újabb szabálysértés a fiókod felfüggesztéséhez vezethet.
+        title: Veszélyben
+      good:
+        description: Nincs aktív szabálysértésed. Köszönjük, hogy betartod a szabályokat!
+        title: Rendben
+      limited:
+        description: Több aktív szabálysértésed van, vagy a moderátorok korlátozták a fiókodat. További szabálysértések szigorúbb lépéshez vezethetnek.
+        title: Korlátozott
+      suspended:
+        description: A moderátorok felfüggesztették vagy befagyasztották a fiókodat.
+        title: Felfüggesztett
+      warned:
+        description: Aktív figyelmeztetésed van. További szabálysértések a fiókod korlátozásához vezethetnek.
+        title: Figyelmeztetett
     never_expires: Nem jár le
+    no_active_strikes: Nincs aktív szabálysértésed.
+    no_inactive_strikes: Nincs lejárt szabálysértésed.
   statuses:
     attached:
       audio:
