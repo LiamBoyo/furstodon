@@ -10,6 +10,11 @@ on:
 
 env:
   RAILS_ENV: test
+  # Furstodon: the linters boot Rails but need no real secret. With this set,
+  # Rails generates a throwaway local secret even when SECRET_KEY_BASE is
+  # present but empty (a missing secret in a fork), which otherwise aborts
+  # with "secret_key_base ... must be a type of String, got: """.
+  SECRET_KEY_BASE_DUMMY: 1
 
 permissions:
   contents: read
