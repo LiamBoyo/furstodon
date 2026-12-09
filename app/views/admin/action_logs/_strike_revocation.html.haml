@@ -1,0 +1,8 @@
+-# Furstodon: an admin revoked a strike for the account standing
+- changes = action_log.recorded_changes
+- strike_action = t(changes['strike_action'], scope: 'disputes.strikes.title_actions', default: changes['strike_action'].to_s)
+.log-entry__profile-changes
+  %p= t('standing.admin.log.revoked', strike: changes['strike_id'], action: strike_action, date: l(Time.zone.parse(changes['issued_at']).to_date))
+  %p
+    %strong= t('standing.admin.revocation_reason')
+    = changes['reason']

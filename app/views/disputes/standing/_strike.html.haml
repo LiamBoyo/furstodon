@@ -1,0 +1,40 @@
+-# Furstodon: one strike on the account standing page
+.account-standing__strike
+  .account-standing__strike__header
+    %strong.account-standing__strike__title
+      = t('disputes.strikes.title', action: t(strike.action, scope: 'disputes.strikes.title_actions'), date: l(strike.created_at.to_date))
+    = link_to t('standing.details'), disputes_strike_path(strike), class: 'table-action-link'
+
+  .account-standing__strike__reason
+    - if strike.text.present?
+      = linkify(strike.text)
+    - if strike.report && !strike.report.other?
+      %p
+        %strong= t('user_mailer.warning.reason')
+        = t("user_mailer.warning.categories.#{strike.report.category}")
+      - if strike.include_rule_violations? && strike.report.violation? && strike.report.rule_ids.present?
+        %ul.strike-card__rules
+          - strike.report.rules.each do |rule|
+            %li
+              %span.strike-card__rules__text= rule.text
+
+  .account-standing__strike__meta
+    %time.formatted{ datetime: strike.created_at.iso8601 }= l(strike.created_at)
+    ·
+    = render 'disputes/standing/expiry', account_warning: strike
+    - if strike.revoked?
+      ·
+      %span.positive-hint= t('standing.revoked')
+    - elsif strike.overruled?
+      ·
+      %span.positive-hint= t('disputes.strikes.your_appeal_approved')
+    - elsif strike.appeal&.pending?
+      ·
+      %span.warning-hint= t('disputes.strikes.your_appeal_pending')
+    - elsif strike.appeal&.rejected?
+      ·
+      %span.negative-hint= t('disputes.strikes.your_appeal_rejected')
+
+  - if strike.appeal.nil? && can?(:appeal, strike)
+    .account-standing__strike__actions
+      = link_to t('disputes.strikes.appeal'), disputes_strike_path(strike), class: 'button button-secondary'

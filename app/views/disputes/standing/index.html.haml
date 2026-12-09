@@ -1,0 +1,32 @@
+-# Furstodon: the account standing page, shown in place of the upstream
+  strikes list when StandingFeature.visible_to? the signed-in user.
+- content_for :page_title do
+  = t('settings.strikes')
+
+.account-standing
+  .account-standing__summary{ class: "account-standing__summary--#{standing.level}" }
+    %h2.account-standing__headline
+      = t('standing.headline_html', level: content_tag(:strong, t("standing.levels.#{standing.level}.title")))
+    %p= t("standing.levels.#{standing.level}.description")
+
+  = render 'disputes/standing/ladder', standing: standing
+
+  %p.hint= t('standing.expiry_note')
+
+  %details.account-standing__section{ open: true }
+    %summary.account-standing__section__title
+      = t('standing.active_strikes', count: standing.active_strikes.size)
+    - if standing.active_strikes.empty?
+      %p.muted-hint= t('standing.no_active_strikes')
+    - else
+      = render partial: 'disputes/standing/strike', collection: standing.active_strikes
+
+  %details.account-standing__section
+    %summary.account-standing__section__title
+      = t('standing.inactive_strikes', count: standing.inactive_strikes.size)
+    - if standing.inactive_strikes.empty?
+      %p.muted-hint= t('standing.no_inactive_strikes')
+    - else
+      = render partial: 'disputes/standing/strike', collection: standing.inactive_strikes
+
+  %p.muted-hint= t('disputes.strikes.description_html', instance: Rails.configuration.x.local_domain)

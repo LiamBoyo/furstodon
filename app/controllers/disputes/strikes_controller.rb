@@ -4,6 +4,9 @@ class Disputes::StrikesController < Disputes::BaseController
   before_action :set_strike, only: [:show]
 
   def index
+    # Furstodon: the account standing page, see StandingFeature
+    return render 'disputes/standing/index', locals: { standing: AccountStanding.new(current_account) } if StandingFeature.visible_to?(current_user)
+
     @strikes = current_account.strikes.latest
   end
 

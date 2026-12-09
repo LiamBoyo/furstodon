@@ -78,6 +78,9 @@
 
     %p= t('admin.accounts.previous_strikes_description_html', count: @account.previous_strikes_count)
 
+    - if StandingFeature.enabled?
+      %p= link_to t('standing.admin.view_standing'), admin_account_standing_path(@account.id)
+
     .account-strikes
       = render @warnings
 

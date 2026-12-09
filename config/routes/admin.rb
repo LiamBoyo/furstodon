@@ -204,6 +204,14 @@ namespace :admin do
     resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
     resource :name_tag, only: [:destroy], controller: 'account_name_tags'
     resource :commission, only: [:destroy], controller: 'account_commissions'
+    resource :standing, only: [:show], controller: 'account_standings' # Furstodon
+    resources :strikes, only: [], controller: 'account_strikes' do # Furstodon
+      member do
+        patch :expiry
+        post :expire_now
+        post :revoke
+      end
+    end
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

@@ -21,6 +21,7 @@ on:
       - events-feed-polish-2
       - events-feed-always
       - events-everywhere
+      - account-standing
   workflow_dispatch:
 
 permissions:
