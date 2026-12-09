@@ -63,6 +63,20 @@ RSpec.describe 'Account standing page' do
       expect(inactive_section.css('a').pluck('href')).to include(disputes_strike_path(overruled))
     end
 
+    it 'shows a revoked strike among the expired ones, marked revoked, without an appeal' do
+      revoked = strike!(:silence, text: 'Wrong account', revoked_at: 1.hour.ago, revoked_by_account: Fabricate(:admin_user).account, revocation_reason: 'Mistake')
+
+      get disputes_strikes_path
+
+      active_section, inactive_section = page.css('details.account-standing__section')
+      expect(active_section.text).to_not include('Wrong account')
+      expect(inactive_section.at_css('summary').text).to include('Expired violations (1)')
+      expect(inactive_section).to have_css('.positive-hint', text: 'Revoked', visible: :all)
+      expect(inactive_section).to have_no_css('.account-standing__strike__actions', visible: :all)
+      expect(inactive_section.css('a').pluck('href')).to include(disputes_strike_path(revoked))
+      expect(page).to have_css('.account-standing__headline', text: 'All good')
+    end
+
     it 'offers the existing appeal only while a strike can be appealed' do
       appealable = strike!(:none)
       too_old = strike!(:none, created_at: 30.days.ago)

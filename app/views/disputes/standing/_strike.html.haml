@@ -22,7 +22,10 @@
     %time.formatted{ datetime: strike.created_at.iso8601 }= l(strike.created_at)
     ·
     = render 'disputes/standing/expiry', account_warning: strike
-    - if strike.overruled?
+    - if strike.revoked?
+      ·
+      %span.positive-hint= t('standing.revoked')
+    - elsif strike.overruled?
       ·
       %span.positive-hint= t('disputes.strikes.your_appeal_approved')
     - elsif strike.appeal&.pending?
