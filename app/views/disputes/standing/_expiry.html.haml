@@ -1,0 +1,7 @@
+-# Furstodon: when a strike stops counting towards the account standing
+- if account_warning.expires_at.blank?
+  = t('standing.never_expires')
+- elsif account_warning.expired?
+  = t('standing.expired_on', date: l(account_warning.expires_at.to_date))
+- else
+  = t('standing.expires_on', date: l(account_warning.expires_at.to_date))

@@ -107,6 +107,8 @@
                 %span.strike-card__rules__text= rule.text
         %hr.spacer/
 
+  = render 'admin/accounts/moderation_actions/furstodon_expiry', f: f if StandingFeature.enabled?
+
   .actions
     - if report_id.present?
       = link_to t('admin.reports.cancel'), admin_report_path(report_id), class: 'button button-secondary'

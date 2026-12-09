@@ -1,0 +1,18 @@
+-# Furstodon: how long the strike counts towards the account standing.
+  Blank keeps the configured default, 'never' gives no expiry.
+:ruby
+  default_days = StandingFeature.default_expiry_days
+  default_label = default_days.zero? ? t('standing.admin.expiry_default_never') : t('standing.admin.expiry_default', count: default_days)
+  choices = [[default_label, '']]
+  choices += StandingFeature::EXPIRY_CHOICES.map { |days| [t('standing.admin.expiry_days', count: days), days.to_s] }
+  choices << [t('standing.admin.expiry_never'), StandingFeature::NEVER]
+
+%hr.spacer/
+
+.fields-group
+  = f.input :expires_in_days,
+            collection: choices,
+            include_blank: false,
+            label: t('standing.admin.expires_in_days'),
+            hint: t('standing.admin.expires_in_days_hint'),
+            wrapper: :with_block_label

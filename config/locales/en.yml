@@ -324,6 +324,7 @@ en:
         reopen_report: Reopen Report
         resend_user: Resend Confirmation Mail
         reset_commission_account: Reset Commission Status
+        set_expiry_account_warning: Set Strike Expiry
         reset_password_user: Reset Password
         resolve_report: Resolve Report
         sensitive_account: Force-Sensitive Account
@@ -412,6 +413,7 @@ en:
         reopen_report_html: "%{name} reopened report %{target}"
         resend_user_html: "%{name} resent confirmation email for %{target}"
         reset_commission_account_html: "%{name} reset the commission status of %{target}"
+        set_expiry_account_warning_html: "%{name} set the standing expiry of a strike against %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
         resolve_report_html: "%{name} resolved report %{target}"
         sensitive_account_html: "%{name} marked %{target}'s media as sensitive"
@@ -2548,6 +2550,22 @@ en:
     preamble: You may lose follows and followers when you block a domain or when your moderators decide to suspend a remote server. When that happens, you will be able to download lists of severed relationships, to be inspected and possibly imported on another server.
     purged: Information about this server has been purged by your server's administrators.
     type: Event
+  standing:
+    admin:
+      expires_in_days: Counts towards the account standing for
+      expires_in_days_hint: Only changes the standing level the user sees, it never lifts a limit or suspension. Recorded in the audit log.
+      expiry_days:
+        one: "%{count} day"
+        other: "%{count} days"
+      expiry_default:
+        one: Default (%{count} day)
+        other: Default (%{count} days)
+      expiry_default_never: Default (never expires)
+      expiry_logged: 'Counts towards the account standing until:'
+      expiry_never: Never expires
+    expired_on: Expired %{date}
+    expires_on: Expires %{date}
+    never_expires: Never expires
   statuses:
     attached:
       audio:

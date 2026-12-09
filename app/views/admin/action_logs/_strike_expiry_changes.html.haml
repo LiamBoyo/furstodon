@@ -1,0 +1,10 @@
+-# Furstodon: the expiry a moderator gave a strike, for the account standing
+- expires_at = action_log.recorded_changes['expires_at'].presence
+.log-entry__profile-changes
+  %p
+    = t('standing.admin.expiry_logged')
+    %strong
+      - if expires_at
+        %time.formatted{ datetime: expires_at }= l(Time.zone.parse(expires_at))
+      - else
+        = t('standing.never_expires')

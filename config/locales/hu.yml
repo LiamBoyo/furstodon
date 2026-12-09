@@ -320,6 +320,7 @@ hu:
         reopen_report: Jelentés újranyitása
         resend_user: Megerősítő e-mail újraküldése
         reset_commission_account: Commission státusz alaphelyzetbe állítása
+        set_expiry_account_warning: Figyelmeztetés lejáratának beállítása
         reset_password_user: Jelszó visszaállítása
         resolve_report: Jelentés megoldása
         sensitive_account: A fiókodban minden média kényesnek jelölése
@@ -404,6 +405,7 @@ hu:
         reopen_report_html: "%{name} újranyitotta a %{target} bejelentést"
         resend_user_html: "%{name} újraküldte %{target} megerősítő e-mailjét"
         reset_commission_account_html: "%{name} alaphelyzetbe állította %{target} commission státuszát"
+        set_expiry_account_warning_html: "%{name} beállította egy %{target} elleni figyelmeztetés lejáratát"
         reset_password_user_html: "%{name} visszaállította %{target} felhasználó jelszavát"
         resolve_report_html: "%{name} megoldotta a %{target} bejelentést"
         sensitive_account_html: "%{name} kényesnek jelölte %{target} médiatartalmát"
@@ -2508,6 +2510,22 @@ hu:
     preamble: Ha blokkolsz egy domaint, vagy ha a moderátorok úgy döntenek, hogy blokkolnak egy távoli kiszolgálót, akkor követőket és követéseket veszíthetsz. Amikor ez megtörténik, akkor letöltheted a megszakadt kapcsolatokat, hogy átvizsgáld őket, és esetleg egy másik kiszolgálón importáld őket.
     purged: A kiszolgáló információit a kiszolgálód rendszergazdái véglegesen eltávolították.
     type: Esemény
+  standing:
+    admin:
+      expires_in_days: A fiók állapotába ennyi ideig számít bele
+      expires_in_days_hint: Csak a felhasználónak mutatott állapotszintet érinti, érvényben lévő korlátozást vagy felfüggesztést nem old fel. Bekerül a naplóba.
+      expiry_days:
+        one: "%{count} nap"
+        other: "%{count} nap"
+      expiry_default:
+        one: Alapértelmezett (%{count} nap)
+        other: Alapértelmezett (%{count} nap)
+      expiry_default_never: Alapértelmezett (nem jár le)
+      expiry_logged: 'A fiók állapotába eddig számít bele:'
+      expiry_never: Soha nem jár le
+    expired_on: 'Lejárt: %{date}'
+    expires_on: 'Lejár: %{date}'
+    never_expires: Nem jár le
   statuses:
     attached:
       audio:

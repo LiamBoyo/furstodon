@@ -11,6 +11,8 @@
           = render 'admin/action_logs/name_tag_changes', action_log: action_log
         - elsif action_log.recorded_changes_format == 'furstodon_commission_1.0'
           = render 'admin/action_logs/commission_changes', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_strike_expiry_1.0'
+          = render 'admin/action_logs/strike_expiry_changes', action_log: action_log
         - elsif action_log.recorded_changes.present?
           = t(chain_multiple_translations(action_log))
 
