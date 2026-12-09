@@ -365,7 +365,7 @@ class Account < ApplicationRecord
   end
 
   def previous_strikes_count
-    strikes.where(overruled_at: nil).count
+    strikes.where(overruled_at: nil, revoked_at: nil).count # Furstodon: revoked strikes do not count
   end
 
   def keypair(type: nil)

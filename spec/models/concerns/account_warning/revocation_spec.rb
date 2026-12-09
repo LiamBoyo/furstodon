@@ -46,6 +46,16 @@ RSpec.describe AccountWarning::Revocation do
     end
   end
 
+  describe 'Account#previous_strikes_count' do
+    it 'leaves out revoked strikes, as it does overruled ones' do
+      Fabricate(:account_warning, target_account: target_user.account)
+      Fabricate(:account_warning, target_account: target_user.account, overruled_at: 1.day.ago)
+      strike.revoke!(by: admin, reason: 'Mistake')
+
+      expect(target_user.account.previous_strikes_count).to eq 1
+    end
+  end
+
   describe 'appeals' do
     it 'cannot be appealed once revoked' do
       policy = AccountWarningPolicy.new(target_user.account, strike)
