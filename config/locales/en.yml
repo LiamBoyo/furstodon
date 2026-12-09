@@ -325,6 +325,8 @@ en:
         resend_user: Resend Confirmation Mail
         reset_commission_account: Reset Commission Status
         set_expiry_account_warning: Set Strike Expiry
+        revoke_account_warning: Revoke Strike
+        update_expiry_account_warning: Change Strike Expiry
         reset_password_user: Reset Password
         resolve_report: Resolve Report
         sensitive_account: Force-Sensitive Account
@@ -414,6 +416,8 @@ en:
         resend_user_html: "%{name} resent confirmation email for %{target}"
         reset_commission_account_html: "%{name} reset the commission status of %{target}"
         set_expiry_account_warning_html: "%{name} set the standing expiry of a strike against %{target}"
+        revoke_account_warning_html: "%{name} revoked a strike against %{target}"
+        update_expiry_account_warning_html: "%{name} changed the standing expiry of a strike against %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
         resolve_report_html: "%{name} resolved report %{target}"
         sensitive_account_html: "%{name} marked %{target}'s media as sensitive"
@@ -2555,6 +2559,32 @@ en:
       one: Active violations (%{count})
       other: Active violations (%{count})
     admin:
+      back_to_account: Back to account
+      expire_now: Expire now
+      expired_now: The strike has expired and no longer counts towards the standing.
+      expiry_updated: The strike expiry has been changed.
+      headline_html: 'Standing: %{level} (%{points} points)'
+      invalid_expiry: Choose a date after today, at most 10 years ahead.
+      issued_by: 'Issued by'
+      log:
+        changed: 'Strike #%{strike} (%{action}), expiry changed'
+        expired_now: 'Strike #%{strike} (%{action}), expired now'
+        from: 'from'
+        revoked: 'Strike #%{strike} (%{action}, issued %{date}) revoked'
+        to: 'to'
+      never_expire: Never expire
+      new_expiry: New expiry date
+      no_active_strikes: This account has no active violations.
+      no_inactive_strikes: This account has no expired, revoked or appealed violations.
+      reason_required: A reason of at most 500 characters is required to revoke a strike.
+      restrictions_note: Revoking or expiring a strike only changes the standing. A limit, suspension or freeze in force stays until you lift it with the usual account actions.
+      revocation_reason: 'Reason:'
+      revoke: Revoke strike
+      revoked: The strike has been revoked and no longer counts towards the standing.
+      revoked_by: by
+      save_expiry: Save expiry
+      title: Account standing of %{acct}
+      view_standing: View account standing
       expires_in_days: Counts towards the account standing for
       expires_in_days_hint: Only changes the standing level the user sees, it never lifts a limit or suspension. Recorded in the audit log.
       expiry_days:
@@ -2594,6 +2624,7 @@ en:
     never_expires: Never expires
     no_active_strikes: You have no active violations.
     no_inactive_strikes: You have no expired violations.
+    revoked: Revoked
   statuses:
     attached:
       audio:

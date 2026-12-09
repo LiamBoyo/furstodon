@@ -82,6 +82,8 @@ class Admin::ActionLogFilter
     remove_name_tag_account: { target_type: 'Account', action: 'remove_name_tag' }.freeze,
     reset_commission_account: { target_type: 'Account', action: 'reset_commission' }.freeze,
     set_expiry_account_warning: { target_type: 'AccountWarning', action: 'set_expiry' }.freeze,
+    update_expiry_account_warning: { target_type: 'AccountWarning', action: 'update_expiry' }.freeze,
+    revoke_account_warning: { target_type: 'AccountWarning', action: 'revoke' }.freeze,
     block_event_creation_account: { target_type: 'Account', action: 'block_event_creation' }.freeze,
     unblock_event_creation_account: { target_type: 'Account', action: 'unblock_event_creation' }.freeze,
     hide_local_event: { target_type: 'LocalEvent', action: 'hide' }.freeze,

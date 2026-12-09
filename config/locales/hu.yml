@@ -321,6 +321,8 @@ hu:
         resend_user: Megerősítő e-mail újraküldése
         reset_commission_account: Commission státusz alaphelyzetbe állítása
         set_expiry_account_warning: Figyelmeztetés lejáratának beállítása
+        revoke_account_warning: Figyelmeztetés visszavonása
+        update_expiry_account_warning: Figyelmeztetés lejáratának módosítása
         reset_password_user: Jelszó visszaállítása
         resolve_report: Jelentés megoldása
         sensitive_account: A fiókodban minden média kényesnek jelölése
@@ -406,6 +408,8 @@ hu:
         resend_user_html: "%{name} újraküldte %{target} megerősítő e-mailjét"
         reset_commission_account_html: "%{name} alaphelyzetbe állította %{target} commission státuszát"
         set_expiry_account_warning_html: "%{name} beállította egy %{target} elleni figyelmeztetés lejáratát"
+        revoke_account_warning_html: "%{name} visszavonta egy %{target} elleni figyelmeztetést"
+        update_expiry_account_warning_html: "%{name} módosította egy %{target} elleni figyelmeztetés lejáratát"
         reset_password_user_html: "%{name} visszaállította %{target} felhasználó jelszavát"
         resolve_report_html: "%{name} megoldotta a %{target} bejelentést"
         sensitive_account_html: "%{name} kényesnek jelölte %{target} médiatartalmát"
@@ -2515,6 +2519,32 @@ hu:
       one: Aktív szabálysértések (%{count})
       other: Aktív szabálysértések (%{count})
     admin:
+      back_to_account: Vissza a fiókhoz
+      expire_now: Lejáratás most
+      expired_now: A figyelmeztetés lejárt, már nem számít bele a fiók állapotába.
+      expiry_updated: A figyelmeztetés lejárata módosult.
+      headline_html: 'Állapot: %{level} (%{points} pont)'
+      invalid_expiry: Mai napnál későbbi, legfeljebb 10 évvel későbbi dátumot válassz.
+      issued_by: 'Kiadta:'
+      log:
+        changed: 'A(z) #%{strike} figyelmeztetés (%{action}) lejárata módosult'
+        expired_now: 'A(z) #%{strike} figyelmeztetés (%{action}) azonnal lejáratva'
+        from: 'erről:'
+        revoked: 'A(z) #%{strike} figyelmeztetés (%{action}, kiadva: %{date}) visszavonva'
+        to: 'erre:'
+      never_expire: Soha ne járjon le
+      new_expiry: Új lejárati dátum
+      no_active_strikes: Ennek a fióknak nincs aktív szabálysértése.
+      no_inactive_strikes: Ennek a fióknak nincs lejárt, visszavont vagy fellebbezéssel elfogadott szabálysértése.
+      reason_required: A visszavonáshoz legfeljebb 500 karakteres indoklás kell.
+      restrictions_note: A visszavonás és a lejáratás csak a fiók állapotát érinti. Az érvényben lévő korlátozás, felfüggesztés vagy befagyasztás megmarad, amíg a szokásos fiókműveletekkel fel nem oldod.
+      revocation_reason: 'Indoklás:'
+      revoke: Figyelmeztetés visszavonása
+      revoked: A figyelmeztetés visszavonva, már nem számít bele a fiók állapotába.
+      revoked_by: 'visszavonta:'
+      save_expiry: Lejárat mentése
+      title: "%{acct} fiókállapota"
+      view_standing: Fiókállapot megtekintése
       expires_in_days: A fiók állapotába ennyi ideig számít bele
       expires_in_days_hint: Csak a felhasználónak mutatott állapotszintet érinti, érvényben lévő korlátozást vagy felfüggesztést nem old fel. Bekerül a naplóba.
       expiry_days:
@@ -2554,6 +2584,7 @@ hu:
     never_expires: Nem jár le
     no_active_strikes: Nincs aktív szabálysértésed.
     no_inactive_strikes: Nincs lejárt szabálysértésed.
+    revoked: Visszavonva
   statuses:
     attached:
       audio:
