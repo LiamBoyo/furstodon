@@ -22,6 +22,7 @@ on:
       - events-feed-always
       - events-everywhere
       - account-standing
+      - standing-menu
   workflow_dispatch:
 
 permissions:
