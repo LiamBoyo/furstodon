@@ -23,6 +23,7 @@ on:
       - events-everywhere
       - account-standing
       - standing-menu
+      - paw-favourite
   workflow_dispatch:
 
 permissions:
