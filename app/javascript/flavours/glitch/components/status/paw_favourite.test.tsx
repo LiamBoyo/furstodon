@@ -4,6 +4,7 @@
 
 import { FormattedMessage, IntlProvider } from 'react-intl';
 
+import { PawPrintIcon } from '@phosphor-icons/react';
 import { render, screen } from '@testing-library/react';
 
 import type * as InitialState from '@/flavours/glitch/initial_state';
@@ -94,12 +95,25 @@ describe('paw favourite (switch on)', () => {
   });
 
   it('renders an outlined paw when not liked and a filled paw when liked', () => {
-    const outline = render(<StatusLikeBurstIcon />).container.innerHTML;
-    const filled = render(<StatusLikeBurstActiveIcon />).container.innerHTML;
+    const outline = render(<StatusLikeBurstIcon />).container;
+    const filled = render(<StatusLikeBurstActiveIcon />).container;
+    const regularPaw = render(<PawPrintIcon weight='regular' />).container;
+    const fillPaw = render(<PawPrintIcon weight='fill' />).container;
 
-    expect(outline).not.toEqual(filled);
-    expect(outline).toMatchSnapshot('outline');
-    expect(filled).toMatchSnapshot('filled');
+    for (const icon of [outline, filled]) {
+      expect(icon.querySelectorAll('svg')).toHaveLength(1);
+      expect(icon.querySelector('svg')?.getAttribute('class')).toMatch(
+        /pawPop/,
+      );
+      expect(icon.querySelector('svg')?.getAttribute('fill')).toBe(
+        'currentColor',
+      );
+    }
+
+    expect(pathOf(outline)).toBeTruthy();
+    expect(pathOf(outline)).toEqual(pathOf(regularPaw));
+    expect(pathOf(filled)).toEqual(pathOf(fillPaw));
+    expect(pathOf(outline)).not.toEqual(pathOf(filled));
   });
 
   it('marks legacy favourite buttons for the pop instead of the spin', () => {
