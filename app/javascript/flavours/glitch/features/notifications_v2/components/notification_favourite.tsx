@@ -3,13 +3,17 @@ import { defineMessages, FormattedMessage } from 'react-intl';
 import { Link } from 'react-router-dom';
 
 import { StatusLikeActiveIcon } from '@/flavours/glitch/components/status/icons';
+import {
+  pawNotificationMessages,
+  pawOr,
+} from '@/flavours/glitch/components/status/paw_favourite'; // Furstodon
 import type { NotificationGroupFavourite } from 'flavours/glitch/models/notification_group';
 import { useAppSelector } from 'flavours/glitch/store';
 
 import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
 
-const messages = defineMessages({
+const upstreamMessages = defineMessages({
   like: {
     id: 'notification.like',
     defaultMessage: '{name} liked your post',
@@ -29,6 +33,9 @@ const messages = defineMessages({
       '{name} and <a>{count, plural, one {# other} other {# others}}</a> liked your message',
   },
 });
+
+// Furstodon: "pawed" wording with the paw favourite switch on
+const messages = pawOr(pawNotificationMessages, upstreamMessages);
 
 const labelRenderer: LabelRenderer = (displayedName, total, seeMoreHref) => {
   if (total === 1)
