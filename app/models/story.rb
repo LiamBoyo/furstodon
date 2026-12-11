@@ -35,6 +35,8 @@
 # federated. Colours are stored only as validated #rrggbb values, never as
 # free CSS. Who may see a story is decided by Story.visible_to only.
 class Story < ApplicationRecord
+  include Story::Visibility
+
   LIFETIME = 24.hours
 
   CAPTION_LIMIT = 500
@@ -86,6 +88,7 @@ class Story < ApplicationRecord
   validates :image, absence: true, if: :kind_text?
   validates :background_color_from, presence: true, if: :kind_text?
   validate :validate_text_present, if: :kind_text?
+  validate :validate_local_account, on: :create
   validate :validate_public_allowed, on: :create, if: :visibility_public?
   # Never store an image that skipped processing: it would keep its metadata
   validate :validate_image_processed
@@ -131,6 +134,10 @@ class Story < ApplicationRecord
 
   def validate_text_present
     errors.add(:caption, :blank) if caption.blank? && overlay_text.blank?
+  end
+
+  def validate_local_account
+    errors.add(:account, :invalid) unless account.nil? || account.local?
   end
 
   def validate_public_allowed

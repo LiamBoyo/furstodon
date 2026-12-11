@@ -60,6 +60,10 @@ RSpec.describe Story do
       expect(Fabricate.build(:story, image: attachment_fixture('600x400.jpeg'))).to_not be_valid
     end
 
+    it 'belongs to local accounts only' do
+      expect(Fabricate.build(:story, account: Fabricate(:account, domain: 'remote.example'))).to_not be_valid
+    end
+
     it 'rejects unknown kinds and visibilities' do
       expect(Fabricate.build(:story, kind: 'video')).to_not be_valid
       expect(Fabricate.build(:story, visibility: 'direct')).to_not be_valid
