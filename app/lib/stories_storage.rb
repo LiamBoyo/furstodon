@@ -132,6 +132,36 @@ module StoriesStorage
     Aws::S3::Client.new(**s3_options)
   end
 
+  # Deletes the live and the held copy of a story image. Raises when the
+  # store fails (Paperclip's own S3 delete swallows errors), so callers can
+  # retry; deleting a missing object is not an error.
+  def delete_media!(token)
+    return if token.blank?
+
+    keys = [object_key(token), object_key(token, prefix: HOLD_PREFIX)]
+
+    if s3?
+      keys.each { |key| client.delete_object(bucket: bucket, key: key) }
+    else
+      keys.each { |key| FileUtils.rm_f(File.join(filesystem_root, key)) }
+    end
+  end
+
+  # Copies a story image under the hold prefix, which the bucket lifecycle
+  # rule does not cover (legal hold)
+  def hold_media!(token)
+    return if token.blank?
+
+    if s3?
+      client.copy_object(bucket: bucket, copy_source: "#{bucket}/#{object_key(token)}", key: object_key(token, prefix: HOLD_PREFIX))
+    else
+      source = File.join(filesystem_root, object_key(token))
+      target = File.join(filesystem_root, object_key(token, prefix: HOLD_PREFIX))
+      FileUtils.mkdir_p(File.dirname(target))
+      FileUtils.cp(source, target)
+    end
+  end
+
   # Options for has_attached_file; they override the media defaults
   def paperclip_options
     s3? ? s3_paperclip_options : filesystem_paperclip_options
