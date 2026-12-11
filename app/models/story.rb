@@ -119,6 +119,11 @@ class Story < ApplicationRecord
     deleted_at.nil? && frozen_at.nil? && !expired?
   end
 
+  # For Admin::ActionLog
+  def to_log_human_identifier
+    account&.acct
+  end
+
   def retained?
     (retained_until.present? && retained_until > Time.now.utc) ||
       (legal_hold_until.present? && legal_hold_until > Time.now.utc)
