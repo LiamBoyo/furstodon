@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_080003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_080004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1466,6 +1466,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_080003) do
     t.datetime "reviewed_at"
     t.datetime "updated_at", null: false
     t.integer "visibility", limit: 2, default: 0, null: false
+  end
+
+  create_table "story_audience_entries", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "list_type", limit: 2, null: false
+    t.bigint "target_account_id", null: false
   end
 
   create_table "story_tags", force: :cascade do |t|
