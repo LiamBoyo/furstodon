@@ -23,14 +23,21 @@ module StoriesFeature
     MODES.include?(value) ? value : 'false'
   end
 
-  # Whether stories exist at all for anyone
+  # Whether stories exist at all for anyone. Fails closed when the private
+  # media storage is not set up (see StoriesStorage.configured?).
   def enabled?
-    mode != 'false'
+    return false if mode == 'false'
+    return true if StoriesStorage.configured?
+
+    warn_unconfigured_storage
+    false
   end
 
   # Whether this user may view and post stories
   # @param user [User, nil]
   def usable_by?(user)
+    return false unless enabled?
+
     case mode
     when 'true'
       user.present?
@@ -39,5 +46,12 @@ module StoriesFeature
     else
       false
     end
+  end
+
+  def warn_unconfigured_storage
+    return if @warned_unconfigured_storage
+
+    @warned_unconfigured_storage = true
+    Rails.logger.warn('FURSTODON_STORIES_ENABLED is set, but the private stories storage is not configured (FURSTODON_STORIES_S3_BUCKET); stories stay off')
   end
 end
