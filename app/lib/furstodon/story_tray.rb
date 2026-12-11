@@ -17,6 +17,15 @@ module Furstodon
     MAX_FOLLOWING_AUTHORS = 100
     DISCOVER_LIMIT = 20
 
+    DISCOVER_SQL = <<~SQL.squish.freeze
+      accounts.discoverable IS DISTINCT FROM FALSE
+      AND #{Story::Visibility::AUTHOR_AVAILABLE_SQL}
+      AND #{Story::Visibility::VERIFIED_AUTHOR_SQL}
+      AND #{Story::Visibility::NOT_HIDDEN_SQL}
+      AND #{Story::Visibility::NO_BLOCK_OR_MUTE_SQL}
+      AND NOT #{Story::Visibility::FOLLOWS_AUTHOR_SQL}
+    SQL
+
     Group = Struct.new(:account, :stories, :unseen_count, :tagged, keyword_init: true) do
       def seen?
         unseen_count.zero?
@@ -52,7 +61,7 @@ module Furstodon
     private
 
     def following_scope
-      with_viewer_flags(Story.visible_to(@viewer).where(Story.follows_author_sql, viewer_id: @viewer.id))
+      with_viewer_flags(Story.visible_to(@viewer).where(Story::Visibility::FOLLOWS_AUTHOR_SQL, viewer_id: @viewer.id))
     end
 
     def discover_scope
@@ -60,14 +69,7 @@ module Furstodon
         .where(visibility: :public)
         .where.not(account_id: @viewer.id)
         .where(accounts: { locked: false, silenced_at: nil })
-        .where(<<~SQL.squish, viewer_id: @viewer.id)
-          accounts.discoverable IS DISTINCT FROM FALSE
-          AND #{Story.author_available_sql}
-          AND #{Story.verified_author_sql}
-          AND #{Story.not_hidden_sql}
-          AND #{Story.no_block_or_mute_sql}
-          AND NOT #{Story.follows_author_sql}
-        SQL
+        .where(DISCOVER_SQL, viewer_id: @viewer.id)
         .reorder(id: :desc)
         .limit(DISCOVER_LIMIT)
 

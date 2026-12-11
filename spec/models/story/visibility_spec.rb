@@ -26,6 +26,7 @@ RSpec.describe Story::Visibility do
   it 'matches the enum values it hardcodes' do
     expect(Story.visibilities).to eq('followers' => described_class::VISIBILITY_FOLLOWERS, 'close_friends' => described_class::VISIBILITY_CLOSE_FRIENDS, 'public' => described_class::VISIBILITY_PUBLIC)
     expect(StoryAudienceEntry.list_types).to eq('close_friends' => described_class::LIST_CLOSE_FRIENDS, 'hidden' => described_class::LIST_HIDDEN)
+    expect(Account.badge_levels['unverified']).to eq 0
   end
 
   describe 'by visibility' do
