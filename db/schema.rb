@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_080005) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_080006) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -231,6 +231,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_080005) do
     t.boolean "show_media", default: true, null: false
     t.boolean "show_media_replies", default: true, null: false
     t.datetime "silenced_at", precision: nil
+    t.datetime "stories_banned_at"
     t.datetime "suspended_at", precision: nil
     t.integer "suspension_origin"
     t.boolean "trendable"
