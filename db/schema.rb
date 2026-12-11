@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_065000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_080001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1439,6 +1439,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_065000) do
     t.bigint "status_id", null: false
     t.bigint "tag_id", null: false
     t.index ["status_id"], name: "index_statuses_tags_on_status_id"
+  end
+
+  create_table "stories", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "background_angle", limit: 2
+    t.string "background_color_from"
+    t.string "background_color_to"
+    t.string "caption"
+    t.datetime "created_at", null: false
+    t.datetime "deleted_at"
+    t.text "description"
+    t.datetime "expires_at", null: false
+    t.datetime "frozen_at"
+    t.string "image_content_type"
+    t.string "image_file_name"
+    t.integer "image_file_size"
+    t.string "image_storage_token"
+    t.datetime "image_updated_at"
+    t.integer "kind", limit: 2, default: 0, null: false
+    t.datetime "legal_hold_until"
+    t.integer "overlay_position", limit: 2
+    t.string "overlay_text"
+    t.string "overlay_text_color"
+    t.datetime "retained_until"
+    t.datetime "reviewed_at"
+    t.datetime "updated_at", null: false
+    t.integer "visibility", limit: 2, default: 0, null: false
   end
 
   create_table "tag_follows", force: :cascade do |t|
