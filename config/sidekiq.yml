@@ -88,3 +88,7 @@
       every: '15 minutes'
       class: Scheduler::ServerChecksScheduler
       queue: scheduler
+    furstodon_stories_cleanup_scheduler:
+      every: '10m'
+      class: Furstodon::StoriesCleanupWorker
+      queue: scheduler
