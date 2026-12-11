@@ -71,6 +71,8 @@ class InitialStateSerializer < ActiveModel::Serializer
     store[:furstodon_name_tags] = NameTagsFeature.settable_by?(object.current_account&.user)
     # Furstodon: whether this user may set a commission status (FURSTODON_COMMISSIONS_ENABLED)
     store[:furstodon_commissions] = CommissionsFeature.settable_by?(object.current_account&.user)
+    # Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED)
+    store[:furstodon_paw_favourite] = PawFavouriteFeature.enabled?
 
     store
   end

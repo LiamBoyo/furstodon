@@ -5,6 +5,11 @@ import { HeartIcon } from '@phosphor-icons/react';
 import type { IconProp } from '../icon';
 
 import classes from './like_burst_icon.module.scss';
+import {
+  PawFavouritePopActiveIcon,
+  PawFavouritePopIcon,
+  pawOr,
+} from './paw_favourite'; // Furstodon
 
 const CENTER_X = 128;
 const CENTER_Y = 136;
@@ -63,5 +68,11 @@ const likeBurstIcon = (weight: 'regular' | 'fill'): IconProp => {
   return LikeBurstIcon;
 };
 
-export const StatusLikeBurstIcon = likeBurstIcon('regular');
-export const StatusLikeBurstActiveIcon = likeBurstIcon('fill');
+export const StatusLikeBurstIcon = pawOr(
+  PawFavouritePopIcon,
+  likeBurstIcon('regular'),
+); // Furstodon
+export const StatusLikeBurstActiveIcon = pawOr(
+  PawFavouritePopActiveIcon,
+  likeBurstIcon('fill'),
+); // Furstodon

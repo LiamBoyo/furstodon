@@ -71,6 +71,7 @@ import {
   StatusReplyAllIcon,
   StatusReplyIcon,
 } from './icons';
+import { pawLikeMessages, pawOr } from './paw_favourite'; // Furstodon
 import type { StatusContextType, StatusVariant } from './types';
 
 export const StatusContext = createContext<{
@@ -330,6 +331,9 @@ const iconMessages = defineMessages({
   },
 });
 
+// Furstodon: "Paw" labels with the paw favourite switch on
+const likeMessages = pawOr(pawLikeMessages, iconMessages);
+
 export function useStatusIcons(statusId: string) {
   const intl = useIntl();
   const conditions = useAppSelector((state) =>
@@ -377,7 +381,7 @@ export function useStatusIcons(statusId: string) {
   const like: StatusIcon = {
     icon: isLiked ? StatusLikeActiveIcon : StatusLikeIcon,
     title: intl.formatMessage(
-      isLiked ? iconMessages.removeLike : iconMessages.like,
+      isLiked ? likeMessages.removeLike : likeMessages.like, // Furstodon
     ),
     counter: status?.favourites_count ?? 0,
     active: isLiked,

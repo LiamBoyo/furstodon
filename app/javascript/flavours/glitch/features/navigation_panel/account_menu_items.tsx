@@ -6,7 +6,6 @@ import {
   UserIcon,
   GearIcon,
   CirclesFourIcon,
-  HeartIcon,
   BookmarkSimpleIcon,
   UsersThreeIcon,
   ProhibitIcon,
@@ -32,6 +31,7 @@ import {
   MenuItemGroup,
   MenuItemLink,
 } from '@/flavours/glitch/components/menu';
+import { StatusLikeIcon } from '@/flavours/glitch/components/status/icons'; // Furstodon: paw when on
 import { useAccount } from '@/flavours/glitch/hooks/useAccount';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import { domain } from '@/flavours/glitch/initial_state';
@@ -95,7 +95,7 @@ export const AccountMenuItems: React.FC<{
         />
       </MenuItemLink>
 
-      <MenuItemLink to='/favourites' icon={HeartIcon}>
+      <MenuItemLink to='/favourites' icon={StatusLikeIcon}>
         <FormattedMessage
           id='navigation_bar.liked_posts'
           defaultMessage='Liked Posts'

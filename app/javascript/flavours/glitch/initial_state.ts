@@ -29,6 +29,8 @@ interface InitialStateMeta {
   /** Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED) */
   furstodon_events?: boolean;
   furstodon_name_tags?: boolean;
+  /** Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED) */
+  furstodon_paw_favourite?: boolean;
   limited_federation_mode: boolean;
   locale: string;
   mascot: string | null;
@@ -162,6 +164,9 @@ export const furstodonCommissionsEnabled =
 export const furstodonEventsEnabled = getMeta('furstodon_events') ?? false;
 /** Furstodon: whether the current user may set a name tag */
 export const furstodonNameTagsEnabled = getMeta('furstodon_name_tags') ?? false;
+/** Furstodon: show a paw print in place of the favourite icon */
+export const furstodonPawFavouriteEnabled =
+  getMeta('furstodon_paw_favourite') ?? false;
 export const limitedFederationMode = getMeta('limited_federation_mode');
 export const mascot = getMeta('mascot');
 export const me = getMeta('me');
