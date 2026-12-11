@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_080006) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_080007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1467,6 +1467,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_080006) do
     t.datetime "reviewed_at"
     t.datetime "updated_at", null: false
     t.integer "visibility", limit: 2, default: 0, null: false
+    t.index ["account_id", "id"], name: "index_stories_on_account_id_and_id_undeleted", order: { id: :desc }, where: "(deleted_at IS NULL)"
+    t.index ["deleted_at"], name: "index_stories_on_deleted_at", where: "(deleted_at IS NOT NULL)"
+    t.index ["expires_at"], name: "index_stories_on_expires_at"
+    t.index ["id"], name: "index_stories_on_id_public_live", order: :desc, where: "((visibility = 2) AND (deleted_at IS NULL) AND (frozen_at IS NULL))"
+    t.index ["image_storage_token"], name: "index_stories_on_image_storage_token", unique: true, where: "(image_storage_token IS NOT NULL)"
+    t.index ["retained_until"], name: "index_stories_on_retained_until", where: "(retained_until IS NOT NULL)"
   end
 
   create_table "story_audience_entries", force: :cascade do |t|
@@ -1474,24 +1480,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_080006) do
     t.datetime "created_at", null: false
     t.integer "list_type", limit: 2, null: false
     t.bigint "target_account_id", null: false
+    t.index ["account_id", "list_type", "target_account_id"], name: "index_story_audience_entries_on_owner_list_target", unique: true
+    t.index ["target_account_id", "list_type", "account_id"], name: "index_story_audience_entries_on_target_list_owner"
   end
 
   create_table "story_reports", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "report_id", null: false
     t.bigint "story_id", null: false
+    t.index ["report_id", "story_id"], name: "index_story_reports_on_report_id_and_story_id", unique: true
+    t.index ["story_id"], name: "index_story_reports_on_story_id"
   end
 
   create_table "story_tags", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.bigint "story_id", null: false
+    t.index ["account_id"], name: "index_story_tags_on_account_id"
+    t.index ["story_id", "account_id"], name: "index_story_tags_on_story_id_and_account_id", unique: true
   end
 
   create_table "story_views", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.bigint "story_id", null: false
+    t.index ["account_id", "story_id"], name: "index_story_views_on_account_id_and_story_id"
+    t.index ["story_id", "account_id"], name: "index_story_views_on_story_id_and_account_id", unique: true
   end
 
   create_table "tag_follows", force: :cascade do |t|
