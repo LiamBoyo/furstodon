@@ -24,6 +24,7 @@ on:
       - account-standing
       - standing-menu
       - paw-favourite
+      - stories-core
   workflow_dispatch:
 
 permissions:
