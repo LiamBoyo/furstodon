@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'aws-sdk-s3'
 
 RSpec.describe Furstodon::StoryPurgeService do
   subject { described_class.new }
@@ -96,7 +95,10 @@ RSpec.describe Furstodon::StoryPurgeService do
   end
 
   describe 'on S3' do
-    let(:client) { instance_double(Aws::S3::Client, delete_object: nil) }
+    # Named by string so the spec does not load aws-sdk-s3: loading it replaces
+    # the Seahorse::Client::NetworkingError stub from config/initializers/paperclip.rb
+    # for every later example in the process
+    let(:client) { instance_double('Aws::S3::Client', delete_object: nil) } # rubocop:disable RSpec/VerifiedDoubleReference -- see above
 
     it 'deletes both objects from the stories bucket' do
       story = expired_story(image_storage_token: 'tok')

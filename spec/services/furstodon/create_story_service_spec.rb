@@ -90,6 +90,8 @@ RSpec.describe Furstodon::CreateStoryService do
   describe 'with an image', :attachment_processing do
     let(:image_attributes) { { kind: 'image', image: attachment_fixture('600x400.jpeg') } }
 
+    # Start empty too: other examples may have written story files before
+    before { FileUtils.rm_rf(File.join(StoriesStorage.filesystem_root, StoriesStorage::LIVE_PREFIX)) }
     after { FileUtils.rm_rf(File.join(StoriesStorage.filesystem_root, StoriesStorage::LIVE_PREFIX)) }
 
     it 'stores the processed image' do

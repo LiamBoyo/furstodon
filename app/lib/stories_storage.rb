@@ -103,7 +103,8 @@ module StoriesStorage
 
   def filesystem_root
     ENV.fetch('FURSTODON_STORIES_ROOT_PATH') do
-      Rails.root.join(Rails.env.test? ? 'tmp' : 'storage', 'stories').to_s
+      # Parallel test workers (flatware) each get their own folder
+      Rails.env.test? ? Rails.root.join('tmp', "stories#{ENV.fetch('TEST_ENV_NUMBER', '')}").to_s : Rails.root.join('storage', 'stories').to_s
     end
   end
 
