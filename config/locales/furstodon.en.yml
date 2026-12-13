@@ -1,0 +1,5 @@
+---
+en:
+  furstodon:
+    stories:
+      report_note: "%{marker} Story removed. Kind: %{kind}, visibility: %{visibility}, posted: %{created_at}, expired: %{expires_at}, reports: %{reporters}. Media deleted at %{purged_at}."
