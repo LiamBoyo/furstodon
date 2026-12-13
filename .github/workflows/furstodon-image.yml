@@ -25,6 +25,7 @@ on:
       - standing-menu
       - paw-favourite
       - stories-core
+      - upgrade-5.0.1
   workflow_dispatch:
 
 permissions:
