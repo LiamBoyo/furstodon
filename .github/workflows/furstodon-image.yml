@@ -28,6 +28,7 @@ on:
       - upgrade-5.0.1
       - upgrade-5.0.2
       - stories-api
+      - stories-web
       - double-tap-like
   workflow_dispatch:
 
