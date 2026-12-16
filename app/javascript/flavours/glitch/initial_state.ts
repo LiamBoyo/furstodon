@@ -33,6 +33,9 @@ interface InitialStateMeta {
   furstodon_name_tags?: boolean;
   /** Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED) */
   furstodon_paw_favourite?: boolean;
+  /** Furstodon: whether the current user may use stories (FURSTODON_STORIES_ENABLED) */
+  furstodon_stories?: boolean;
+  furstodon_stories_max_image_size?: number;
   limited_federation_mode: boolean;
   locale: string;
   mascot: string | null;
@@ -172,6 +175,11 @@ export const furstodonNameTagsEnabled = getMeta('furstodon_name_tags') ?? false;
 /** Furstodon: show a paw print in place of the favourite icon */
 export const furstodonPawFavouriteEnabled =
   getMeta('furstodon_paw_favourite') ?? false;
+/** Furstodon: whether the current user may view and post stories */
+export const furstodonStoriesEnabled = getMeta('furstodon_stories') ?? false;
+/** Furstodon: largest story image the server takes, in bytes */
+export const furstodonStoriesMaxImageSize =
+  getMeta('furstodon_stories_max_image_size') ?? 10 * 1024 * 1024;
 export const limitedFederationMode = getMeta('limited_federation_mode');
 export const mascot = getMeta('mascot');
 export const me = getMeta('me');
