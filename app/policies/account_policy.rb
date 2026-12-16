@@ -82,6 +82,11 @@ class AccountPolicy < ApplicationPolicy
   end
 
   # Furstodon: bar a local account from creating local events
+  # Furstodon: see Furstodon::StoryModerationService
+  def lift_story_ban?
+    role.can?(:manage_settings)
+  end
+
   def manage_event_creation_block?
     role.can?(:manage_users) && record.local? && !record.instance_actor?
   end

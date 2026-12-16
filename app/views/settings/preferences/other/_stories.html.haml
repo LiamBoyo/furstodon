@@ -1,0 +1,10 @@
+-# Furstodon: stories settings
+- if StoriesFeature.usable_by?(current_user)
+  %h2= t('furstodon.stories.settings.title')
+
+  = f.simple_fields_for :settings, current_user.settings do |ff|
+    .fields-group
+      = ff.input :'stories.show_discovery',
+                 hint: t('furstodon.stories.settings.show_discovery_hint'),
+                 label: t('furstodon.stories.settings.show_discovery'),
+                 wrapper: :with_label

@@ -5,6 +5,16 @@ namespace :admin do
 
   resources :server_checks, only: [:index]
 
+  # Furstodon: reported stories
+  resources :stories, only: [:index, :show] do
+    member do
+      get :media
+      post :reveal
+      post :dismiss
+      post :moderate
+    end
+  end
+
   # Furstodon: local, non-federated events
   resources :local_events, only: [:index, :show, :destroy] do
     member do
@@ -204,6 +214,7 @@ namespace :admin do
     resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
     resource :name_tag, only: [:destroy], controller: 'account_name_tags'
     resource :commission, only: [:destroy], controller: 'account_commissions'
+    resource :story_ban, only: [:destroy], controller: 'account_story_bans' # Furstodon
     resource :standing, only: [:show], controller: 'account_standings' # Furstodon
     resources :strikes, only: [], controller: 'account_strikes' do # Furstodon
       member do

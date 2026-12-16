@@ -86,8 +86,9 @@ module StoriesStorage
       ENV.fetch('FURSTODON_STORIES_AWS_SECRET_ACCESS_KEY', '').strip.present?
   end
 
-  # The origin signed URLs point at, for the CSP img-src; nil when stories
-  # are off or media is proxied
+  # The origin signed URLs point at, for the CSP img-src; nil when the bucket
+  # is not set up or media is proxied. Kept while stories are off, because
+  # moderators still review what was reported before
   def csp_host
     return unless s3? && configured? && delivery == 'redirect'
 
@@ -160,6 +161,33 @@ module StoriesStorage
       target = File.join(filesystem_root, object_key(token, prefix: HOLD_PREFIX))
       FileUtils.mkdir_p(File.dirname(target))
       FileUtils.cp(source, target)
+    end
+  end
+
+  # A short-lived signed GET URL, or nil when media is proxied. Signed here,
+  # without a network call.
+  def signed_url(token, prefix: LIVE_PREFIX)
+    return if token.blank? || delivery == 'proxy'
+
+    # First, because it loads the SDK
+    store = client
+    Aws::S3::Presigner.new(client: store).presigned_url(:get_object, bucket: bucket, key: object_key(token, prefix: prefix), expires_in: url_ttl)
+  end
+
+  # The bytes of a story image, for the proxy; nil when it is gone
+  def read_media(token, prefix: LIVE_PREFIX)
+    return if token.blank?
+
+    if s3?
+      store = client
+      begin
+        store.get_object(bucket: bucket, key: object_key(token, prefix: prefix)).body.read
+      rescue Aws::S3::Errors::NoSuchKey
+        nil
+      end
+    else
+      path = File.join(filesystem_root, object_key(token, prefix: prefix))
+      File.binread(path) if File.file?(path)
     end
   end
 

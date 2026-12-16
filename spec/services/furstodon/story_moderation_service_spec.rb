@@ -27,7 +27,7 @@ RSpec.describe Furstodon::StoryModerationService do
         expect(story.reload).to have_attributes(frozen_at: nil, retained_until: nil, reviewed_at: Time.now.utc)
       end
       expect(report.reload).to be_action_taken
-      expect(Admin::ActionLog.where(action: 'unfreeze_story', target: story, account: moderator)).to exist
+      expect(Admin::ActionLog.where(action: 'unfreeze', target: story, account: moderator)).to exist
       expect(author.strikes).to be_empty
     end
   end
@@ -41,7 +41,7 @@ RSpec.describe Furstodon::StoryModerationService do
       expect(author.strikes.last).to have_attributes(action: 'none', text: reason, report: report, account: moderator)
       expect(UserMailer).to have_received(:warning)
       expect(LocalNotificationWorker).to have_received(:perform_async).with(author.id, author.strikes.last.id, 'AccountWarning', 'moderation_warning')
-      expect(Admin::ActionLog.where(action: 'destroy_story', target: story)).to exist
+      expect(Admin::ActionLog.where(action: 'destroy', target: story)).to exist
       expect(report.reload).to be_action_taken
     end
 
@@ -117,7 +117,7 @@ RSpec.describe Furstodon::StoryModerationService do
 
         expect(story.reload.legal_hold_until).to eq 90.days.from_now
       end
-      log = Admin::ActionLog.find_by(action: 'legal_hold_story', target: story)
+      log = Admin::ActionLog.find_by(action: 'legal_hold', target: story)
       expect(log.recorded_changes).to eq('days' => 90, 'reason' => reason)
     end
 

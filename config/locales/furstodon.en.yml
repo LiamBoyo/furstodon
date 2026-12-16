@@ -1,5 +1,123 @@
 ---
 en:
+  activerecord:
+    errors:
+      models:
+        story:
+          attributes:
+            image:
+              too_large: has too many pixels
+            tags:
+              invalid: include an account that cannot see this story
+            visibility:
+              not_verified: can only be public for verified accounts
+        story_audience_entry:
+          attributes:
+            base:
+              limit_reached: This list is full
+            target_account:
+              not_following: does not follow you
+  admin:
+    action_logs:
+      action_types:
+        ban_stories_account: Ban Account from Stories
+        destroy_story: Delete Story
+        freeze_story: Freeze Story
+        legal_hold_story: Put Story under Legal Hold
+        reveal_media_story: Reveal Reported Story
+        unban_stories_account: Lift Stories Ban
+        unfreeze_story: Dismiss Story Reports
+      actions:
+        ban_stories_account_html: "%{name} banned %{target} from posting stories"
+        destroy_story_html: "%{name} deleted the story %{target}"
+        freeze_story_html: "%{name} froze the story %{target}"
+        legal_hold_story_html: "%{name} put the story %{target} under legal hold"
+        reveal_media_story_html: "%{name} viewed the reported story %{target}"
+        unban_stories_account_html: "%{name} lifted the stories ban of %{target}"
+        unfreeze_story_html: "%{name} dismissed the reports of the story %{target}"
+      automated_actions:
+        freeze_story_html: The story %{target} was frozen after several reports
   furstodon:
     stories:
+      admin:
+        actions: Actions
+        appeal_approved_ban_active: 'Appeal approved: this account is still banned from posting stories. Only an admin can lift the ban.'
+        author: Author
+        background_color_from: Background colour
+        background_color_to: Second background colour
+        ban: Ban from stories
+        ban_confirm: This deletes all stories of the account and stops it from posting new ones until an admin lifts the ban. Are you sure?
+        ban_msg: The account can no longer post stories
+        banned_since: Banned from posting stories since %{date}
+        caption: Caption
+        categories:
+          legal: Illegal content
+          other: Other
+          spam: Spam
+          violation: Rule violation
+        counts: Counts towards freezing
+        delete: Delete story
+        delete_msg: Story deleted
+        description: Image description
+        dismiss: Dismiss reports
+        dismissed_msg: Reports dismissed
+        does_not_count: Does not count towards freezing
+        expires_at: Expires
+        filter:
+          all: All reported
+          frozen: Frozen
+          legal_hold: Legal hold
+          open: Open reports
+          title: Filter
+        legal_hold: Legal hold (%{count} days)
+        legal_hold_msg: The story is under legal hold
+        legal_hold_until: Legal hold until
+        overlay_text: Text band
+        overlay_text_color: Text colour
+        posted_at: Posted
+        preview: Preview
+        reason: Reason
+        reason_hint: At least %{count} characters. The author sees this text and can appeal it. For illegal content give only the category and the reason, not the details.
+        reason_missing: Give a reason of at least %{count} characters
+        reports: Reports
+        retained_until: Media kept until
+        reveal: Show content
+        reveal_hint: The content is hidden. Viewing it is written to the audit log.
+        state: State
+        states:
+          deleted: Deleted
+          expired: Expired
+          frozen: Frozen
+          live: Live
+        story: Story
+        story_title: 'Story #%{id}'
+        strike: Add a strike when deleting
+        tagged: Tagged accounts
+        title: Stories
+        unban: Lift stories ban
+        unbanned_msg: Stories ban lifted
+        urgent: Urgent – illegal content
+        view_stories: View reported stories
+        visibilities:
+          close_friends: Close friends
+          followers: Followers
+          public: Public
+        visibility: Visibility
+        warn: Add a strike
+        warn_msg: Strike added
+      ban_notice: You cannot post stories. A strike running out does not lift this; only the administrators can.
+      errors:
+        report_category: Unknown report category
+      mailer:
+        story_frozen:
+          body: A story of %{target} was hidden after several reports and needs a review
+          subject: 'Story frozen on %{instance} (#%{id})'
+        urgent_report:
+          body: "%{reporter} reported a story of %{target} as illegal content"
+          subject: "[URGENT] Illegal content reported on %{instance} (#%{id})"
       report_note: "%{marker} Story removed. Kind: %{kind}, visibility: %{visibility}, posted: %{created_at}, expired: %{expires_at}, reports: %{reporters}. Media deleted at %{purged_at}."
+      settings:
+        show_discovery: Show the Discover section in the stories tray
+        show_discovery_hint: Public stories of verified accounts you do not follow, after the stories of those you do
+        title: Stories
+      strike_label: Story

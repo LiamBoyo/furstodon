@@ -1,0 +1,109 @@
+- content_for :page_title do
+  = t('furstodon.stories.admin.story_title', id: @story.id)
+
+- content_for :heading_actions do
+  = link_to t('furstodon.stories.admin.dismiss'), dismiss_admin_story_path(@story.id), method: :post, class: 'button', data: { confirm: t('admin.accounts.are_you_sure') }
+
+.table-wrapper
+  %table.table.horizontal-table
+    %tbody
+      %tr
+        %th= t('furstodon.stories.admin.author')
+        %td= admin_account_link_to @story.account
+      %tr
+        %th= t('furstodon.stories.admin.state')
+        %td= t("furstodon.stories.admin.states.#{story_state(@story)}")
+      %tr
+        %th= t('furstodon.stories.admin.visibility')
+        %td= t("furstodon.stories.admin.visibilities.#{@story.visibility}")
+      - { posted_at: @story.created_at, expires_at: @story.expires_at, retained_until: @story.retained_until, legal_hold_until: @story.legal_hold_until }.compact.each do |label, time|
+        %tr
+          %th= t("furstodon.stories.admin.#{label}")
+          %td
+            %time.formatted{ datetime: time.iso8601, title: l(time) }= l(time)
+      - if @tagged_accounts.any?
+        %tr
+          %th= t('furstodon.stories.admin.tagged')
+          %td
+            - @tagged_accounts.each do |account|
+              = admin_account_link_to account
+
+%hr.spacer/
+
+%h3= t('furstodon.stories.admin.preview')
+
+- unless @revealed
+  %p.hint= t('furstodon.stories.admin.reveal_hint')
+  %p= link_to t('furstodon.stories.admin.reveal'), reveal_admin_story_path(@story.id), method: :post, class: 'button button-secondary'
+
+- if @story.kind_image?
+  .story-preview{ class: { 'story-preview--blurred': !@revealed } }
+    = image_tag media_admin_story_path(@story.id), alt: @revealed ? @story.description.to_s : '', loading: 'lazy'
+
+- if @revealed
+  .table-wrapper
+    %table.table.horizontal-table
+      %tbody
+        - { caption: @story.caption, overlay_text: @story.overlay_text, description: @story.description }.compact.each do |label, text|
+          %tr
+            %th= t("furstodon.stories.admin.#{label}")
+            %td= text
+        - { overlay_text_color: @story.overlay_text_color, background_color_from: @story.background_color_from, background_color_to: @story.background_color_to }.compact.each do |label, color|
+          %tr
+            %th= t("furstodon.stories.admin.#{label}")
+            %td
+              %svg{ width: 16, height: 16, 'aria-hidden': true }
+                %rect{ width: 16, height: 16, fill: color }
+              %samp= color
+
+%hr.spacer/
+
+%h3= t('furstodon.stories.admin.reports')
+
+.table-wrapper
+  %table.table
+    %tbody
+      - @reports.each do |report|
+        %tr
+          %td= link_to t('admin.reports.report', id: report.id), admin_report_path(report)
+          %td= admin_account_link_to report.account
+          %td
+            - if report.legal?
+              %strong.negative-hint= t('furstodon.stories.admin.urgent')
+            - else
+              = t("furstodon.stories.admin.categories.#{report.category}")
+          %td= @eligible_reporter_ids.include?(report.account_id) ? t('furstodon.stories.admin.counts') : t('furstodon.stories.admin.does_not_count')
+          %td= report.unresolved? ? t('admin.reports.unresolved') : t('admin.reports.resolved')
+
+- if can?(:moderate, @story) || can?(:legal_hold, @story)
+  %hr.spacer/
+
+  %h3= t('furstodon.stories.admin.actions')
+
+  = form_with url: moderate_admin_story_path(@story.id), method: :post, class: 'simple_form' do |form|
+    .fields-group
+      .input.with_label.text
+        .label_input
+          = form.label :reason, t('furstodon.stories.admin.reason')
+          .label_input__wrapper
+            = form.text_area :reason, rows: 3, required: true, minlength: Furstodon::StoryModerationService::REASON_MIN_LENGTH, value: params[:reason]
+        %span.hint= t('furstodon.stories.admin.reason_hint', count: Furstodon::StoryModerationService::REASON_MIN_LENGTH)
+    - if can?(:moderate, @story)
+      .fields-group
+        .input.boolean
+          = form.label :strike do
+            = form.check_box :strike, { checked: true }
+            = t('furstodon.stories.admin.strike')
+    .actions
+      - if can?(:moderate, @story)
+        - if @story.deleted_at.nil?
+          = form.button t('furstodon.stories.admin.delete'), name: :operation, value: 'delete', class: 'button button--destructive', data: { confirm: t('admin.accounts.are_you_sure') }
+        = form.button t('furstodon.stories.admin.warn'), name: :operation, value: 'warn', class: 'button', data: { confirm: t('admin.accounts.are_you_sure') }
+        - if @story.account.stories_banned_at.nil?
+          = form.button t('furstodon.stories.admin.ban'), name: :operation, value: 'ban', class: 'button button--destructive', data: { confirm: t('furstodon.stories.admin.ban_confirm') }
+      - if can?(:legal_hold, @story)
+        = form.button t('furstodon.stories.admin.legal_hold', count: Furstodon::StoryModerationService::LEGAL_HOLD_MAX_DAYS),
+                      name: :operation,
+                      value: 'legal_hold',
+                      class: 'button button-secondary',
+                      data: { confirm: t('admin.accounts.are_you_sure') }

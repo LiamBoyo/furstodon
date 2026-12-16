@@ -19,6 +19,15 @@ RSpec.describe Furstodon::StoryFreezeService do
     report
   end
 
+  it 'mails moderators once, when the story is frozen', :inline_jobs do
+    moderator = Fabricate(:moderator_user)
+    3.times { report!(eligible_reporter) }
+
+    emails = capture_emails { 2.times { subject.call(story) } }
+
+    expect(emails.sole.to).to eq [moderator.email]
+  end
+
   it 'freezes a story after three different eligible reporters and logs it' do
     2.times { report!(eligible_reporter) }
     expect(subject.call(story)).to be false
@@ -27,7 +36,7 @@ RSpec.describe Furstodon::StoryFreezeService do
     report!(eligible_reporter)
     expect(subject.call(story)).to be true
     expect(story.reload.frozen_at).to be_present
-    expect(Admin::ActionLog.where(action: 'freeze_story', target: story)).to exist
+    expect(Admin::ActionLog.where(action: 'freeze', target: story)).to exist
   end
 
   it 'counts each reporter once' do
@@ -75,6 +84,6 @@ RSpec.describe Furstodon::StoryFreezeService do
     story.update!(deleted_at: Time.now.utc)
 
     expect(subject.call(story)).to be false
-    expect(Admin::ActionLog.where(action: 'freeze_story')).to_not exist
+    expect(Admin::ActionLog.where(action: 'freeze')).to_not exist
   end
 end

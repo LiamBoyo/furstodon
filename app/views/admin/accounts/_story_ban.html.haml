@@ -1,0 +1,17 @@
+-# Furstodon: the account's stories ban and its reported stories
+- if can?(:index, :story) && (account.stories_banned_at.present? || Story.exists?(account_id: account.id, id: StoryReport.select(:story_id)))
+  %hr.spacer/
+
+  %h3= t('furstodon.stories.admin.title')
+
+  - if account.stories_banned_at.present?
+    - if approved_appeal_during_story_ban?(account)
+      .flash-message.alert= t('furstodon.stories.admin.appeal_approved_ban_active')
+
+    %p
+      = t('furstodon.stories.admin.banned_since', date: l(account.stories_banned_at.to_date))
+
+    - if can?(:lift_story_ban, account)
+      = link_to t('furstodon.stories.admin.unban'), admin_account_story_ban_path(account.id), method: :delete, class: 'button', data: { confirm: t('admin.accounts.are_you_sure') }
+
+  = link_to t('furstodon.stories.admin.view_stories'), admin_stories_path(account_id: account.id, filter: 'all')

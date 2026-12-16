@@ -39,7 +39,7 @@ module Furstodon
       require_permission!(:manage_reports)
 
       story.update!(frozen_at: nil, reviewed_at: Time.now.utc, retained_until: nil)
-      log_action(:unfreeze_story, story)
+      log_action(:unfreeze, story)
       resolve_reports!(story)
     end
 
@@ -49,7 +49,7 @@ module Furstodon
 
       Story.transaction do
         story.update!(deleted_at: Time.now.utc) if story.deleted_at.nil?
-        log_action(:destroy_story, story)
+        log_action(:destroy, story)
         strike!(story.account, story, reason) if strike
         resolve_reports!(story)
       end
@@ -94,7 +94,7 @@ module Furstodon
       days = days.to_i.clamp(1, LEGAL_HOLD_MAX_DAYS)
       StoriesStorage.hold_media!(story.image_storage_token) if story.image_storage_token.present?
       story.update!(legal_hold_until: Time.now.utc + days.days)
-      log_action(:legal_hold_story, story, recorded_changes: { 'days' => days, 'reason' => reason.strip }, recorded_changes_format: 'furstodon_story_legal_hold_1.0')
+      log_action(:legal_hold, story, recorded_changes: { 'days' => days, 'reason' => reason.strip }, recorded_changes_format: 'furstodon_story_legal_hold_1.0')
     end
 
     private
