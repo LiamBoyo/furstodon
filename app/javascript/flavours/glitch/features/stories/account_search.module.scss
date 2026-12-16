@@ -1,0 +1,47 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.results {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 8px;
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-bg-secondary);
+  }
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.handle,
+.empty {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}

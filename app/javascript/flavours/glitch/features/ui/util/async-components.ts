@@ -86,6 +86,19 @@ export function LocalEventEditor() {
   return import('../../local_events/editor');
 }
 
+// Furstodon: stories
+export function StoryViewer() {
+  return import('../../stories/viewer');
+}
+
+export function StoryEditor() {
+  return import('../../stories/editor');
+}
+
+export function StoryLists() {
+  return import('../../stories/lists');
+}
+
 export function AccountTimeline() {
   return import('../../account_timeline');
 }

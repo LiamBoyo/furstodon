@@ -1,0 +1,155 @@
+.form,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form {
+  padding: 16px;
+}
+
+.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-text-brand);
+    color: var(--color-text-brand);
+  }
+}
+
+.preview {
+  position: relative;
+  align-self: center;
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+
+  // The text band is dragged with a finger
+  p {
+    touch-action: none;
+  }
+}
+
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-text-primary);
+  font-weight: 600;
+
+  input {
+    max-width: 100%;
+    font-weight: 400;
+  }
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 50%;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: 2px;
+  }
+}
+
+input.swatch {
+  border-radius: 8px;
+  background: none;
+}
+
+.link {
+  color: var(--color-text-brand);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.remaining {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.warning {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-text-warning);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+}
+
+.error {
+  color: var(--color-text-error);
+}

@@ -20,6 +20,7 @@ import StatusListContainer from '../ui/containers/status_list_container';
 import { CriticalUpdateBanner } from './components/critical_update_banner';
 import { AnnualReportTimeline } from '../annual_report/timeline';
 import { ColumnHeader } from '@/flavours/glitch/components/column_header';
+import { StoriesTray } from '../stories/tray'; // Furstodon
 import { HomeColumnSettings } from './components/column_settings_redesign';
 import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
 
@@ -111,6 +112,7 @@ class HomeTimeline extends PureComponent {
     const pinned = !!columnId;
     const { signedIn } = this.props.identity;
     const banners = [
+      <StoriesTray key='stories-tray' />, // Furstodon
       <CriticalUpdateBanner key='critical-update-banner' />,
       <AnnualReportTimeline key='annual-report' />
     ];
