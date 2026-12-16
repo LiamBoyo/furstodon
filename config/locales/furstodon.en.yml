@@ -117,6 +117,7 @@ en:
           subject: "[URGENT] Illegal content reported on %{instance} (#%{id})"
       report_note: "%{marker} Story removed. Kind: %{kind}, visibility: %{visibility}, posted: %{created_at}, expired: %{expires_at}, reports: %{reporters}. Media deleted at %{purged_at}."
       settings:
+        lists: Close friends and hidden accounts
         show_discovery: Show the Discover section in the stories tray
         show_discovery_hint: Public stories of verified accounts you do not follow, after the stories of those you do
         title: Stories

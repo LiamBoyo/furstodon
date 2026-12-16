@@ -1,0 +1,124 @@
+---
+hu:
+  activerecord:
+    errors:
+      models:
+        story:
+          attributes:
+            image:
+              too_large: túl nagy felbontású
+            tags:
+              invalid: között olyan fiók is van, amely nem láthatja ezt a történetet
+            visibility:
+              not_verified: csak hitelesített fióknál lehet nyilvános
+        story_audience_entry:
+          attributes:
+            base:
+              limit_reached: Ez a lista megtelt
+            target_account:
+              not_following: nem követ téged
+  admin:
+    action_logs:
+      action_types:
+        ban_stories_account: Történet-tiltás
+        destroy_story: Történet törlése
+        freeze_story: Történet lefagyasztása
+        legal_hold_story: Történet jogi visszatartása
+        reveal_media_story: Jelentett történet megtekintése
+        unban_stories_account: Történet-tiltás feloldása
+        unfreeze_story: Történet jelentéseinek elutasítása
+      actions:
+        ban_stories_account_html: "%{name} letiltotta %{target} fiókot a történetek közzétételéről"
+        destroy_story_html: "%{name} törölte ezt a történetet: %{target}"
+        freeze_story_html: "%{name} lefagyasztotta ezt a történetet: %{target}"
+        legal_hold_story_html: "%{name} jogi visszatartás alá helyezte ezt a történetet: %{target}"
+        reveal_media_story_html: "%{name} megnézte ezt a jelentett történetet: %{target}"
+        unban_stories_account_html: "%{name} feloldotta %{target} történet-tiltását"
+        unfreeze_story_html: "%{name} elutasította a történet jelentéseit: %{target}"
+      automated_actions:
+        freeze_story_html: 'Több jelentés után lefagyasztott történet: %{target}'
+  furstodon:
+    stories:
+      admin:
+        actions: Műveletek
+        appeal_approved_ban_active: 'Elfogadott fellebbezés: a történet-tiltás még aktív. Csak admin oldhatja fel.'
+        author: Szerző
+        background_color_from: Háttérszín
+        background_color_to: Második háttérszín
+        ban: Történet-tiltás
+        ban_confirm: Ez törli a fiók összes történetét, és amíg egy admin fel nem oldja a tiltást, újat sem tehet közzé. Biztos vagy benne?
+        ban_msg: A fiók többé nem tehet közzé történetet
+        banned_since: "Történet-tiltás kezdete: %{date}"
+        caption: Szöveg
+        categories:
+          legal: Jogellenes tartalom
+          other: Egyéb
+          spam: Kéretlen tartalom
+          violation: Szabálysértés
+        counts: Számít a lefagyasztásnál
+        delete: Történet törlése
+        delete_msg: Történet törölve
+        description: Kép leírása
+        dismiss: Jelentések elutasítása
+        dismissed_msg: Jelentések elutasítva
+        does_not_count: Nem számít a lefagyasztásnál
+        expires_at: Lejár
+        filter:
+          all: Minden jelentett
+          frozen: Lefagyasztott
+          legal_hold: Jogi visszatartás
+          open: Nyitott jelentések
+          title: Szűrő
+        legal_hold: Jogi visszatartás (%{count} nap)
+        legal_hold_msg: A történet jogi visszatartás alatt van
+        legal_hold_until: Jogi visszatartás vége
+        overlay_text: Szövegsáv
+        overlay_text_color: Szöveg színe
+        posted_at: Közzétéve
+        preview: Előnézet
+        reason: Indoklás
+        reason_hint: Legalább %{count} karakter. Írd le a döntés okát. Ezt a szerző is látja, és fellebbezhet ellene. Jogellenes tartalomnál csak a kategóriát és az okot írd le, a tartalom részleteit ne.
+        reason_missing: Legalább %{count} karakteres indoklást adj meg
+        reports: Jelentések
+        retained_until: Média megőrzése eddig
+        reveal: Tartalom megjelenítése
+        reveal_hint: A tartalom el van rejtve. A megtekintése bekerül a naplóba.
+        state: Állapot
+        states:
+          deleted: Törölt
+          expired: Lejárt
+          frozen: Lefagyasztott
+          live: Élő
+        story: Történet
+        story_title: 'Történet #%{id}'
+        strike: Figyelmeztetés is járjon a törléssel
+        tagged: Megjelölt fiókok
+        title: Történetek
+        unban: Történet-tiltás feloldása
+        unbanned_msg: Történet-tiltás feloldva
+        urgent: Sürgős – jogellenes tartalom
+        view_stories: Jelentett történetek megtekintése
+        visibilities:
+          close_friends: Közeli barátok
+          followers: Követők
+          public: Nyilvános
+        visibility: Láthatóság
+        warn: Figyelmeztetés
+        warn_msg: Figyelmeztetés kiadva
+      ban_notice: Nem tehetsz közzé történetet. Ezt a figyelmeztetés lejárta nem oldja fel, csak az adminisztrátorok.
+      errors:
+        report_category: Ismeretlen jelentési kategória
+      mailer:
+        story_frozen:
+          body: "%{target} egyik története több jelentés után rejtve lett, és felülvizsgálatra vár"
+          subject: 'Lefagyasztott történet itt: %{instance} (#%{id})'
+        urgent_report:
+          body: "%{reporter} jogellenes tartalomként jelentette %{target} egyik történetét"
+          subject: "[SÜRGŐS] Jogellenes tartalom jelentve itt: %{instance} (#%{id})"
+      report_note: "%{marker} Történet eltávolítva. Típus: %{kind}, láthatóság: %{visibility}, közzétéve: %{created_at}, lejárt: %{expires_at}, jelentések: %{reporters}. A média törölve: %{purged_at}."
+      settings:
+        lists: Közeli barátok és elrejtett fiókok
+        show_discovery: Felfedezés szakasz megjelenítése a történetek tálcáján
+        show_discovery_hint: Olyan hitelesített fiókok nyilvános történetei, amelyeket nem követsz; az általad követettek után jelennek meg
+        title: Történetek
+      strike_label: Történet
