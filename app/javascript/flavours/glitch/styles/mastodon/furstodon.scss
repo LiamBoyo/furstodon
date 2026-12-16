@@ -1261,3 +1261,23 @@ $standing-levels: (
     transform: scale(1);
   }
 }
+
+// Reported story preview in the admin pages, blurred until revealed
+.story-preview {
+  width: 270px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+
+  &--blurred img {
+    filter: blur(24px);
+  }
+}

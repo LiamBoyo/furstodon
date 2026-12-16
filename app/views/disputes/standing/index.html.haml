@@ -13,6 +13,9 @@
 
   %p.hint= t('standing.expiry_note')
 
+  - if current_account.stories_banned_at.present?
+    %p.warning-hint= t('furstodon.stories.ban_notice')
+
   %details.account-standing__section{ open: true }
     %summary.account-standing__section__title
       = t('standing.active_strikes', count: standing.active_strikes.size)

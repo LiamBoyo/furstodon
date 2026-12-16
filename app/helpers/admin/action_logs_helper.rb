@@ -61,6 +61,8 @@ module Admin::ActionLogsHelper
       link_to log.human_identifier, admin_tag_path(log.target_id)
     when 'ModerationSubscription'
       link_to log.human_identifier, admin_moderation_subscription_path(log.target_id)
+    when 'Story' # Furstodon
+      log.target.present? ? link_to("##{log.target_id} (#{log.human_identifier})", admin_story_path(log.target_id)) : "##{log.target_id} (#{log.human_identifier})"
     when 'LocalEvent'
       if log.target.present?
         link_to log.human_identifier, admin_local_event_path(log.target_id)

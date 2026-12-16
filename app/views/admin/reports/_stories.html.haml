@@ -1,0 +1,7 @@
+-# Furstodon: the stories a report is about; the preview is on their own page
+- stories = report.story_reports.includes(:story).map(&:story)
+- if stories.any?
+  %p
+    %strong= t('furstodon.stories.admin.title')
+    - stories.each do |story|
+      = link_to t('furstodon.stories.admin.story_title', id: story.id), admin_story_path(story.id), class: 'button button-secondary'
