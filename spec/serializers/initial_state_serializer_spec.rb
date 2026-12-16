@@ -41,4 +41,15 @@ RSpec.describe InitialStateSerializer do
       end
     end
   end
+
+  # Furstodon: double tap like flag (FURSTODON_DOUBLE_TAP_LIKE_ENABLED)
+  it 'sends the double tap like switch to the web UI, off by default' do
+    ClimateControl.modify(FURSTODON_DOUBLE_TAP_LIKE_ENABLED: nil) do
+      expect(serialized_record_json(presenter, described_class)['meta']['furstodon_double_tap_like']).to be false
+    end
+
+    ClimateControl.modify(FURSTODON_DOUBLE_TAP_LIKE_ENABLED: 'true') do
+      expect(serialized_record_json(presenter, described_class)['meta']['furstodon_double_tap_like']).to be true
+    end
+  end
 end

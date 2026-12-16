@@ -77,6 +77,8 @@ class InitialStateSerializer < ActiveModel::Serializer
     # Never stories or lists themselves.
     store[:furstodon_stories] = StoriesFeature.usable_by?(object.current_account&.user)
     store[:furstodon_stories_max_image_size] = Story::IMAGE_LIMIT if store[:furstodon_stories]
+    # Furstodon: double tap on media likes the post (FURSTODON_DOUBLE_TAP_LIKE_ENABLED)
+    store[:furstodon_double_tap_like] = DoubleTapLikeFeature.enabled?
 
     store
   end

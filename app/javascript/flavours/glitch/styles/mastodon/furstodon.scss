@@ -1281,3 +1281,10 @@ $standing-levels: (
     filter: blur(24px);
   }
 }
+
+// Double tap to like (FURSTODON_DOUBLE_TAP_LIKE_ENABLED): keep mobile browsers
+// from zooming the page on a double tap. Panning and pinching still work.
+.media-gallery,
+.video-player {
+  touch-action: manipulation;
+}
