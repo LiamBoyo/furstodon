@@ -27,6 +27,7 @@ on:
       - stories-core
       - upgrade-5.0.1
       - upgrade-5.0.2
+      - stories-api
   workflow_dispatch:
 
 permissions:
