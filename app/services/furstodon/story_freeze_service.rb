@@ -57,13 +57,24 @@ module Furstodon
     # @param story [Story]
     # @return [Boolean] whether the story was frozen now
     def call(story)
-      story.with_lock do
+      frozen = story.with_lock do
         next false if story.frozen_at.present? || story.deleted_at.present?
         next false if self.class.eligible_reporter_count(story) < self.class.threshold
 
         story.update!(frozen_at: Time.now.utc)
-        Admin::ActionLog.create!(account: Account.representative, action: :freeze_story, target: story)
+        Admin::ActionLog.create!(account: Account.representative, action: :freeze, target: story)
         true
+      end
+
+      notify_staff!(story) if frozen
+      frozen
+    end
+
+    private
+
+    def notify_staff!(story)
+      User.those_who_can(:manage_reports).includes(:account).find_each do |user|
+        StoriesAdminMailer.with(recipient: user.account).story_frozen(story).deliver_later if user.allows_report_emails?
       end
     end
   end

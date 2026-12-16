@@ -36,7 +36,7 @@ module Furstodon
         raise
       end
 
-      notify_staff!(report)
+      notify_staff!(report, story)
       Furstodon::StoryFreezeService.new.call(story.reload)
       report
     end
@@ -68,12 +68,18 @@ module Furstodon
       end
     end
 
-    def notify_staff!(report)
+    def notify_staff!(report, story)
       return if !report.legal? && report.unresolved_siblings?
 
       User.those_who_can(:manage_reports).includes(:account).find_each do |user|
         LocalNotificationWorker.perform_async(user.account_id, report.id, 'Report', 'admin.report')
-        AdminMailer.with(recipient: user.account).new_report(report).deliver_later if user.allows_report_emails?
+        next unless user.allows_report_emails?
+
+        if report.legal?
+          StoriesAdminMailer.with(recipient: user.account).urgent_report(report, story).deliver_later
+        else
+          AdminMailer.with(recipient: user.account).new_report(report).deliver_later
+        end
       end
     end
   end

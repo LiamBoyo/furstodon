@@ -68,6 +68,16 @@ RSpec.describe Furstodon::ReportStoryService do
     expect(report.comment.length).to eq 1_000
   end
 
+  it 'mails moderators an urgent notice about illegal content', :inline_jobs do
+    moderator = Fabricate(:moderator_user)
+    moderator.settings['notification_emails.report'] = true
+    moderator.save!
+
+    emails = capture_emails { subject.call(reporter, story, category: 'legal') }
+
+    expect(emails.sole).to have_attributes(to: [moderator.email], subject: start_with('[URGENT]'))
+  end
+
   it 'rate-limits reports and gives the slot back on failure' do
     ClimateControl.modify(FURSTODON_STORIES_REPORT_LIMIT: '1') do
       expect { subject.call(reporter, story, category: 'violation', rule_ids: [0]) }.to raise_error(ActiveRecord::RecordInvalid)
