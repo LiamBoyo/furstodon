@@ -73,6 +73,8 @@ class InitialStateSerializer < ActiveModel::Serializer
     store[:furstodon_commissions] = CommissionsFeature.settable_by?(object.current_account&.user)
     # Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED)
     store[:furstodon_paw_favourite] = PawFavouriteFeature.enabled?
+    # Furstodon: double tap on media likes the post (FURSTODON_DOUBLE_TAP_LIKE_ENABLED)
+    store[:furstodon_double_tap_like] = DoubleTapLikeFeature.enabled?
 
     store
   end

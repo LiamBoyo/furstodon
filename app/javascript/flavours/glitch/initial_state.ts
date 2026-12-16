@@ -26,6 +26,8 @@ interface InitialStateMeta {
   domain: string;
   expand_spoilers?: boolean;
   furstodon_commissions?: boolean;
+  /** Furstodon: double tap on media likes the post (FURSTODON_DOUBLE_TAP_LIKE_ENABLED) */
+  furstodon_double_tap_like?: boolean;
   /** Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED) */
   furstodon_events?: boolean;
   furstodon_name_tags?: boolean;
@@ -161,6 +163,9 @@ export const forceSingleColumn = !getMeta('advanced_layout');
 /** Furstodon: whether the current user may set a commission status */
 export const furstodonCommissionsEnabled =
   getMeta('furstodon_commissions') ?? false;
+/** Furstodon: double tap on media likes the post */
+export const furstodonDoubleTapLikeEnabled =
+  getMeta('furstodon_double_tap_like') ?? false;
 export const furstodonEventsEnabled = getMeta('furstodon_events') ?? false;
 /** Furstodon: whether the current user may set a name tag */
 export const furstodonNameTagsEnabled = getMeta('furstodon_name_tags') ?? false;
