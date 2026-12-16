@@ -24,6 +24,11 @@ import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
 import { compareUrls } from '@/flavours/glitch/utils/compare_urls';
 
 import { Button, IconButton } from '../button';
+import {
+  DoubleTapLikeBurst,
+  useDoubleTapLike,
+  useTapOrLike,
+} from '../double_tap_like'; // Furstodon
 
 import classes from './attachments.module.scss';
 import { useStatusContext } from './hooks';
@@ -203,6 +208,10 @@ const MediaAttachments: React.FC<{
       [dispatch, pictureInPicture.available, accountId, statusId],
     );
 
+  // Furstodon: double tap to like
+  const doubleTapLike = useDoubleTapLike(statusId);
+  const handleGalleryTap = useTapOrLike(doubleTapLike, handleOpenMedia);
+
   let aspectRatio = '3 / 2';
   if (
     (isMediaAttachmentOfType(attachment, 'image') &&
@@ -267,6 +276,7 @@ const MediaAttachments: React.FC<{
           aspectRatio={aspectRatio}
           blurhash={attachment.blurhash}
           onOpenVideo={handleOpenVideo}
+          doubleTapLike={doubleTapLike} // Furstodon
           deployPictureInPicture={handleDeployPictureInPicture}
           onToggleVisibility={onFilterMediaToggle}
           visible={filterMediaDisabled}
@@ -285,9 +295,10 @@ const MediaAttachments: React.FC<{
         media={immutableAttachments}
         lang={language}
         height={110}
-        onOpenMedia={handleOpenMedia}
+        onOpenMedia={handleGalleryTap} // Furstodon
         visible={filterMediaDisabled}
       />
+      <DoubleTapLikeBurst like={doubleTapLike} />
     </MediaAttachmentWrapper>
   );
 };
