@@ -86,8 +86,9 @@ module StoriesStorage
       ENV.fetch('FURSTODON_STORIES_AWS_SECRET_ACCESS_KEY', '').strip.present?
   end
 
-  # The origin signed URLs point at, for the CSP img-src; nil when stories
-  # are off or media is proxied
+  # The origin signed URLs point at, for the CSP img-src; nil when the bucket
+  # is not set up or media is proxied. Kept while stories are off, because
+  # moderators still review what was reported before
   def csp_host
     return unless s3? && configured? && delivery == 'redirect'
 
