@@ -69,10 +69,6 @@ RSpec.describe Furstodon::ReportStoryService do
   end
 
   it 'mails moderators an urgent notice about illegal content', :inline_jobs do
-    moderator = Fabricate(:moderator_user)
-    moderator.settings['notification_emails.report'] = true
-    moderator.save!
-
     emails = capture_emails { subject.call(reporter, story, category: 'legal') }
 
     expect(emails.sole).to have_attributes(to: [moderator.email], subject: start_with('[URGENT]'))
