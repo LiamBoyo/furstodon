@@ -73,6 +73,10 @@ class InitialStateSerializer < ActiveModel::Serializer
     store[:furstodon_commissions] = CommissionsFeature.settable_by?(object.current_account&.user)
     # Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED)
     store[:furstodon_paw_favourite] = PawFavouriteFeature.enabled?
+    # Furstodon: whether this user may view and post stories (FURSTODON_STORIES_ENABLED).
+    # Never stories or lists themselves.
+    store[:furstodon_stories] = StoriesFeature.usable_by?(object.current_account&.user)
+    store[:furstodon_stories_max_image_size] = Story::IMAGE_LIMIT if store[:furstodon_stories]
 
     store
   end
