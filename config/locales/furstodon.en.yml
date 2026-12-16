@@ -1,5 +1,24 @@
 ---
 en:
+  activerecord:
+    errors:
+      models:
+        story:
+          attributes:
+            image:
+              too_large: has too many pixels
+            tags:
+              invalid: include an account that cannot see this story
+            visibility:
+              not_verified: can only be public for verified accounts
+        story_audience_entry:
+          attributes:
+            base:
+              limit_reached: This list is full
+            target_account:
+              not_following: does not follow you
   furstodon:
     stories:
+      errors:
+        report_category: Unknown report category
       report_note: "%{marker} Story removed. Kind: %{kind}, visibility: %{visibility}, posted: %{created_at}, expired: %{expires_at}, reports: %{reporters}. Media deleted at %{purged_at}."

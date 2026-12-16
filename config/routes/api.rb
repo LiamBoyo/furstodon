@@ -335,6 +335,28 @@ namespace :api, format: false do
       resource :profile_settings, only: [:show, :update]
     end
 
+    # Furstodon: local, non-federated stories. The fixed routes come first, so
+    # they are not taken for a story id.
+    namespace :furstodon do
+      scope 'stories/lists/:list_type', module: :story_lists, as: :story_list, constraints: { list_type: /close_friends|hidden/ } do
+        resources :accounts, only: [:index, :create, :destroy]
+        resources :candidates, only: :index
+        resource :summary, only: :show
+      end
+
+      resources :stories, only: [:show, :create, :destroy] do
+        get :tray, on: :collection
+
+        scope module: :stories do
+          resource :media, only: :show, controller: 'media'
+          resource :view, only: :create
+          resource :report, only: :create
+          resources :viewers, only: :index
+          delete 'tags/me', to: 'tags#destroy', as: :own_tag
+        end
+      end
+    end
+
     # Furstodon: the current account's local name tag
     resource :name_tag, only: [:show, :update, :destroy]
 
