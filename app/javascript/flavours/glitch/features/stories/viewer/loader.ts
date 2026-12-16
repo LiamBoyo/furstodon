@@ -26,7 +26,7 @@ export const isGone = (error: unknown) =>
 export const createStoryLoader = () => {
   const entries = new Map<string, Entry>();
   const requests = new Map<string, Promise<LoadedStory>>();
-  let disposed = false;
+  let open = true;
 
   const forget = (id: string) => {
     const src = entries.get(id)?.imageSrc;
@@ -56,7 +56,7 @@ export const createStoryLoader = () => {
     forget(id);
     const entry = { story, imageSrc, fetchedAt };
     entries.set(id, entry);
-    if (disposed) forget(id);
+    if (!open) forget(id);
     return entry;
   };
 
@@ -86,9 +86,13 @@ export const createStoryLoader = () => {
         // It is asked for again, and handled, when its turn comes
         .catch(() => undefined);
     },
-    dispose: () => {
-      disposed = true;
-      Array.from(entries.keys()).forEach(forget);
+    /** For an effect: lets go of the images when the viewer closes */
+    hold: () => {
+      open = true;
+      return () => {
+        open = false;
+        Array.from(entries.keys()).forEach(forget);
+      };
     },
   };
 };

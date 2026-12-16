@@ -23,11 +23,14 @@ export const rememberOpenedStory = (key: string) => {
 
 /** When the viewer closes */
 export const returnFocusToTray = () => {
-  pendingKey = openedKey;
+  // Strict mode runs this twice, the second time with nothing remembered
+  pendingKey = openedKey ?? pendingKey;
   openedKey = null;
   // Once the route has changed; the tray also asks when it mounts
   setTimeout(focusPending, 0);
 };
 
-/** When the tray mounts */
-export const takeReturnedFocus = focusPending;
+/** When the tray mounts: after the page's heading has had the focus */
+export const takeReturnedFocus = () => {
+  setTimeout(focusPending, 0);
+};

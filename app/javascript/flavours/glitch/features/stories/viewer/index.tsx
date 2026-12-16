@@ -75,12 +75,7 @@ const Player: React.FC<{
   const { finished } = playlist;
   const author = playlist.authors[playlist.author];
 
-  useEffect(
-    () => () => {
-      loader.dispose();
-    },
-    [loader],
-  );
+  useEffect(() => loader.hold(), [loader]);
 
   useEffect(() => {
     if (finished) onClose();
@@ -282,6 +277,8 @@ export const StoryViewer: React.FC = () => {
       className={classes.viewer}
       role='dialog'
       aria-modal='true'
+      // On black whatever the theme is
+      data-color-scheme='dark'
       aria-label={title}
     >
       {ready ? (

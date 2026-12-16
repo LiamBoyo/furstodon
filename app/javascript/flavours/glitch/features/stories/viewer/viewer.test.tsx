@@ -1,3 +1,5 @@
+import { StrictMode } from 'react';
+
 import { IntlProvider } from 'react-intl';
 
 import { Route, Router } from 'react-router';
@@ -53,7 +55,7 @@ const flush = (time = 0) =>
     await vi.advanceTimersByTimeAsync(time);
   });
 
-const open = async (id: string, { direct = false } = {}) => {
+const open = async (id: string, { direct = false, strict = false } = {}) => {
   const history = createMemoryHistory({
     initialEntries: direct ? [`/stories/${id}`] : ['/home'],
   });
@@ -65,6 +67,7 @@ const open = async (id: string, { direct = false } = {}) => {
         <Route path='/stories/:id' component={StoryViewer} />
       </IntlProvider>
     </Router>,
+    { wrapper: strict ? StrictMode : undefined },
   );
   await flush();
   return { history, ...view };
@@ -176,6 +179,30 @@ describe('StoryViewer', () => {
     press('ArrowLeft');
     await flush();
     expect(requests('a1')).toBe(2);
+  });
+
+  it('shows images that come through the server, also in strict mode', async () => {
+    const revoke = vi.fn();
+    URL.createObjectURL = vi.fn(() => 'blob:image');
+    URL.revokeObjectURL = revoke;
+    api.apiGetStoryMedia.mockResolvedValue(new Blob(['x']));
+    api.apiGetStory.mockResolvedValue(
+      makeStory('x1', {
+        kind: 'image',
+        description: 'Picture',
+        image_url: null,
+        media_path: '/media',
+      }),
+    );
+    const { unmount } = await open('x1', { strict: true });
+
+    expect(screen.getByAltText('Picture').getAttribute('src')).toBe(
+      'blob:image',
+    );
+    expect(revoke).not.toHaveBeenCalled();
+
+    unmount();
+    expect(revoke).toHaveBeenCalledWith('blob:image');
   });
 
   it('waits for the image, and tries a broken one only twice', async () => {
