@@ -40,13 +40,11 @@ export const PawFavouritePopIcon = pawPopIcon('regular');
 export const PawFavouritePopActiveIcon = pawPopIcon('fill');
 
 /**
- * Class for the legacy IconButton favourite buttons: keeps the upstream
- * star-icon colours and adds paw-icon, which swaps the spin for the pop.
+ * Class for the legacy IconButton favourite buttons: the star-icon colours
+ * plus paw-icon, which swaps the spin for the pop. Upstream sets no class
+ * since 5.0.2.
  */
-export const favouriteButtonClassName = pawOr(
-  'star-icon paw-icon',
-  'star-icon',
-);
+export const favouriteButtonClassName = pawOr('star-icon paw-icon', undefined);
 
 export const pawLikeMessages = defineMessages({
   like: { id: 'furstodon.paw_favourite.like', defaultMessage: 'Paw' },

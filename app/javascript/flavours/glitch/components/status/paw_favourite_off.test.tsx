@@ -45,8 +45,8 @@ describe('paw favourite (switch off)', () => {
     expect(container.querySelectorAll('circle').length).toBeGreaterThan(0);
   });
 
-  it('keeps the upstream star-icon class on legacy buttons', () => {
-    expect(favouriteButtonClassName).toBe('star-icon');
+  it('adds no class to legacy buttons, as upstream', () => {
+    expect(favouriteButtonClassName).toBeUndefined();
   });
 
   it('keeps the upstream notification wording', () => {
