@@ -69,6 +69,11 @@ class UserSettings
     setting :moderation_suggestions, default: true
   end
 
+  # Furstodon: show the "Discover" part of the stories tray
+  namespace :stories do
+    setting :show_discovery, default: true
+  end
+
   namespace :interactions do
     setting :must_be_follower, default: false
     setting :must_be_following, default: false

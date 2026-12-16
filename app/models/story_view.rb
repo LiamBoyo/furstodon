@@ -17,6 +17,16 @@ class StoryView < ApplicationRecord
   belongs_to :story, inverse_of: :views
   belongs_to :account
 
+  # The views the author gets to see and count: suspended accounts and, in
+  # either direction, blocked ones are left out
+  def self.countable_for(story)
+    where(story_id: story.id)
+      .joins(:account)
+      .merge(Account.without_suspended)
+      .where.not(account_id: Block.where(account_id: story.account_id).select(:target_account_id))
+      .where.not(account_id: Block.where(target_account_id: story.account_id).select(:account_id))
+  end
+
   # Idempotent: a second view of the same story adds nothing.
   # The author's own views are never recorded.
   def self.record!(story, account)

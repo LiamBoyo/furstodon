@@ -163,6 +163,33 @@ module StoriesStorage
     end
   end
 
+  # A short-lived signed GET URL, or nil when media is proxied. Signed here,
+  # without a network call.
+  def signed_url(token, prefix: LIVE_PREFIX)
+    return if token.blank? || delivery == 'proxy'
+
+    # First, because it loads the SDK
+    store = client
+    Aws::S3::Presigner.new(client: store).presigned_url(:get_object, bucket: bucket, key: object_key(token, prefix: prefix), expires_in: url_ttl)
+  end
+
+  # The bytes of a story image, for the proxy; nil when it is gone
+  def read_media(token, prefix: LIVE_PREFIX)
+    return if token.blank?
+
+    if s3?
+      store = client
+      begin
+        store.get_object(bucket: bucket, key: object_key(token, prefix: prefix)).body.read
+      rescue Aws::S3::Errors::NoSuchKey
+        nil
+      end
+    else
+      path = File.join(filesystem_root, object_key(token, prefix: prefix))
+      File.binread(path) if File.file?(path)
+    end
+  end
+
   # Options for has_attached_file; they override the media defaults
   def paperclip_options
     s3? ? s3_paperclip_options : filesystem_paperclip_options
