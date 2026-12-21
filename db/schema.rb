@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_080007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -158,8 +158,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.bigint "account_id"
     t.integer "action", default: 0, null: false
     t.datetime "created_at", precision: nil, null: false
+    t.datetime "expires_at"
     t.datetime "overruled_at", precision: nil
     t.bigint "report_id"
+    t.text "revocation_reason"
+    t.datetime "revoked_at"
+    t.bigint "revoked_by_account_id"
     t.string "status_ids", array: true
     t.bigint "target_account_id"
     t.text "text", default: "", null: false
@@ -182,6 +186,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.datetime "avatar_updated_at", precision: nil
     t.integer "badge_level", default: 0, null: false
     t.string "collections_url"
+    t.string "commission_note"
+    t.integer "commission_status"
+    t.string "commission_url"
     t.datetime "created_at", precision: nil, null: false
     t.boolean "discoverable"
     t.string "display_name", default: "", null: false
@@ -206,6 +213,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.boolean "locked", default: false, null: false
     t.boolean "memorial", default: false, null: false
     t.bigint "moved_to_account_id"
+    t.string "name_tag_event_slug"
+    t.datetime "name_tag_expires_at"
+    t.bigint "name_tag_local_event_id"
+    t.string "name_tag_text"
     t.text "note", default: "", null: false
     t.string "outbox_url", default: "", null: false
     t.integer "protocol", default: 0, null: false
@@ -216,9 +227,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.datetime "sensitized_at", precision: nil
     t.string "shared_inbox_url", default: "", null: false
     t.boolean "show_featured", default: true, null: false
+    t.boolean "show_local_events", default: true, null: false
     t.boolean "show_media", default: true, null: false
     t.boolean "show_media_replies", default: true, null: false
     t.datetime "silenced_at", precision: nil
+    t.datetime "stories_banned_at"
     t.datetime "suspended_at", precision: nil
     t.integer "suspension_origin"
     t.boolean "trendable"
@@ -230,6 +243,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.index "lower((username)::text), COALESCE(lower((domain)::text), ''::text)", name: "index_accounts_on_username_and_domain_lower", unique: true
     t.index ["domain", "id"], name: "index_accounts_on_domain_and_id"
     t.index ["moved_to_account_id"], name: "index_accounts_on_moved_to_account_id", where: "(moved_to_account_id IS NOT NULL)"
+    t.index ["name_tag_local_event_id"], name: "index_accounts_on_name_tag_local_event_id", where: "(name_tag_local_event_id IS NOT NULL)"
     t.index ["uri"], name: "index_accounts_on_uri", unique: true
     t.index ["url"], name: "index_accounts_on_url", opclass: :text_pattern_ops, where: "(url IS NOT NULL)"
   end
@@ -829,6 +843,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.datetime "ends_at"
     t.datetime "hidden_at"
     t.string "location", default: "", null: false
+    t.string "short_tag"
     t.string "slug", null: false
     t.datetime "starts_at", null: false
     t.string "title", null: false
@@ -1427,6 +1442,72 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
     t.index ["status_id"], name: "index_statuses_tags_on_status_id"
   end
 
+  create_table "stories", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "background_angle", limit: 2
+    t.string "background_color_from"
+    t.string "background_color_to"
+    t.string "caption"
+    t.datetime "created_at", null: false
+    t.datetime "deleted_at"
+    t.text "description"
+    t.datetime "expires_at", null: false
+    t.datetime "frozen_at"
+    t.string "image_content_type"
+    t.string "image_file_name"
+    t.integer "image_file_size"
+    t.string "image_storage_token"
+    t.datetime "image_updated_at"
+    t.integer "kind", limit: 2, default: 0, null: false
+    t.datetime "legal_hold_until"
+    t.integer "overlay_position", limit: 2
+    t.string "overlay_text"
+    t.string "overlay_text_color"
+    t.datetime "retained_until"
+    t.datetime "reviewed_at"
+    t.datetime "updated_at", null: false
+    t.integer "visibility", limit: 2, default: 0, null: false
+    t.index ["account_id", "id"], name: "index_stories_on_account_id_and_id_undeleted", order: { id: :desc }, where: "(deleted_at IS NULL)"
+    t.index ["deleted_at"], name: "index_stories_on_deleted_at", where: "(deleted_at IS NOT NULL)"
+    t.index ["expires_at"], name: "index_stories_on_expires_at"
+    t.index ["id"], name: "index_stories_on_id_public_live", order: :desc, where: "((visibility = 2) AND (deleted_at IS NULL) AND (frozen_at IS NULL))"
+    t.index ["image_storage_token"], name: "index_stories_on_image_storage_token", unique: true, where: "(image_storage_token IS NOT NULL)"
+    t.index ["retained_until"], name: "index_stories_on_retained_until", where: "(retained_until IS NOT NULL)"
+  end
+
+  create_table "story_audience_entries", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "list_type", limit: 2, null: false
+    t.bigint "target_account_id", null: false
+    t.index ["account_id", "list_type", "target_account_id"], name: "index_story_audience_entries_on_owner_list_target", unique: true
+    t.index ["target_account_id", "list_type", "account_id"], name: "index_story_audience_entries_on_target_list_owner"
+  end
+
+  create_table "story_reports", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "report_id", null: false
+    t.bigint "story_id", null: false
+    t.index ["report_id", "story_id"], name: "index_story_reports_on_report_id_and_story_id", unique: true
+    t.index ["story_id"], name: "index_story_reports_on_story_id"
+  end
+
+  create_table "story_tags", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "story_id", null: false
+    t.index ["account_id"], name: "index_story_tags_on_account_id"
+    t.index ["story_id", "account_id"], name: "index_story_tags_on_story_id_and_account_id", unique: true
+  end
+
+  create_table "story_views", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "story_id", null: false
+    t.index ["account_id", "story_id"], name: "index_story_views_on_account_id_and_story_id"
+    t.index ["story_id", "account_id"], name: "index_story_views_on_story_id_and_account_id", unique: true
+  end
+
   create_table "tag_follows", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -1782,6 +1863,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120004) do
   add_foreign_key "statuses", "statuses", column: "reblog_of_id", on_delete: :cascade
   add_foreign_key "statuses_tags", "statuses", on_delete: :cascade
   add_foreign_key "statuses_tags", "tags", name: "fk_3081861e21", on_delete: :cascade
+  add_foreign_key "story_reports", "reports", on_delete: :cascade
+  add_foreign_key "story_reports", "stories"
+  add_foreign_key "story_tags", "stories", on_delete: :cascade
+  add_foreign_key "story_views", "stories", on_delete: :cascade
   add_foreign_key "tag_follows", "accounts", on_delete: :cascade
   add_foreign_key "tag_follows", "tags", on_delete: :cascade
   add_foreign_key "tag_trends", "tags", on_delete: :cascade

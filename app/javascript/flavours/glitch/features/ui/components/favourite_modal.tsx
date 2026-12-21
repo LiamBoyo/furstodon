@@ -9,6 +9,7 @@ import {
   ModalTitle,
 } from '@/flavours/glitch/components/modal_shell/redesign';
 import { StatusLikeIcon } from '@/flavours/glitch/components/status/icons';
+import { pawOr } from '@/flavours/glitch/components/status/paw_favourite'; // Furstodon
 import { QuotedStatus } from '@/flavours/glitch/components/status/quote';
 import StarIcon from '@/material-icons/400-24px/star.svg?react';
 import { Icon } from 'flavours/glitch/components/icon';
@@ -41,7 +42,8 @@ export const FavouriteModal: React.FC<{
             values={{
               combo: (
                 <span className='hotkey-combination'>
-                  <kbd>Shift</kbd>+<Icon id='star' icon={StarIcon} />
+                  <kbd>Shift</kbd>+
+                  <Icon id='star' icon={pawOr(StatusLikeIcon, StarIcon)} />
                 </span>
               ),
             }}

@@ -18,6 +18,11 @@ import FitScreenIcon from '@/material-icons/400-24px/fit_screen.svg?react';
 import ActualSizeIcon from '@/svg-icons/actual_size.svg?react';
 import type { RGB } from 'flavours/glitch/blurhash';
 import { getAverageFromBlurhash } from 'flavours/glitch/blurhash';
+import {
+  DoubleTapLikeBurst,
+  useDoubleTapLike,
+  useTapOrLike,
+} from 'flavours/glitch/components/double_tap_like'; // Furstodon
 import { GIFV } from 'flavours/glitch/components/gifv';
 import { Icon } from 'flavours/glitch/components/icon';
 import { IconButton } from 'flavours/glitch/components/icon_button';
@@ -202,6 +207,10 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
       setNavigationHidden((prev) => !prev);
     }, []);
 
+    // Furstodon: double tap to like
+    const doubleTapLike = useDoubleTapLike(statusId);
+    const handleGifvTap = useTapOrLike(doubleTapLike, handleToggleNavigation);
+
     const content = useMemo(
       () =>
         media.map((item, idx) => {
@@ -227,7 +236,7 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
                 lang={lang}
                 key={url}
                 onClick={handleToggleNavigation}
-                onDoubleClick={handleZoomClick}
+                onDoubleClick={doubleTapLike?.onDoubleTap ?? handleZoomClick} // Furstodon
                 onClose={onClose}
                 onZoomChange={setZoomedIn}
                 zoomedIn={zoomedIn && idx === index}
@@ -249,6 +258,7 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
                 startPlaying={autoPlay ?? false}
                 startVolume={volume ?? 1}
                 onCloseVideo={onClose}
+                doubleTapLike={doubleTapLike} // Furstodon
                 detailed
                 alt={description}
                 lang={lang}
@@ -262,7 +272,7 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
                 key={url}
                 alt={description}
                 lang={lang}
-                onClick={handleToggleNavigation}
+                onClick={handleGifvTap} // Furstodon
               />
             );
           }
@@ -272,6 +282,8 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
       [
         autoPlay,
         currentTime,
+        doubleTapLike,
+        handleGifvTap,
         handleToggleNavigation,
         handleZoomClick,
         index,
@@ -310,6 +322,7 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
       <div
         {...bind()}
         className='modal-root__modal media-modal'
+        data-color-scheme='dark'
         ref={handleRef}
       >
         <animated.div
@@ -320,6 +333,11 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
         >
           {content}
         </animated.div>
+
+        {/* Furstodon: the video player shows its own */}
+        {currentMedia?.get('type') !== 'video' && (
+          <DoubleTapLikeBurst like={doubleTapLike} />
+        )}
 
         <div
           className={classNames('media-modal__navigation', {

@@ -1,11 +1,4 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -20,7 +13,6 @@ import type { DeployPictureInPictureCallback } from '@/flavours/glitch/actions/p
 import { deployPictureInPicture } from '@/flavours/glitch/actions/picture_in_picture';
 import { CollectionPreviewCard } from '@/flavours/glitch/features/collections/components/collection_preview_card';
 import { useExpandedStatus } from '@/flavours/glitch/hooks/useStatus';
-import { displayMedia } from '@/flavours/glitch/initial_state';
 import type {
   MediaAttachment,
   MediaAttachmentShape,
@@ -32,12 +24,17 @@ import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
 import { compareUrls } from '@/flavours/glitch/utils/compare_urls';
 
 import { Button, IconButton } from '../button';
+import { Conceal } from '../conceal';
+import {
+  DoubleTapLikeBurst,
+  useDoubleTapLike,
+  useTapOrLike,
+} from '../double_tap_like'; // Furstodon
 
 import classes from './attachments.module.scss';
 import { useStatusContext } from './hooks';
 import { LinkCard } from './link';
 import { PictureInPicturePlaceholder } from './picture_in_picture_placeholder';
-import mainClasses from './styles.module.scss';
 
 export const StatusAttachments: React.FC<{
   statusId: string;
@@ -57,7 +54,6 @@ export const StatusAttachments: React.FC<{
           statusId={statusId}
           accountId={status.account.id}
           statusHidden={status.hidden && !!status.spoiler_text}
-          sensitive={status.sensitive}
           language={status.translation?.language ?? status.language}
           attachment={attachment}
           restAttachments={status.media_attachments.slice(1)}
@@ -116,7 +112,6 @@ const MediaAttachments: React.FC<{
   statusId: string;
   accountId: string;
   statusHidden: boolean;
-  sensitive: boolean;
   language: string;
   attachment: MediaAttachmentShape;
   restAttachments: MediaAttachmentShape[];
@@ -125,7 +120,6 @@ const MediaAttachments: React.FC<{
   statusId,
   accountId,
   statusHidden,
-  sensitive,
   language,
   attachment,
   defaultPosterUrl,
@@ -140,7 +134,8 @@ const MediaAttachments: React.FC<{
       'media_attachments',
     ]) as Immutable.List<MediaAttachment>;
   });
-  const { contextType, registerHotkeyCallback } = useStatusContext();
+  const { contextType, filterMediaDisabled, onFilterMediaToggle } =
+    useStatusContext();
   const mediaFilters = useAppSelector((state) =>
     selectMediaFilters(state, { statusId, contextType }),
   );
@@ -148,28 +143,15 @@ const MediaAttachments: React.FC<{
     selectPictureInPicture(state, statusId),
   );
 
+  // Pause video and audio playing when the filter is still visible.
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const [showMedia, setShowMedia] = useState(
-    () =>
-      mediaFilters.length === 0 &&
-      ((displayMedia !== 'hide_all' && !sensitive) ||
-        displayMedia === 'show_all'),
-  );
-  const handleToggleMediaVisibility = useCallback(() => {
-    setShowMedia((prev) => {
-      // Pause the video or audio if hiding the media
-      if (prev && wrapperRef.current) {
-        wrapperRef.current
-          .querySelector<HTMLVideoElement | HTMLAudioElement>('video, audio')
-          ?.pause();
-      }
-      return !prev;
-    });
-  }, []);
-
   useEffect(() => {
-    registerHotkeyCallback?.('toggleSensitive', handleToggleMediaVisibility);
-  }, [handleToggleMediaVisibility, registerHotkeyCallback]);
+    if (wrapperRef.current && !filterMediaDisabled) {
+      wrapperRef.current
+        .querySelector<HTMLVideoElement | HTMLAudioElement>('video, audio')
+        ?.pause();
+    }
+  }, [filterMediaDisabled]);
 
   const dispatch = useAppDispatch();
   const handleOpenMedia: OnOpenMediaCallback = useCallback(
@@ -226,6 +208,10 @@ const MediaAttachments: React.FC<{
       [dispatch, pictureInPicture.available, accountId, statusId],
     );
 
+  // Furstodon: double tap to like
+  const doubleTapLike = useDoubleTapLike(statusId);
+  const handleGalleryTap = useTapOrLike(doubleTapLike, handleOpenMedia);
+
   let aspectRatio = '3 / 2';
   if (
     (isMediaAttachmentOfType(attachment, 'image') &&
@@ -247,9 +233,9 @@ const MediaAttachments: React.FC<{
   }
 
   const wrapperProps = {
-    visible: showMedia,
+    visible: filterMediaDisabled,
     statusHidden,
-    onToggle: handleToggleMediaVisibility,
+    onToggle: onFilterMediaToggle,
     aspectRatio,
     mediaFilters,
     wrapperRef,
@@ -270,8 +256,8 @@ const MediaAttachments: React.FC<{
           duration={original?.duration}
           deployPictureInPicture={handleDeployPictureInPicture}
           blurhash={attachment.blurhash}
-          onToggleVisibility={handleToggleMediaVisibility}
-          visible={showMedia}
+          onToggleVisibility={onFilterMediaToggle}
+          visible={filterMediaDisabled}
         />
       </MediaAttachmentWrapper>
     );
@@ -290,9 +276,10 @@ const MediaAttachments: React.FC<{
           aspectRatio={aspectRatio}
           blurhash={attachment.blurhash}
           onOpenVideo={handleOpenVideo}
+          doubleTapLike={doubleTapLike} // Furstodon
           deployPictureInPicture={handleDeployPictureInPicture}
-          onToggleVisibility={handleToggleMediaVisibility}
-          visible={showMedia}
+          onToggleVisibility={onFilterMediaToggle}
+          visible={filterMediaDisabled}
         />
       </MediaAttachmentWrapper>
     );
@@ -308,9 +295,10 @@ const MediaAttachments: React.FC<{
         media={immutableAttachments}
         lang={language}
         height={110}
-        onOpenMedia={handleOpenMedia}
-        visible={showMedia}
+        onOpenMedia={handleGalleryTap} // Furstodon
+        visible={filterMediaDisabled}
       />
+      <DoubleTapLikeBurst like={doubleTapLike} />
     </MediaAttachmentWrapper>
   );
 };
@@ -338,67 +326,67 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
   mediaFilters,
   wrapperRef,
 }) => {
+  const controls =
+    !visible && !statusHidden ? (
+      <div
+        className={classes.gallerySpoilerBox}
+        data-interactive-post-content='true'
+      >
+        {mediaFilters.length > 0 && (
+          <FormattedMessage
+            id='filter_warning.matches_filter'
+            defaultMessage='Matches filter “<span>{title}</span>”'
+            tagName='p'
+            values={{
+              title: mediaFilters.join(', '),
+              span: (chunks) => <span>{chunks}</span>,
+            }}
+          />
+        )}
+        <Button color='media' size='sm' onClick={onToggle}>
+          <FormattedMessage
+            id='content_warning.media.show_short'
+            defaultMessage='Show media'
+          />
+        </Button>
+      </div>
+    ) : null;
+
   return (
-    <div
-      ref={wrapperRef}
-      data-color-scheme='dark'
+    <Conceal
+      active={!visible}
+      activeClassName={classNames(
+        classes.galleryHideActions,
+        mediaFilters.length > 0 && classes.galleryFilterBlur,
+      )}
+      blurBackground
       className={classNames(
         classes.galleryWrapper,
         aspectRatioForce && classes.galleryWrapperAspectForce,
       )}
+      controls={controls}
+      data-color-scheme='dark'
+      ref={wrapperRef}
       style={{ ['--aspect-ratio']: aspectRatio } as React.CSSProperties}
     >
-      {!visible && !statusHidden && (
-        <div
-          className={classes.gallerySpoilerBox}
-          data-interactive-post-content='true'
-        >
-          {mediaFilters.length > 0 && (
-            <FormattedMessage
-              id='filter_warning.matches_filter'
-              defaultMessage='Matches filter “<span>{title}</span>”'
-              tagName='p'
-              values={{
-                title: mediaFilters.join(', '),
-                span: (chunks) => <span>{chunks}</span>,
-              }}
-            />
-          )}
-          <Button color='media' size='sm' onClick={onToggle}>
-            <FormattedMessage
-              id='content_warning.media.show_short'
-              defaultMessage='Show media'
-            />
-          </Button>
-        </div>
-      )}
-      <div
-        className={classNames(
-          mainClasses.contentWarningBlur,
-          !visible && mainClasses.contentWarningBlurActive,
-          !visible && classes.galleryHideActions,
-          mediaFilters.length > 0 && classes.galleryFilterBlur,
-        )}
+      <Suspense
+        fallback={<div className={`media-${type}`} style={{ aspectRatio }} />}
       >
-        <Suspense
-          fallback={<div className={`media-${type}`} style={{ aspectRatio }} />}
-        >
-          {children}
-        </Suspense>
+        {children}
+      </Suspense>
 
-        {visible && !statusHidden && (
-          <IconButton
-            icon={EyeSlashIcon}
-            className={classes.gallerySpoilerButton}
-            color='media'
-            size='xs'
-            expandHitArea={3}
-            onClick={onToggle}
-          >
-            <FormattedMessage id='media_gallery.hide' defaultMessage='Hide' />
-          </IconButton>
-        )}
-      </div>
-    </div>
+      {visible && !statusHidden && (
+        <IconButton
+          icon={EyeSlashIcon}
+          className={classes.gallerySpoilerButton}
+          color='media'
+          size='xs'
+          expandHitArea={3}
+          onClick={onToggle}
+        >
+          <FormattedMessage id='media_gallery.hide' defaultMessage='Hide' />
+        </IconButton>
+      )}
+    </Conceal>
   );
 };

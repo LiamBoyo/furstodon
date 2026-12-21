@@ -67,6 +67,18 @@ class InitialStateSerializer < ActiveModel::Serializer
 
     # Furstodon: local events kill switch (FURSTODON_EVENTS_ENABLED)
     store[:furstodon_events] = LocalEventsFeature.enabled_for?(object.current_account&.user)
+    # Furstodon: whether this user may set a name tag (FURSTODON_NAME_TAGS_ENABLED)
+    store[:furstodon_name_tags] = NameTagsFeature.settable_by?(object.current_account&.user)
+    # Furstodon: whether this user may set a commission status (FURSTODON_COMMISSIONS_ENABLED)
+    store[:furstodon_commissions] = CommissionsFeature.settable_by?(object.current_account&.user)
+    # Furstodon: paw print in place of the favourite icon (FURSTODON_PAW_FAVOURITE_ENABLED)
+    store[:furstodon_paw_favourite] = PawFavouriteFeature.enabled?
+    # Furstodon: whether this user may view and post stories (FURSTODON_STORIES_ENABLED).
+    # Never stories or lists themselves.
+    store[:furstodon_stories] = StoriesFeature.usable_by?(object.current_account&.user)
+    store[:furstodon_stories_max_image_size] = Story::IMAGE_LIMIT if store[:furstodon_stories]
+    # Furstodon: double tap on media likes the post (FURSTODON_DOUBLE_TAP_LIKE_ENABLED)
+    store[:furstodon_double_tap_like] = DoubleTapLikeFeature.enabled?
 
     store
   end

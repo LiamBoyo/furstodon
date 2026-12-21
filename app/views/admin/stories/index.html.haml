@@ -1,0 +1,43 @@
+- content_for :page_title do
+  = t('furstodon.stories.admin.title')
+
+.filters
+  .filter-subset
+    %strong= t('furstodon.stories.admin.filter.title')
+    %ul
+      - Admin::StoriesController::FILTERS.each do |filter|
+        %li= filter_link_to t("furstodon.stories.admin.filter.#{filter}"), filter: filter == 'open' ? nil : filter, page: nil
+
+%hr.spacer/
+
+- if @stories.empty?
+  = nothing_here
+- else
+  .table-wrapper
+    %table.table
+      %thead
+        %tr
+          %th= t('furstodon.stories.admin.story')
+          %th= t('furstodon.stories.admin.author')
+          %th= t('furstodon.stories.admin.posted_at')
+          %th= t('furstodon.stories.admin.visibility')
+          %th= t('furstodon.stories.admin.reports')
+          %th= t('furstodon.stories.admin.retained_until')
+      %tbody
+        - @stories.each do |story|
+          %tr
+            %td
+              = link_to "##{story.id}", admin_story_path(story.id)
+              = t("furstodon.stories.admin.states.#{story_state(story)}")
+              - if @urgent_ids.include?(story.id)
+                %strong.negative-hint= t('furstodon.stories.admin.urgent')
+            %td= admin_account_link_to story.account
+            %td
+              %time.formatted{ datetime: story.created_at.iso8601, title: l(story.created_at) }= l(story.created_at)
+            %td= t("furstodon.stories.admin.visibilities.#{story.visibility}")
+            %td= @report_counts[story.id] || 0
+            %td
+              - if story.retained_until
+                %time.formatted{ datetime: story.retained_until.iso8601, title: l(story.retained_until) }= l(story.retained_until)
+
+= paginate @stories

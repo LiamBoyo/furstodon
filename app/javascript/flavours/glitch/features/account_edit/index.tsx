@@ -15,6 +15,9 @@ import { CustomEmojiProvider } from '@/flavours/glitch/components/emoji/context'
 import { EmojiHTML } from '@/flavours/glitch/components/emoji/html';
 import { ToggleField } from '@/flavours/glitch/components/form_fields';
 import { useElementHandledLink } from '@/flavours/glitch/components/status/handled_link';
+import { CommissionSettings } from '@/flavours/glitch/features/commissions/components/commission_settings';
+import { NameTagSettings } from '@/flavours/glitch/features/local_events/components/name_tag_settings';
+import { ProfileEventsSettings } from '@/flavours/glitch/features/local_events/components/profile_events_settings';
 import { useAccount } from '@/flavours/glitch/hooks/useAccount';
 import { useCurrentAccountId } from '@/flavours/glitch/hooks/useAccountId';
 import { useCustomEmojis } from '@/flavours/glitch/hooks/useCustomEmojis';
@@ -344,6 +347,10 @@ export const AccountEdit: FC = () => {
             </Button>
           }
         />
+
+        <ProfileEventsSettings />
+        <NameTagSettings />
+        <CommissionSettings />
 
         <AccountEditSection title={messages.advancedSettingsTitle}>
           <ToggleField

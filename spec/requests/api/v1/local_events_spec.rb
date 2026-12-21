@@ -115,6 +115,16 @@ RSpec.describe 'Api::V1::LocalEvents' do
     end
   end
 
+  describe 'GET /api/v1/local_events/:slug short name' do
+    it 'includes the short name' do
+      event = Fabricate(:local_event, account: organizer, short_tag: 'MFF')
+
+      get "/api/v1/local_events/#{event.slug}", headers: headers
+
+      expect(response.parsed_body).to include(short_tag: 'MFF')
+    end
+  end
+
   describe 'POST /api/v1/local_events' do
     let(:params) do
       {
@@ -151,6 +161,27 @@ RSpec.describe 'Api::V1::LocalEvents' do
       expect(LocalEvent.last).to have_attributes(description: '', location: '', url: nil)
     end
 
+    it 'saves a normalized short name and returns it' do
+      post '/api/v1/local_events', headers: headers, params: params.merge(short_tag: "  \u{1F51C} MFF\n26 ")
+
+      expect(response).to have_http_status(200)
+      expect(response.parsed_body).to include(short_tag: 'MFF 26')
+      expect(LocalEvent.last.short_tag).to eq 'MFF 26'
+    end
+
+    it 'leaves the short name empty when not given' do
+      post '/api/v1/local_events', headers: headers, params: params
+
+      expect(response.parsed_body).to include(short_tag: nil)
+    end
+
+    it 'answers 422 for a short name over the limit' do
+      expect { post '/api/v1/local_events', headers: headers, params: params.merge(short_tag: 'A' * (LocalEvent::SHORT_TAG_LENGTH_LIMIT + 1)) }
+        .to_not change(LocalEvent, :count)
+
+      expect(response).to have_http_status(422)
+    end
+
     it 'answers 422 for invalid data' do
       post '/api/v1/local_events', headers: headers, params: params.merge(title: '', visibility: 'unlisted')
 
@@ -185,6 +216,20 @@ RSpec.describe 'Api::V1::LocalEvents' do
 
       expect(response).to have_http_status(200)
       expect(event.reload).to have_attributes(title: 'Furmeet 2', slug: 'furmeet', visibility: 'private')
+    end
+
+    it 'sets and clears the short name' do
+      event = Fabricate(:local_event, account: user.account)
+
+      put "/api/v1/local_events/#{event.slug}", headers: headers, params: { short_tag: 'MFF' }
+
+      expect(response.parsed_body).to include(short_tag: 'MFF')
+      expect(event.reload.short_tag).to eq 'MFF'
+
+      put "/api/v1/local_events/#{event.slug}", headers: headers, params: { short_tag: '' }
+
+      expect(response.parsed_body).to include(short_tag: nil)
+      expect(event.reload.short_tag).to be_nil
     end
 
     it 'is forbidden for anyone else' do
@@ -259,12 +304,44 @@ RSpec.describe 'Api::V1::LocalEvents' do
       context 'with an admin' do
         let(:user) { Fabricate(:admin_user) }
 
-        it 'works' do
+        it 'shows the event to the admin' do
           get "/api/v1/local_events/#{event.slug}", headers: headers
 
           expect(response).to have_http_status(200)
         end
       end
+    end
+  end
+
+  describe 'name tag fields' do
+    let(:event) { Fabricate(:local_event, account: organizer, short_tag: 'MFF') }
+
+    context 'when name tags are enabled' do
+      include_context 'with name tags enabled'
+
+      it 'gives the tag text and whether the current account shows it' do
+        get "/api/v1/local_events/#{event.slug}", headers: headers
+        expect(response.parsed_body).to include('name_tag_text' => 'MFF', 'in_my_name_tag' => false)
+
+        user.account.set_event_name_tag!(event)
+
+        get "/api/v1/local_events/#{event.slug}", headers: headers
+        expect(response.parsed_body).to include('in_my_name_tag' => true)
+      end
+
+      it 'gives no text for a private event without a short tag' do
+        private_event = Fabricate(:local_event, account: user.account, title: 'Secret', visibility: 'private')
+
+        get "/api/v1/local_events/#{private_event.slug}", headers: headers
+
+        expect(response.parsed_body).to include('name_tag_text' => nil)
+      end
+    end
+
+    it 'leaves the fields out when name tags are off' do
+      get "/api/v1/local_events/#{event.slug}", headers: headers
+
+      expect(response.parsed_body).to_not have_key('name_tag_text')
     end
   end
 end

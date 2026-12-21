@@ -9,6 +9,7 @@ import { TIMELINE_GAP, TIMELINE_PINNED_VIEW_ALL, TIMELINE_SUGGESTIONS } from 'fl
 import { isNonStatusId } from 'flavours/glitch/actions/timelines_typed';
 import { RegenerationIndicator } from 'flavours/glitch/components/regeneration_indicator';
 import { InlineFollowSuggestions } from 'flavours/glitch/features/home_timeline/components/inline_follow_suggestions';
+import { withEventsFeedBlock } from 'flavours/glitch/features/local_events/feed_block/insert'; // Furstodon
 import { PinnedShowAllButton } from '@/flavours/glitch/features/account_timeline/components/pinned_statuses';
 
 import { Status } from './status';
@@ -85,6 +86,7 @@ export default class StatusList extends ImmutablePureComponent {
               id={statusId}
               contextType={timelineId}
               scrollKey={this.props.scrollKey}
+              showThread
               withCounters={this.props.withCounters}
               {...statusProps}
             />
@@ -92,6 +94,8 @@ export default class StatusList extends ImmutablePureComponent {
         }
       })
     ) : null;
+
+    scrollableContent = withEventsFeedBlock(scrollableContent, statusIds, timelineId); // Furstodon
 
     if (scrollableContent && featuredStatusIds) {
       scrollableContent = featuredStatusIds.map(statusId => {

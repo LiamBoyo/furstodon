@@ -119,7 +119,8 @@ class Form::AccountBatch < Form::BaseBatch
     account.suspend!(origin: :local)
     account.strikes.create!(
       account: current_account,
-      action: :suspend
+      action: :suspend,
+      expires_at: StandingFeature.expires_at_for(nil) # Furstodon
     )
 
     Admin::SuspensionWorker.perform_async(account.id)

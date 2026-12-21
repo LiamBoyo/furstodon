@@ -6,6 +6,7 @@ en:
         description: Description
         ends_at: End
         location: Location
+        short_tag: Short name
         slug: Address
         starts_at: Start
         title: Title

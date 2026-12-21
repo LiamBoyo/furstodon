@@ -16,6 +16,10 @@
       %tr
         %th= t('admin.local_events.organizer')
         %td= admin_account_link_to @local_event.account
+      - if @local_event.short_tag.present?
+        %tr
+          %th= t('admin.local_events.short_tag')
+          %td= @local_event.short_tag
       %tr
         %th= t('admin.local_events.slug')
         %td
@@ -39,7 +43,11 @@
       - if @local_event.url.present?
         %tr
           %th= t('admin.local_events.url')
-          %td= link_to @local_event.url, @local_event.url, target: '_blank', rel: 'noopener nofollow'
+          %td
+            - if @local_event.safe_url
+              %a{ href: @local_event.safe_url, target: '_blank', rel: 'noopener nofollow' }= @local_event.safe_url
+            - else
+              = @local_event.url
       %tr
         %th= t('admin.local_events.interested')
         %td= @counts['interested']

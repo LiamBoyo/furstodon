@@ -21,6 +21,8 @@ import VolumeDownIcon from '@/material-icons/400-24px/volume_down-fill.svg?react
 import VolumeOffIcon from '@/material-icons/400-24px/volume_off-fill.svg?react';
 import VolumeUpIcon from '@/material-icons/400-24px/volume_up-fill.svg?react';
 import { Blurhash } from 'flavours/glitch/components/blurhash';
+import { DoubleTapLikeBurst } from 'flavours/glitch/components/double_tap_like'; // Furstodon
+import type { DoubleTapLike } from 'flavours/glitch/components/double_tap_like'; // Furstodon
 import { Icon } from 'flavours/glitch/components/icon';
 import { SpoilerButton } from 'flavours/glitch/components/spoiler_button';
 import {
@@ -184,6 +186,7 @@ export const Video: React.FC<{
   startVolume?: number;
   startMuted?: boolean;
   matchedFilters?: string[];
+  doubleTapLike?: DoubleTapLike; // Furstodon
 }> = ({
   preview,
   frameRate = '25',
@@ -206,6 +209,7 @@ export const Video: React.FC<{
   startVolume,
   startMuted,
   matchedFilters,
+  doubleTapLike, // Furstodon
 }) => {
   const intl = useIntl();
   const [currentTime, setCurrentTime] = useState(0);
@@ -301,6 +305,7 @@ export const Video: React.FC<{
     e.stopPropagation();
   }, []);
 
+  const onDoubleTap = doubleTapLike?.onDoubleTap; // Furstodon
   const handleClick = useCallback(() => {
     if (!doubleClickTimeoutRef.current) {
       doubleClickTimeoutRef.current = setTimeout(() => {
@@ -314,13 +319,18 @@ export const Video: React.FC<{
     } else {
       clearTimeout(doubleClickTimeoutRef.current);
       doubleClickTimeoutRef.current = null;
+      // Furstodon: double tap to like
+      if (onDoubleTap) {
+        onDoubleTap();
+        return;
+      }
       registerHotkeyEvent(setHotkeyEvents, {
         icon: isFullscreen() ? FullscreenExitIcon : FullscreenIcon,
         label: isFullscreen() ? messages.exit_fullscreen : messages.fullscreen,
       });
       toggleFullscreen();
     }
-  }, [setHotkeyEvents, togglePlay, toggleFullscreen]);
+  }, [onDoubleTap, setHotkeyEvents, togglePlay, toggleFullscreen]);
 
   const handlePlay = useCallback(() => {
     setPaused(false);
@@ -833,6 +843,8 @@ export const Video: React.FC<{
             style={{ width: '100%' }}
           />
         )}
+
+        <DoubleTapLikeBurst like={doubleTapLike} />
 
         <HotkeyIndicator
           events={hotkeyEvents}

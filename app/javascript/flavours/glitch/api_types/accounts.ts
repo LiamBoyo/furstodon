@@ -36,6 +36,23 @@ interface ApiFeaturePolicyJSON {
 // Furstodon: verification badge levels, mirrors `Account.badge_levels`
 export type ApiBadgeLevel = 'unverified' | 'user' | 'organization';
 
+// Furstodon: local name tag after the display name ("🔜 MFF"), see
+// REST::AccountSerializer#name_tag. Only present while the tag is shown.
+export interface ApiNameTagJSON {
+  text: string;
+  /** Set when the tag links to a public event */
+  event_slug: string | null;
+}
+
+// Furstodon: local commission status on the profile, see
+// REST::AccountSerializer#commission. Absent while hidden.
+export interface ApiCommissionJSON {
+  status: 'open' | 'closed';
+  note: string | null;
+  /** Only ever an http(s) link */
+  url: string | null;
+}
+
 export interface BaseApiAccountJSON {
   acct: string;
   avatar: string;
@@ -77,6 +94,10 @@ export interface BaseApiAccountJSON {
   invalid_handle?: boolean;
   // Furstodon: local verification badge (see REST::AccountSerializer)
   badge_level?: ApiBadgeLevel;
+  // Furstodon: local name tag
+  name_tag?: ApiNameTagJSON | null;
+  // Furstodon: local commission status
+  commission?: ApiCommissionJSON | null;
 }
 
 // See app/serializers/rest/muted_account_serializer.rb

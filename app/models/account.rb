@@ -17,6 +17,9 @@
 #  avatar_updated_at             :datetime
 #  badge_level                   :integer          default("unverified"), not null
 #  collections_url               :string
+#  commission_note               :string
+#  commission_status             :integer
+#  commission_url                :string
 #  discoverable                  :boolean
 #  display_name                  :string           default(""), not null
 #  domain                        :string
@@ -39,6 +42,9 @@
 #  last_webfingered_at           :datetime
 #  locked                        :boolean          default(FALSE), not null
 #  memorial                      :boolean          default(FALSE), not null
+#  name_tag_event_slug           :string
+#  name_tag_expires_at           :datetime
+#  name_tag_text                 :string
 #  note                          :text             default(""), not null
 #  outbox_url                    :string           default(""), not null
 #  protocol                      :integer          default("ostatus"), not null
@@ -49,6 +55,7 @@
 #  sensitized_at                 :datetime
 #  shared_inbox_url              :string           default(""), not null
 #  show_featured                 :boolean          default(TRUE), not null
+#  show_local_events             :boolean          default(TRUE), not null
 #  show_media                    :boolean          default(TRUE), not null
 #  show_media_replies            :boolean          default(TRUE), not null
 #  silenced_at                   :datetime
@@ -61,6 +68,7 @@
 #  created_at                    :datetime         not null
 #  updated_at                    :datetime         not null
 #  moved_to_account_id           :bigint(8)
+#  name_tag_local_event_id       :bigint(8)
 #
 
 class Account < ApplicationRecord
@@ -101,6 +109,7 @@ class Account < ApplicationRecord
 
   include Account::Associations
   include Account::Avatar
+  include Account::Commission # Furstodon
   include Account::Counters
   include Account::FaspConcern
   include Account::FinderConcern
@@ -109,6 +118,7 @@ class Account < ApplicationRecord
   include Account::Interactions
   include Account::Mappings
   include Account::Merging
+  include Account::NameTag # Furstodon
   include Account::Search
   include Account::Sensitizes
   include Account::Silences
@@ -355,7 +365,7 @@ class Account < ApplicationRecord
   end
 
   def previous_strikes_count
-    strikes.where(overruled_at: nil).count
+    strikes.where(overruled_at: nil, revoked_at: nil).count # Furstodon: revoked strikes do not count
   end
 
   def keypair(type: nil)

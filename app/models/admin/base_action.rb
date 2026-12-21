@@ -5,6 +5,7 @@ class Admin::BaseAction
   include ActiveModel::Attributes
   include AccountableConcern
   include Authorization
+  prepend Admin::StrikeExpiry # Furstodon
 
   attr_accessor :current_account,
                 :type,
@@ -50,6 +51,7 @@ class Admin::BaseAction
       action:,
       text: text_for_warning,
       status_ids: include_statuses? ? status_ids : [],
+      expires_at: standing_expires_at, # Furstodon
       include_rule_violations: !!include_rule_violations
     )
   end

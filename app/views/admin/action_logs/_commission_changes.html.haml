@@ -1,0 +1,9 @@
+-# Furstodon: the commission status an admin reset (the link as plain text)
+.log-entry__profile-changes
+  %p
+    = t('admin.accounts.commission.reset_logged')
+    %strong= t("admin.accounts.commission.statuses.#{action_log.recorded_changes['status']}", default: action_log.recorded_changes['status'].to_s)
+  - if action_log.recorded_changes['note'].present?
+    %p= action_log.recorded_changes['note']
+  - if action_log.recorded_changes['url'].present?
+    %p= action_log.recorded_changes['url']

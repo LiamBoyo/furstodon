@@ -5,6 +5,16 @@ namespace :admin do
 
   resources :server_checks, only: [:index]
 
+  # Furstodon: reported stories
+  resources :stories, only: [:index, :show] do
+    member do
+      get :media
+      post :reveal
+      post :dismiss
+      post :moderate
+    end
+  end
+
   # Furstodon: local, non-federated events
   resources :local_events, only: [:index, :show, :destroy] do
     member do
@@ -200,7 +210,19 @@ namespace :admin do
     # TODO: can be removed after 5.0.0
     resource :action, only: [:new, :create], controller: 'accounts/moderation_actions'
     resource :badge, only: [:update], controller: 'account_badges'
+    resource :profile, only: [:update], controller: 'account_profiles'
     resource :event_creation_block, only: [:create, :destroy], controller: 'account_event_creation_blocks'
+    resource :name_tag, only: [:destroy], controller: 'account_name_tags'
+    resource :commission, only: [:destroy], controller: 'account_commissions'
+    resource :story_ban, only: [:destroy], controller: 'account_story_bans' # Furstodon
+    resource :standing, only: [:show], controller: 'account_standings' # Furstodon
+    resources :strikes, only: [], controller: 'account_strikes' do # Furstodon
+      member do
+        patch :expiry
+        post :expire_now
+        post :revoke
+      end
+    end
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

@@ -4,6 +4,7 @@ import classNames from 'classnames';
 
 import { AnimateEmojiProvider } from '../emoji/context';
 import { EmojiHTML } from '../emoji/html';
+import { NameTag } from '../name_tag';
 import { Skeleton } from '../skeleton';
 import { VerifiedBadge, hasVerifiedBadge } from '../verified_badge';
 
@@ -19,9 +20,11 @@ export const DisplayNameWithoutDomain: FC<
       className={classNames('display-name', className)}
     >
       <bdi>
-        {account && hasVerifiedBadge(account.badge_level) ? (
-          // Furstodon: the badge sits inside the name element, so it stays on
-          // the name's line even where the name is a block (e.g. compose header).
+        {account &&
+        (hasVerifiedBadge(account.badge_level) || account.name_tag) ? (
+          // Furstodon: the badge and the name tag sit inside the name element,
+          // so they stay on the name's line even where the name is a block
+          // (e.g. compose header).
           <strong className='display-name__html display-name__html--verified'>
             <EmojiHTML
               className='display-name__text'
@@ -30,6 +33,7 @@ export const DisplayNameWithoutDomain: FC<
               extraEmojis={account.emojis}
             />
             <VerifiedBadge level={account.badge_level} />
+            <NameTag tag={account.name_tag} />
           </strong>
         ) : account ? (
           <EmojiHTML

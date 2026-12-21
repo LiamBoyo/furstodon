@@ -49,6 +49,81 @@
   }
 }
 
+// Furstodon: local name tag after a display name ("🔜 MFF")
+.name-tag {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin-inline-start: 0.35em;
+  padding: 0 0.4em;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &--link {
+    color: var(--color-text-brand);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.name-tag-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .name-tag {
+      margin-inline-start: 0;
+      font-size: 14px;
+    }
+  }
+
+  &__meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    > :first-child {
+      align-self: stretch;
+    }
+  }
+
+  &__expiry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-text-error);
+  }
+}
+
 .friend-finder {
   padding: 16px;
 
@@ -109,4 +184,1107 @@
       color: #fff;
     }
   }
+}
+
+// Local events (/events)
+.local-events {
+  padding: 16px;
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  &__tab {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-text-brand);
+      color: var(--color-text-brand);
+      font-weight: 600;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border-primary);
+
+    &__title {
+      color: var(--color-text-primary);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    &__date,
+    &__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    &--warning {
+      color: var(--color-text-warning);
+      font-weight: 600;
+    }
+  }
+
+  &__notice,
+  &__hint {
+    color: var(--color-text-secondary);
+  }
+
+  &__notice {
+    padding: 16px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      box-sizing: border-box;
+      width: 100%;
+      font-weight: 400;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    // Title and short name side by side, the short name narrow
+    &__row--title {
+      grid-template-columns: minmax(0, 3fr) minmax(120px, 1fr);
+
+      @media screen and (width <= 480px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+.local-event {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+
+  // Furstodon: the event's short name, next to its title
+  &__short-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 4px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-secondary);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__description {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__callout {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--color-text-warning);
+    border-radius: 8px;
+  }
+
+  &__counts,
+  &__organizer {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__name-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__name-tag-preview {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+  }
+
+  &__name-tag-hint {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__section h3 {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  &__participants {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__participant-status {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__invite {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+}
+
+// "Upcoming events" card (third column on /home)
+.upcoming-events-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__name {
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__meta,
+  &__empty,
+  &__followed {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__all {
+    color: var(--color-text-brand);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Furstodon: "Events" section on a local profile
+.profile-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 16px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+
+  &__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__name {
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__meta {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+}
+
+// Furstodon: commission status in the profile header
+.commission-badge {
+  display: inline-block;
+  padding: 0 0.5em;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+
+  &--open {
+    border-color: var(--color-border-success-soft);
+    color: var(--color-text-success);
+  }
+
+  &:is(button) {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__popover {
+    max-width: min(360px, 90vw);
+    padding: 12px 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: var(--color-bg-primary);
+    box-shadow: var(--dropdown-shadow);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.4;
+
+    [data-color-scheme='dark'] & {
+      border: 1px solid var(--color-border-primary);
+    }
+  }
+
+  &__note {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  &__note + &__link {
+    margin-top: 8px;
+  }
+
+  &__link {
+    display: block;
+    overflow: hidden;
+    color: var(--color-text-brand);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// Furstodon: "Commissions" section of the profile editor
+.commission-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__meta {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-text-error);
+    font-size: 14px;
+  }
+}
+
+// Furstodon: "X, Y and 3 other accounts you follow are going" on events
+.followed-attending {
+  overflow-wrap: anywhere;
+
+  &__name {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__more {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-brand);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.local-event__followed-summary {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+// Furstodon: upcoming events between the posts of the home timeline. The
+// block has one fixed height, loading or loaded: the timeline's virtualized
+// list and scroll restoration rely on it. Change it only here.
+$events-feed-block-height: 196px;
+
+.events-feed-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: $events-feed-block-height;
+  padding: 10px 0 12px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-primary);
+  color: var(--color-text-primary);
+
+  &__header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__all {
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--color-text-brand);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-brand);
+      outline-offset: 1px;
+    }
+  }
+
+  &__dismiss {
+    display: flex;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-brand);
+      outline-offset: 1px;
+    }
+  }
+
+  // Scrolls sideways and snaps to cards; the right edge fades out to hint
+  // at more cards (the mask only uses alpha)
+  &__scroller {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 16px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    list-style: none;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-primary) transparent;
+    mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+
+    // Room at the end, so the last card scrolls out of the faded edge
+    &::after {
+      content: '';
+      flex: 0 0 24px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex: 0 0 auto;
+    width: 232px;
+    scroll-snap-align: start;
+  }
+}
+
+.events-feed-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 34px 10px 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-text-brand);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: -2px;
+  }
+
+  // Someone the user follows takes part: a soft purple edge
+  &--followed {
+    border-color: color-mix(
+      in srgb,
+      var(--color-text-brand) 65%,
+      var(--color-border-primary)
+    );
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--color-text-brand) 25%, transparent);
+  }
+
+  &--placeholder {
+    padding: 0;
+    opacity: 0.6;
+  }
+
+  // "More events": same box as an event card, icon over the label
+  &--more {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    color: var(--color-text-brand);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__more-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  // Top half: a cover image or a gradient, fading into the card
+  &__banner {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black 30%, transparent);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--cover {
+      opacity: 1;
+    }
+
+    // Picked from the slug (bannerVariant): purple and gold only
+    &--0 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-600),
+        var(--color-indigo-300)
+      );
+    }
+
+    &--1 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-700),
+        var(--color-orange-400)
+      );
+    }
+
+    &--2 {
+      background: linear-gradient(
+        135deg,
+        var(--color-orange-300),
+        var(--color-indigo-500)
+      );
+    }
+
+    &--3 {
+      background: linear-gradient(
+        160deg,
+        var(--color-indigo-400),
+        var(--color-indigo-800)
+      );
+    }
+
+    &--4 {
+      background: linear-gradient(
+        120deg,
+        var(--color-orange-500),
+        var(--color-orange-200)
+      );
+    }
+
+    &--5 {
+      background: linear-gradient(
+        135deg,
+        var(--color-indigo-300),
+        var(--color-orange-300)
+      );
+    }
+  }
+
+  &__top {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    min-width: 0;
+  }
+
+  // Month over day, centred; the time is in the meta line under the title
+  &__date {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 8px;
+    background: var(--color-bg-primary);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+
+    &__month {
+      color: var(--color-text-brand);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    &__day {
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  // At most two lines; a long word breaks instead of running out
+  &__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  // "18:30 · Place": always one line, a long place ends in an ellipsis
+  &__meta {
+    display: block;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &__time {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__attendance {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    height: 18px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+
+    &__text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__avatars {
+    display: flex;
+    flex: 0 0 auto;
+
+    img {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border: 2px solid var(--color-bg-secondary);
+      border-radius: 50%;
+      background: var(--color-bg-primary);
+      object-fit: cover;
+
+      & + img {
+        margin-inline-start: -6px;
+      }
+    }
+  }
+
+  .followed-attending__name {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+}
+
+// Furstodon: account standing page (Settings → Account status), plain HAML
+// on the admin layout. Levels run from good to suspended; the marker colour
+// says how serious a level is, the current one is outlined and bold.
+// Level names come from StandingFeature::LEVELS.
+$standing-levels: (
+  good: 'good',
+  warned: 'warned',
+  limited: 'limited',
+  at_risk: 'at-risk',
+  suspended: 'suspended',
+);
+
+.account-standing {
+  --standing-good: var(--color-bg-success-base);
+  --standing-warned: var(--color-bg-warning-soft);
+  --standing-limited: var(--color-bg-warning-base);
+  --standing-at-risk: var(--color-bg-error-soft);
+  --standing-suspended: var(--color-bg-error-base);
+
+  &__summary {
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--color-border-primary);
+    border-inline-start-width: 4px;
+    border-radius: 4px;
+    background: var(--color-bg-primary);
+    color: var(--color-text-secondary);
+
+    p {
+      margin-top: 8px;
+    }
+
+    @each $level, $slug in $standing-levels {
+      &--#{$level} {
+        border-inline-start-color: var(--standing-#{$slug});
+      }
+    }
+  }
+
+  &__headline {
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--color-text-primary);
+  }
+
+  &__ladder {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: center;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    line-height: 18px;
+
+    &__marker {
+      display: block;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--color-bg-tertiary);
+    }
+
+    @each $level, $slug in $standing-levels {
+      &--#{$level}.account-standing__step--current
+        .account-standing__step__marker,
+      &--#{$level}.account-standing__step--reached
+        .account-standing__step__marker {
+        background: var(--standing-#{$slug});
+      }
+    }
+
+    &--reached {
+      color: var(--color-text-secondary);
+    }
+
+    &--current {
+      color: var(--color-text-primary);
+      font-weight: 600;
+
+      .account-standing__step__marker {
+        outline: 2px solid var(--color-text-primary);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__section {
+    margin-bottom: 16px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 4px;
+    background: var(--color-bg-primary);
+
+    > .muted-hint,
+    > .account-standing__strike {
+      margin: 0 16px 16px;
+    }
+
+    &__title {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__strike {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border-primary);
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+
+    &__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    &__title {
+      color: var(--color-text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    &__reason {
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+
+      p {
+        margin-bottom: 8px;
+      }
+    }
+
+    &__meta {
+      margin-top: 8px;
+      color: var(--color-text-tertiary);
+    }
+
+    &__actions {
+      margin-top: 12px;
+    }
+  }
+
+  // Admin-only standing actions on the staff page
+  &__admin-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-border-primary);
+
+    &__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+
+      input[type='date'],
+      input[type='text'] {
+        flex: 1 1 200px;
+        min-width: 0;
+        padding: 6px 8px;
+        border: 1px solid var(--color-border-primary);
+        border-radius: 4px;
+        background: var(--color-bg-secondary);
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  &__inline-form {
+    display: inline;
+  }
+
+  @media screen and (width <= 600px) {
+    &__ladder {
+      flex-direction: column;
+    }
+
+    &__step {
+      flex-direction: row;
+      text-align: start;
+
+      &__marker {
+        flex: 0 0 8px;
+        width: 8px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+// Paw favourite (FURSTODON_PAW_FAVOURITE_ENABLED): legacy IconButton favourite
+// buttons get .paw-icon next to .star-icon; swap the upstream spin for a short
+// pop, and no motion at all with the system reduced-motion preference.
+.no-reduce-motion .icon-button.star-icon.paw-icon {
+  &.activate > .icon {
+    animation: paw-icon-pop 0.3s ease-out;
+    transform-origin: center;
+  }
+
+  &.deactivate > .icon {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-reduce-motion .icon-button.star-icon.paw-icon.activate > .icon {
+    animation: none;
+  }
+}
+
+@keyframes paw-icon-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Reported story preview in the admin pages, blurred until revealed
+.story-preview {
+  width: 270px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+
+  &--blurred img {
+    filter: blur(24px);
+  }
+}
+
+// Double tap to like (FURSTODON_DOUBLE_TAP_LIKE_ENABLED): keep mobile browsers
+// from zooming the page on a double tap. Panning and pinching still work.
+.media-gallery,
+.video-player {
+  touch-action: manipulation;
 }

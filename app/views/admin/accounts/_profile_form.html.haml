@@ -1,0 +1,33 @@
+- if AdminProfileEditFeature.enabled? && can?(:update_profile, account)
+  %hr.spacer/
+
+  %h3= t('admin.accounts.profile_edit.title')
+
+  %p.hint= t('admin.accounts.profile_edit.hint')
+
+  = simple_form_for :account_profile, url: admin_account_profile_path(account.id), method: :put do |f|
+    .fields-group
+      = f.input :display_name,
+                input_html: { value: account.display_name, maxlength: Account::DISPLAY_NAME_LENGTH_LIMIT },
+                label: t('admin.accounts.profile_edit.display_name'),
+                required: false,
+                wrapper: :with_label
+
+    .fields-group
+      = f.input :note,
+                as: :text,
+                input_html: { value: account.note, rows: 5, maxlength: Account::NOTE_LENGTH_LIMIT },
+                label: t('admin.accounts.profile_edit.note'),
+                required: false,
+                wrapper: :with_label
+
+    .fields-group
+      = f.input :reason,
+                as: :text,
+                input_html: { rows: 2, maxlength: Admin::AccountProfilesController::REASON_LENGTH_LIMIT },
+                label: t('admin.accounts.profile_edit.reason'),
+                required: false,
+                wrapper: :with_label
+
+    .actions
+      = f.button :button, t('generic.save_changes'), type: :submit, data: { confirm: t('admin.accounts.are_you_sure') }

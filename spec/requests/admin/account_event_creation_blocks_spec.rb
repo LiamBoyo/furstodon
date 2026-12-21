@@ -32,7 +32,7 @@ RSpec.describe 'Admin Account Event Creation Blocks' do
       Fabricate(:local_event_creation_block, account: account)
 
       expect { delete admin_account_event_creation_block_path(account.id) }
-        .to change { LocalEventCreationBlock.where(account: account).exists? }.from(true).to(false)
+        .to change { LocalEventCreationBlock.exists?(account: account) }.from(true).to(false)
         .and change(Admin::ActionLog.where(action: 'unblock_event_creation', target: account), :count).by(1)
     end
 

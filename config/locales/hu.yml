@@ -83,6 +83,15 @@ hu:
         no_role: Nincs szerep
         title: "%{username} szerepének megváltoztatása"
       collections: Gyűjtemények
+      commission:
+        reset: Commission státusz alaphelyzetbe állítása
+        reset_logged: 'Alaphelyzetbe állított commission státusz, korábban:'
+        reset_msg: A commission státusz alaphelyzetbe állítva.
+        statuses:
+          closed: 'Commission: zárva'
+          hidden: 'Commission: rejtett'
+          open: 'Commission: nyitva'
+        title: Commission státusz
       confirm: Megerősítés
       confirmed: Megerősítve
       confirming: Megerősítés alatt
@@ -159,6 +168,16 @@ hu:
       moderation_notes: Moderációs megjegyzések
       most_recent_activity: Legutóbbi tevékenységek
       most_recent_ip: Legutóbbi IP-cím
+      name_tag:
+        custom: (saját szöveg, link nélkül)
+        expired: Lejárt, már nem jelenik meg.
+        expires_at: 'Megjelenik eddig: %{date}'
+        from_event: (eseményből)
+        remove: Név-címke eltávolítása
+        removed_logged: 'Eltávolított név-címke:'
+        removed_msg: A név-címke eltávolítva.
+        title: Név-címke
+        view_event: Esemény megtekintése
       no_account_selected: Nem változott meg egy fiók sem, mert semmi sem volt kiválasztva
       no_limits_imposed: Nincs korlátozás
       no_role_assigned: Nincs szerep hozzárendelve
@@ -169,6 +188,17 @@ hu:
       previous_strikes_description_html:
         one: Ehhez a fiókhoz <strong>egyszer</strong> róttak fel vétséget.
         other: Ehhez a fiókhoz <strong>%{count}</strong> esetben róttak fel vétséget.
+      profile_edit:
+        display_name: Megjelenített név
+        hint: A módosítás úgy mentődik, mintha a felhasználó végezte volna, és a többi szerverre is kimegy. A naplóba a régi és az új érték is bekerül.
+        new_value: Új
+        note: Bemutatkozás
+        old_value: Régi
+        reason: Indoklás (csak a naplóban látszik)
+        reason_logged: 'Indoklás:'
+        title: Megjelenített név és bemutatkozás
+        unchanged: Nem történt módosítás.
+        updated: Profil frissítve.
       promote: Előléptetés
       protocol: Protokoll
       public: Nyilvános
@@ -260,6 +290,7 @@ hu:
         destroy_account: Fiókadatok törlése
         destroy_announcement: Közlemény törlése
         destroy_canonical_email_block: E-mail-tiltás törlése
+        destroy_collection: Gyűjtemény törlése
         destroy_custom_emoji: Egyéni emodzsi törlése
         destroy_domain_allow: Domain engedélyezés törlése
         destroy_domain_block: Domain tiltás törlése
@@ -275,9 +306,11 @@ hu:
         disable_2fa_user: Kétlépcsős hitelesítés letiltása
         disable_custom_emoji: Egyéni emodzsi letiltása
         disable_relay: Továbbító letiltása
+        disable_sign_in_token_user: Tokenes e-mail-hitelesítés letiltása
         disable_user: Felhasználói letiltása
         enable_custom_emoji: Egyéni emodzsi engedélyezése
         enable_relay: Továbbító engedélyezése
+        enable_sign_in_token_user: Tokenes e-mail-hitelesítés engedélyezése
         enable_user: Felhasználó engedélyezése
         hide_local_event: Esemény elrejtése
         memorialize_account: Fiók emlékké nyilvánítása
@@ -286,25 +319,33 @@ hu:
         reject_appeal: Fellebbezés elutasítása
         reject_user: Felhasználó Elutasítása
         remove_avatar_user: Profilkép eltávolítása
+        remove_header_user: Fejléc eltávolítása
+        remove_name_tag_account: Név-címke eltávolítása
         reopen_report: Jelentés újranyitása
         resend_user: Megerősítő e-mail újraküldése
+        reset_commission_account: Commission státusz alaphelyzetbe állítása
+        set_expiry_account_warning: Figyelmeztetés lejáratának beállítása
+        revoke_account_warning: Figyelmeztetés visszavonása
+        update_expiry_account_warning: Figyelmeztetés lejáratának módosítása
         reset_password_user: Jelszó visszaállítása
         resolve_report: Jelentés megoldása
-        sensitive_account: A fiókodban minden média kényesnek jelölése
+        sensitive_account: Fiók érzékenynek jelölése
         silence_account: Fiók némítása
         suspend_account: Fiók felfüggesztése
         unassigned_report: Jelentés hozzárendelésének megszüntetése
         unblock_email_account: E-mail-cím tiltásának feloldása
         unblock_event_creation_account: Eseménylétrehozás engedélyezése
         unhide_local_event: Esemény láthatóvá tétele
-        unsensitive_account: A fiókodban minden média kényesként jelölésének törlése
+        unsensitive_account: Fiók érzékenynek jelölésének visszavonása
         unsilence_account: Fiók némításának feloldása
         unsuspend_account: Fiók felfüggesztésének feloldása
         update_announcement: Közlemény frissítése
         update_badge_account: Hitelesítési jelvény módosítása
+        update_collection: Gyűjtemény frissítése
         update_custom_emoji: Egyéni emodzsi frissítése
         update_domain_block: Domain tiltás frissítése
         update_ip_block: IP-szabály frissítése
+        update_profile_account: Felhasználó profiljának szerkesztése
         update_report: Bejelentés frissítése
         update_status: Bejegyzés frissítése
         update_tag: Hashtag frissítése
@@ -352,9 +393,11 @@ hu:
         disable_2fa_user_html: "%{name} kikapcsolta a kétlépcsős hitelesítést %{target} felhasználó fiókján"
         disable_custom_emoji_html: "%{name} letiltotta az emodzsit: %{target}"
         disable_relay_html: "%{name} letiltotta az átirányítót: %{target}"
+        disable_sign_in_token_user_html: "%{name} letiltotta a tokenes e-mail-hitelesítést %{target} felhasználónál"
         disable_user_html: "%{name} letiltotta %{target} felhasználó bejelentkezését"
         enable_custom_emoji_html: "%{name} engedélyezte az emodzsit: %{target}"
         enable_relay_html: "%{name} engedélyezte az átirányítót: %{target}"
+        enable_sign_in_token_user_html: "%{name} engedélyezte a tokenes e-mail-hitelesítést %{target} felhasználónál"
         enable_user_html: "%{name} engedélyezte %{target} felhasználó bejelentkezését"
         hide_local_event_html: "%{name} elrejtette a(z) %{target} eseményt"
         listable_tag_html: javasolható
@@ -367,8 +410,14 @@ hu:
         reject_appeal_html: "%{name} visszautasított egy fellebbezést %{target} moderátori döntéséről"
         reject_user_html: "%{name} elutasította %{target} regisztrációját"
         remove_avatar_user_html: "%{name} törölte %{target} profilképét"
+        remove_header_user_html: "%{name} törölte %{target} borítóképét"
+        remove_name_tag_account_html: "%{name} eltávolította %{target} név-címkéjét"
         reopen_report_html: "%{name} újranyitotta a %{target} bejelentést"
         resend_user_html: "%{name} újraküldte %{target} megerősítő e-mailjét"
+        reset_commission_account_html: "%{name} alaphelyzetbe állította %{target} commission státuszát"
+        set_expiry_account_warning_html: "%{name} beállította egy %{target} elleni figyelmeztetés lejáratát"
+        revoke_account_warning_html: "%{name} visszavonta egy %{target} elleni figyelmeztetést"
+        update_expiry_account_warning_html: "%{name} módosította egy %{target} elleni figyelmeztetés lejáratát"
         reset_password_user_html: "%{name} visszaállította %{target} felhasználó jelszavát"
         resolve_report_html: "%{name} megoldotta a %{target} bejelentést"
         sensitive_account_html: "%{name} kényesnek jelölte %{target} médiatartalmát"
@@ -388,6 +437,7 @@ hu:
         update_custom_emoji_html: "%{name} frissítette az emodzsit: %{target}"
         update_domain_block_html: "%{name} frissítette a %{target} domain tiltását"
         update_ip_block_html: "%{name} módosította a(z) %{target} IP-címre vonatkozó szabályt"
+        update_profile_account_html: "%{name} szerkesztette %{target} profilját"
         update_report_html: "%{name} frissítette a %{target} bejelentést"
         update_status_html: "%{name} frissítette %{target} felhasználó bejegyzését"
         update_tag_html: "%{name} erre változtatta a(z) %{target} beállításait: "
@@ -494,6 +544,9 @@ hu:
       pending_reports_html:
         one: "<strong>%{count}</strong> bejelentés folyamatban"
         other: "<strong>%{count}</strong> bejelentés folyamatban"
+      pending_server_checks_html:
+        one: <strong>%{count}</strong> függőben lévő probléma van a kiszolgálóval. További részletekért ugorj a <a href="%{url}">Kiszolgáló egészsége oldalra</a>.
+        other: <strong>%{count}</strong> függőben lévő probléma van a kiszolgálóval. További részletekért ugorj a <a href="%{url}">Kiszolgáló egészsége oldalra</a>.
       pending_tags_html:
         one: "<strong>%{count}</strong> hashtag jóváhagyásra vár"
         other: "<strong>%{count}</strong> hashtag jóváhagyásra vár"
@@ -523,6 +576,9 @@ hu:
       add_new: Új tiltott domain hozzáadása
       confirm_downgrade:
         cancel: Mégse
+        confirm: Lazítás
+        preamble_html: A(z) <strong>%{domain}</strong> és az aldomainjainak meglévő tiltásának lazítására készülsz.
+        title: "%{domain} domain tiltása lazításának megerősítése"
       confirm_suspension:
         cancel: Mégsem
         confirm: Felfüggesztés
@@ -822,6 +878,7 @@ hu:
         '31556952': 1 év
         '86400': 1 nap
         '94670856': 3 év
+      format_error: Használj teljes IP-címet vagy CIDR-blokkot.
       new:
         title: Új IP szabály létrehozása
       no_ip_block_selected: Nem változott meg egy IP-szabály sem, mert semmi sem volt kiválasztva
@@ -852,6 +909,7 @@ hu:
       open: Eseményoldal megnyitása
       organizer: Szervező
       participants: Érdeklődik vagy részt vesz
+      short_tag: Rövidített név
       slug: Cím (URL)
       starts_at: Kezdés
       title: Események
@@ -960,6 +1018,8 @@ hu:
       disabled: Kikapcsolva
       enable: Bekapcsolás
       enabled: Bekapcsolva
+      opt_in: Feliratkozás
+      opt_out: Leiratkozás
       pending: Várakozás a továbbító jóváhagyására
       save_and_enable: Mentés és engedélyezés
       setup: Továbbító kapcsolat felállítása
@@ -979,11 +1039,13 @@ hu:
       actions:
         delete_description_html: A bejelentett bejegyzéseket vagy gyűjteményeket törölni fogjuk és feljegyzünk egy vétséget, hogy segítsük az eszkalációt a fiók későbbi kihágásai esetén.
         disable_description_html: Megakadályozás, hogy a felhasználó használja a fiókját, de nem törli vagy rejti el a tartalmait. A művelet visszavonható. Ez lezárja a fiókot érintő összes jelentést.
+        force_sensitive_descption_html: A felhasználó minden médiamellékletének kényszerített megjelölése érzékenyként. Ezt vissza lehet vonni. Ez lezárja a fiókkal szembeni összes jelentést.
         mark_as_sensitive_description_html: A bejelentett bejegyzések médaitartalmait érzékenynek jelöljük, és rögzítünk egy vétséget, hogy segítsük az eszkalációt a fiók későbbi kihágásai esetén.
         resolve_description_html: Nem csinálunk semmit a bejelentett fiókkal, nem jegyzünk fel vétséget, és bezárjuk a bejelentést.
         silence_description_html: A profil csak azok számára lesz látható, akik már követik, vagy kézileg rákeresnek, ezzel jelentősen korlátozva az elérését. Ez a művelet bármikor visszafordítható. Ez lezárja a fiókkal szemben indított összes bejelentést.
         suspend_description_html: A fiók és minden tartalma elérhetetlenné válik és végül törlésre kerül. A fiókkal kapcsolatbalépni lehetetlen lesz. Ez a művelet 30 napig visszafordítható. Ez lezárja a fiók ellen indított összes bejelentést.
         warn_description_html: Ezt használd ahhoz, hogy a felhasználónak figyelmeztetést küldj bármilyen más következmény nélkül.
+      actions_description_html: Döntsd el, hogyan legyen megoldva ez a bejelentés. Ha valamilyen büntető intézkedést hozol a bejelentett fiók ellen, kiválaszthatod, hogy mi jelenjen meg az e-mail-értesítésben, kivéve ha a <strong>Kéretlen üzenet</strong> kategóriát választod.
       actions_description_remote_html: Döntsd el, mit tegyünk a bejelentés lezárásának érdekében. Ez csak azt befolyásolja, hogy a <strong>saját</strong> kiszolgálód hogyan kommunikál ezzel a távoli fiókkal és hogyan kezeli annak tartalmait.
       actions_no_posts: Ennek a bejelentésnek nincs egyetlen törölhető, társított bejegyzése sem
       add_to_report: Továbbiak hozzáadása a bejelentéshez
@@ -1036,14 +1098,23 @@ hu:
       statuses: Bejegyzések (%{count})
       statuses_description_html: A sértő tartalmat idézni fogjuk a bejelentett fiókkal való kommunikáció során
       summary:
+        account_action_preamble_html:
+          one: A(z) <a href="%{report_path}">#%{report}</a> jelentésből %{count} kiválasztott bejegyzéssel
+          other: A(z) <a href="%{report_path}">#%{report}</a> jelentésből %{count} kiválasztott bejegyzéssel
         action_preambles:
           delete_html: 'Arra készülsz, hogy <strong>eltávolítsd</strong> <strong>@%{acct}</strong> néhány bejegyzését. Ez a következőket okozza:'
+          disable_html: 'Arra készülsz, hogy <strong>befagyaszd</strong> <strong>@%{acct}</strong> fiókját. Ez a következőket okozza:'
           mark_as_sensitive_html: 'Arra készülsz, hogy <strong>érzékenynek jelöld</strong> <strong>@%{acct}</strong> néhány tartalmát. Ez a következőket okozza:'
+          none_html: 'Arra készülsz, hogy <strong>figyelmeztesd</strong> a következőt: <strong>@%{acct}</strong>. Ez a következőket okozza:'
+          sensitive_html: 'Arra készülsz, hogy <strong>érzékenynek jelöld</strong> <strong>@%{acct}</strong> fiókját. Ez a következőket okozza:'
           silence_html: 'Arra készülsz, hogy <strong>korlátozd</strong> <strong>@%{acct}</strong> fiókját. Ez a következőket okozza:'
           suspend_html: 'Arra készülsz, hogy <strong>felfüggeszd</strong> <strong>@%{acct}</strong> fiókját. Ez a következőket okozza:'
         actions:
           delete_html: Sértő bejegyzések eltávolítása
+          disable_html: A felhasználó nem fogja tudni használni a fiókját, de nem lesz törölve és a tartalmai sem lesznek elrejtve
           mark_as_sensitive_html: Sértő bejegyzések médiatartalmainak érzékenyként történő megjelölése
+          none_html: Figyelmeztetés küldése a felhasználónak egyéb következmény nélkül
+          sensitive_html: A felhasználó minden médiamellékletének kényszerített megjelölése érzékenyként
           silence_html: A(z) <strong>@%{acct}</strong> fiók elérésének jelentős korlátozása azáltal, hogy a profilja és a tartalmai csak azoknak lesz látható, akik követik vagy kézileg rákeresnek
           suspend_html: "<strong>@%{acct}</strong> felfüggesztése a profil és tartalmainak elérhetetlenné tételével, a fiókkal való interakció ellehetetlenítésével"
         close_report: 'Bejelentés #%{id} megjelölése megoldottként'
@@ -1193,6 +1264,10 @@ hu:
           unprocessed:
             title: A kiszolgáló még nem ellenőrizte az Elasticsearch konfigurációját
         media_privacy:
+          error:
+            title: Hiba történt a kiszolgálód média-adatvédelmének ellenőrzése során
+          ok:
+            title: A kiszolgálód média-adatvédelme biztonságos
           pending:
             lead:
               upload_check_privacy_error_html: A webkiszolgáló hibásan van beállítva
@@ -1274,6 +1349,7 @@ hu:
         preamble: A felhasználók által előállított tartalom Mastodonon való tárolásának szabályozása.
         title: Tartalom megtartása
       crawlers:
+        preamble: Add meg, hogy a (jól viselkedő) botok – például a keresőmotorok indexelői – hogyan léphetnek kapcsolatba a Mastodon-kiszolgálóddal. A rosszindulatú botok figyelmen kívül hagyhatják ezeket a beállításokat, ezért azokat hálózati szinten kell tiltani.
         title: Keresőrobot-vezérlők
       default_noindex:
         desc_html: Azokat a felhasználókat érinti, akik nem módosították ezt a beállítást
@@ -1565,7 +1641,7 @@ hu:
         disable: Befagyasztás
         mark_as_sensitive: Megjelelölés érzénykenként
         none: Figyelmeztetés
-        sensitive: Kényes
+        sensitive: Érzékeny
         silence: Korlátozás
         suspend: Felfüggesztés
       edit_preset: Konzervválasz szerkesztése
@@ -1739,6 +1815,7 @@ hu:
       correct_email: Cím javítása
       email_below_hint_html: Nézd meg a levélszemét mappát, vagy kérj egy újat. Módosíthatod az e-mail-címet, ha az hibás.
       email_settings_hint_html: A Mastodon használatának megkezdéséhez kattints a(z) %{email} címre küldött hivatkozásra. Itt fogunk várni.
+      email_settings_hint_wait_html: 'A jelentkezésed jóváhagyásra vár. Hamarosan kapnod kell egy e-mailt erre a címre: %{email}. Ha megkapod, akkor kattints a benne lévő hivatkozásra a Mastodon használatának megkezdéséhez. Itt várunk.'
       link_not_received: Nem kaptad meg a hivatkozást?
       new_confirmation_instructions_sent: Néhány perc múlva új e-mailt fogsz kapni a megerősítési hivatkozással.
       title: Bejövő postaláda ellenőrzése
@@ -1787,6 +1864,13 @@ hu:
     lime: Lime
     orange: Narancs
     pink: Rózsaszín
+  commissions:
+    errors:
+      note_has_link: A tájékoztató szöveg nem tartalmazhat linket. A linket a link mezőbe írd.
+      note_too_long: A tájékoztató szöveg legfeljebb %{limit} karakter lehet.
+      status_invalid: Válassz a nyitva, zárva és rejtett közül.
+      url_invalid: A link csak érvényes http:// vagy https:// cím lehet.
+      url_too_long: A link legfeljebb %{limit} karakter lehet.
   contrast:
     auto: Automatikus
     high: Magas
@@ -2133,7 +2217,7 @@ hu:
       action: Kattints a megjelenítéshez
       confirm_visit: Biztos, hogy megnyitod ezt a hivatkozást?
       hide_button: Elrejtés
-      label: Lehet, hogy kényes tartalom
+      label: Lehet, hogy érzékeny tartalom
   lists:
     errors:
       limit: Elérted a listák maximális számát
@@ -2193,6 +2277,15 @@ hu:
     carry_blocks_over_text: 'Ez a felhasználó elköltözött innen: %{acct}, korábban letiltottad.'
     carry_mutes_over_text: 'Ez a felhasználó elköltözött innen: %{acct}, korábban lenémítottad.'
     copy_account_note_text: 'Ez a fiók elköltözött innen: %{acct}, itt vannak az előző megjegyzéseid róla:'
+  name_tags:
+    errors:
+      event_ended: Ez az esemény már véget ért.
+      events_unavailable: Az események nem érhetők el.
+      invalid_expiry: A lejárat csak jövőbeli dátum lehet, legfeljebb egy évre előre.
+      participation_required: Előbb jelöld meg az eseményt az „Érdekel” vagy a „Részt veszek” gombbal.
+      short_tag_required: Ennek a zárt eseménynek a szervezője nem adott meg rövidített nevet, ezért nem jeleníthető meg a nevedben. Adj meg helyette saját szöveget.
+      text_blank: Add meg a név-címke szövegét.
+      text_too_long: A név-címke legfeljebb %{limit} karakter lehet.
   navigation:
     toggle_menu: Menü be/ki
   notification_fallbacks:
@@ -2318,9 +2411,11 @@ hu:
     privacy_hint_html: Szabályozd, hogy mások számára miket szeretnél nyilvánosságra hozni. Az emberek érdekes profilokat és nagyszerű alkalmazásokat fedezhetnek fel, amikor böngésznek mások követései között és látják, hogy mely alkalmazásokból tesznek közzé bejegyzéseket, de az is lehet, hogy inkább elrejtenéd ezeket az infókat.
     reach: Elérés
     reach_hint_html: Szabályozd, hogy szeretnéd-e, hogy új emberek felfedezzenek és kövessenek. Szeretnéd, hogy a bejegyzéseid megjelenjenek a Felfedezés képernyőn? Szeretnéd, hogy mások is lássanak téged a követési ajánlataikban? Szeretnéd automatikusan elfogadni az összes új követőt vagy egyesével szabályozni mindegyiket?
+    relays_hint_html: Továbbá feliratkozhatsz előre beállított továbbítókra, melyek szélesebb közösséggel osztják meg a nyilvános bejegyzéseidet a födiverzumban.
     search: Keresés
     search_hint_html: Irányítsd, hogyan találjanak meg. Szeretnéd, hogy az emberek megtaláljanak az alapján, amiről nyilvános bejegyzést írtál? Szeretnéd, hogy a Mastodonon kívüli emberek megtalálják a profilodat, amikor az interneten keresnek? Ne feledd, hogy a nyilvános információk esetében nem garantálható az összes keresőmotorból való teljes kizárás.
     title: Adatvédelem és elérés
+    view_relays: Saját továbbítók kezelése
   privacy_policy:
     title: Adatvédelmi irányelvek
   reactions:
@@ -2352,6 +2447,8 @@ hu:
     remove_selected_follows: Kiválasztottak követésének abbahagyása
     status: Fiók állapota
   relay_preferences:
+    explanation_html: Ezek olyan továbbítók, melyekhez a(z) %{domain} kapcsolódhat. <strong>A Födiverzum továbbítói segíthetnek abban, hogy a nyilvános bejegyzéseid nagyobb közönséget érjenek el.</strong> Ha feliratkozol egy továbbítóra, akkor a <strong>nyilvános</strong> bejegyzéseid meg lesznek osztva a továbbítóval, amely továbboszthatja őket. Más bejegyzések nem kerülnek a továbbítókhoz.
+    opt_in: Feliratkozás a megosztáshoz
     relay: Továbbító
     title: Továbbító beállításai
   remote_follow:
@@ -2455,6 +2552,78 @@ hu:
     preamble: Ha blokkolsz egy domaint, vagy ha a moderátorok úgy döntenek, hogy blokkolnak egy távoli kiszolgálót, akkor követőket és követéseket veszíthetsz. Amikor ez megtörténik, akkor letöltheted a megszakadt kapcsolatokat, hogy átvizsgáld őket, és esetleg egy másik kiszolgálón importáld őket.
     purged: A kiszolgáló információit a kiszolgálód rendszergazdái véglegesen eltávolították.
     type: Esemény
+  standing:
+    active_strikes:
+      one: Aktív szabálysértések (%{count})
+      other: Aktív szabálysértések (%{count})
+    admin:
+      appeal_on_revoked_strike: A figyelmeztetés már visszavonva
+      back_to_account: Vissza a fiókhoz
+      expire_now: Lejáratás most
+      expired_now: A figyelmeztetés lejárt, már nem számít bele a fiók állapotába.
+      expiry_updated: A figyelmeztetés lejárata módosult.
+      headline_html: 'Állapot: %{level} (%{points} pont)'
+      invalid_expiry: Mai napnál későbbi, legfeljebb 10 évvel későbbi dátumot válassz.
+      issued_by: 'Kiadta:'
+      log:
+        changed: 'A(z) #%{strike} figyelmeztetés (%{action}) lejárata módosult'
+        expired_now: 'A(z) #%{strike} figyelmeztetés (%{action}) azonnal lejáratva'
+        from: 'erről:'
+        revoked: 'A(z) #%{strike} figyelmeztetés (%{action}, kiadva: %{date}) visszavonva'
+        to: 'erre:'
+      never_expire: Soha ne járjon le
+      new_expiry: Új lejárati dátum
+      no_active_strikes: Ennek a fióknak nincs aktív szabálysértése.
+      no_inactive_strikes: Ennek a fióknak nincs lejárt, visszavont vagy fellebbezéssel elfogadott szabálysértése.
+      reason_required: A visszavonáshoz legfeljebb 500 karakteres indoklás kell.
+      restrictions_note: A visszavonás és a lejáratás csak a fiók állapotát érinti. Az érvényben lévő korlátozás, felfüggesztés vagy befagyasztás megmarad, amíg a szokásos fiókműveletekkel fel nem oldod.
+      revocation_reason: 'Indoklás:'
+      revoke: Figyelmeztetés visszavonása
+      revoked: A figyelmeztetés visszavonva, már nem számít bele a fiók állapotába.
+      revoked_by: 'visszavonta:'
+      save_expiry: Lejárat mentése
+      title: "%{acct} fiókállapota"
+      view_standing: Fiókállapot megtekintése
+      expires_in_days: A fiók állapotába ennyi ideig számít bele
+      expires_in_days_hint: Csak a felhasználónak mutatott állapotszintet érinti, érvényben lévő korlátozást vagy felfüggesztést nem old fel. Bekerül a naplóba.
+      expiry_days:
+        one: "%{count} nap"
+        other: "%{count} nap"
+      expiry_default:
+        one: Alapértelmezett (%{count} nap)
+        other: Alapértelmezett (%{count} nap)
+      expiry_default_never: Alapértelmezett (nem jár le)
+      expiry_logged: 'A fiók állapotába eddig számít bele:'
+      expiry_never: Soha nem jár le
+    details: Részletek
+    expired_on: 'Lejárt: %{date}'
+    expiry_note: A lejárat csak az itt mutatott szintet érinti, a ténylegesen érvényben lévő korlátozásokat (némítás, felfüggesztés) nem oldja fel automatikusan.
+    expires_on: 'Lejár: %{date}'
+    headline_html: 'A fiókod állapota: %{level}'
+    inactive_strikes:
+      one: Lejárt szabálysértések (%{count})
+      other: Lejárt szabálysértések (%{count})
+    ladder_label: Fiókállapot-szintek
+    levels:
+      at_risk:
+        description: Súlyos aktív szabálysértéseid vannak. Egy újabb szabálysértés a fiókod felfüggesztéséhez vezethet.
+        title: Veszélyben
+      good:
+        description: Nincs aktív szabálysértésed. Köszönjük, hogy betartod a szabályokat!
+        title: Rendben
+      limited:
+        description: Több aktív szabálysértésed van, vagy a moderátorok korlátozták a fiókodat. További szabálysértések szigorúbb lépéshez vezethetnek.
+        title: Korlátozott
+      suspended:
+        description: A moderátorok felfüggesztették vagy befagyasztották a fiókodat.
+        title: Felfüggesztett
+      warned:
+        description: Aktív figyelmeztetésed van. További szabálysértések a fiókod korlátozásához vezethetnek.
+        title: Figyelmeztetett
+    never_expires: Nem jár le
+    no_active_strikes: Nincs aktív szabálysértésed.
+    no_inactive_strikes: Nincs lejárt szabálysértésed.
+    revoked: Visszavonva
   statuses:
     attached:
       audio:
@@ -2673,9 +2842,9 @@ hu:
       subject:
         delete_statuses: A(z) %{acct} fiók bejegyzései eltávolításra kerültek
         disable: A fiókodat %{acct} befagyasztották
-        mark_statuses_as_sensitive: Bejegyzéseidet a %{acct} szerveren érzékenyek jelölték
+        mark_statuses_as_sensitive: A(z) %{acct} kiszolgálón lévő bejegyzéseidet érzékenynek jelölték
         none: Figyelmeztetés a %{acct} fióknak
-        sensitive: Bejegyzéseidet a %{acct} szerveren mostantól érzékenynek jelöljük
+        sensitive: A(z) %{acct} kiszolgálón lévő bejegyzéseidet mostantól érzékenynek fogják jelölni
         silence: A fiókodat %{acct} korlátozták
         suspend: A fiókodat %{acct} felfüggesztették
       title:

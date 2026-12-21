@@ -62,6 +62,22 @@ RSpec.describe LocalEvent do
       expect(Fabricate.build(:local_event, url: '  ')).to be_valid
     end
 
+    it 'rejects javascript: and data: links' do
+      [
+        'javascript:alert(1)',
+        'JavaScript:alert(1)',
+        '  javascript:alert(1)',
+        'javascript://example.com/%0Aalert(1)',
+        'data:text/html,<script>alert(1)</script>',
+        'data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==',
+      ].each do |url|
+        event = Fabricate.build(:local_event, url: url)
+
+        expect(event).to_not be_valid, "expected #{url.inspect} to be rejected"
+        expect(event.errors.details[:url]).to include(error: :invalid)
+      end
+    end
+
     it 'rejects unknown visibilities' do
       expect(Fabricate.build(:local_event, visibility: 'unlisted')).to_not be_valid
     end
@@ -80,6 +96,46 @@ RSpec.describe LocalEvent do
       Fabricate.times(2, :local_event, account: account)
 
       expect(Fabricate.build(:local_event, account: account)).to_not be_valid
+    end
+  end
+
+  describe 'short tag' do
+    def short_tag_for(value)
+      Fabricate.build(:local_event, short_tag: value).short_tag
+    end
+
+    it 'collapses whitespace and line breaks and trims the ends' do
+      expect(short_tag_for("  MFF \n\t 2026  ")).to eq 'MFF 2026'
+    end
+
+    it 'removes control and bidirectional formatting characters' do
+      expect(short_tag_for("M\u0000F\u0007F")).to eq 'M F F'
+      expect(short_tag_for("\u202EFFM\u202C")).to eq 'FFM'
+      expect(short_tag_for("MFF\u2066x\u2069")).to eq 'MFF x'
+    end
+
+    it 'removes the name tag prefix' do
+      expect(short_tag_for("\u{1F51C} MFF")).to eq 'MFF'
+      expect(short_tag_for("MFF\u{1F51C}")).to eq 'MFF'
+    end
+
+    it 'keeps other emoji and accented letters' do
+      expect(short_tag_for('🐾 Őszi')).to eq '🐾 Őszi'
+    end
+
+    it 'is nil when blank or left out' do
+      expect(short_tag_for(" \n\u{1F51C} ")).to be_nil
+      expect(short_tag_for(nil)).to be_nil
+      expect(Fabricate(:local_event).short_tag).to be_nil
+    end
+
+    it 'allows at most twelve characters after normalizing' do
+      expect(Fabricate.build(:local_event, short_tag: 'A' * 12)).to be_valid
+      expect(Fabricate.build(:local_event, short_tag: "  #{'A' * 12}  ")).to be_valid
+
+      event = Fabricate.build(:local_event, short_tag: 'A' * 13)
+      expect(event).to_not be_valid
+      expect(event.errors[:short_tag]).to be_present
     end
   end
 
@@ -120,6 +176,27 @@ RSpec.describe LocalEvent do
         event.id => { 'interested' => 2, 'going' => 1 },
         other.id => { 'interested' => 0, 'going' => 0 }
       )
+    end
+  end
+
+  describe '#safe_url' do
+    it 'is the URL for http(s) links' do
+      expect(Fabricate.build(:local_event, url: 'https://example.com/meet').safe_url).to eq 'https://example.com/meet'
+      expect(Fabricate.build(:local_event, url: 'http://example.com/meet').safe_url).to eq 'http://example.com/meet'
+    end
+
+    it 'is nil without a URL' do
+      expect(Fabricate.build(:local_event, url: nil).safe_url).to be_nil
+    end
+
+    it 'is nil for other schemes, even when stored without validation' do
+      event = Fabricate(:local_event)
+
+      %w(javascript:alert(1) data:text/html,hi ftp://example.com/file).each do |url|
+        event.update_column(:url, url)
+
+        expect(event.reload.safe_url).to be_nil
+      end
     end
   end
 

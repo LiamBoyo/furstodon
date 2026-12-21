@@ -1,0 +1,21 @@
+- if can?(:remove_name_tag, account) && account.name_tag_text.present?
+  %hr.spacer/
+
+  %h3= t('admin.accounts.name_tag.title')
+
+  %p
+    %strong #{LocalEvent::NAME_TAG_PREFIX} #{account.name_tag_text}
+    - if account.name_tag_source == :event
+      = t('admin.accounts.name_tag.from_event')
+      - if account.name_tag_local_event_id && LocalEventsFeature.enabled_for?(current_user)
+        = link_to t('admin.accounts.name_tag.view_event'), admin_local_event_path(account.name_tag_local_event_id)
+    - else
+      = t('admin.accounts.name_tag.custom')
+    - if account.name_tag_expires_at
+      %br/
+      - if account.name_tag_active?
+        = t('admin.accounts.name_tag.expires_at', date: l(account.name_tag_expires_at))
+      - else
+        = t('admin.accounts.name_tag.expired')
+
+  = link_to t('admin.accounts.name_tag.remove'), admin_account_name_tag_path(account.id), method: :delete, class: 'button button--destructive', data: { confirm: t('admin.accounts.are_you_sure') }

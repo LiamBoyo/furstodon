@@ -13,6 +13,23 @@ on:
       - main
       - upgrade-5.0
       - events
+      - events-profile
+      - name-tags
+      - commissions
+      - events-social
+      - events-feed-polish
+      - events-feed-polish-2
+      - events-feed-always
+      - events-everywhere
+      - account-standing
+      - standing-menu
+      - paw-favourite
+      - stories-core
+      - upgrade-5.0.1
+      - upgrade-5.0.2
+      - upgrade-5.0.4
+      - stories-api
+      - double-tap-like
   workflow_dispatch:
 
 permissions:

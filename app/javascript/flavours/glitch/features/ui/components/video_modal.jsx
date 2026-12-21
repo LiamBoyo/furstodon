@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 
 import { getAverageFromBlurhash } from 'flavours/glitch/blurhash';
 import { Footer } from 'flavours/glitch/features/picture_in_picture/components/footer';
-import { Video } from 'flavours/glitch/features/video';
+import { LikeableVideo } from 'flavours/glitch/features/video/likeable_video'; // Furstodon
 
 const mapStateToProps = (state, { statusId }) => ({
   status: state.getIn(['statuses', statusId]),
@@ -50,7 +50,8 @@ class VideoModal extends ImmutablePureComponent {
     return (
       <div className='modal-root__modal video-modal'>
         <div className='video-modal__container'>
-          <Video
+          <LikeableVideo
+            statusId={this.props.statusId}
             preview={media.get('preview_url')}
             frameRate={media.getIn(['meta', 'original', 'frame_rate'])}
             blurhash={media.get('blurhash')}

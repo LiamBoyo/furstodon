@@ -32,7 +32,7 @@ import { uploadCompose } from '../../actions/compose';
 import { clearHeight } from '../../actions/height_cache';
 import { fetchServer, fetchServerTranslationLanguages } from '../../actions/server';
 import { expandHomeTimeline } from '../../actions/timelines';
-import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain } from '../../initial_state';
+import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain, furstodonEventsEnabled } from '../../initial_state';
 
 import { minimizeComposerToggle, openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 
@@ -47,6 +47,9 @@ import {
   Status,
   KeyboardShortcuts,
   FriendFinder,
+  LocalEvents,
+  LocalEventDetail,
+  LocalEventEditor,
   Firehose,
   AccountTimeline,
   AccountGallery,
@@ -97,6 +100,7 @@ import { CustomHomepage } from 'flavours/glitch/features/custom_homepage';
 import '../../components/status';
 import { getNavigationSkipLinkId, SkipLinks } from './components/skip_links';
 import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
+import { openInlineSearch } from '@/flavours/glitch/reducers/slices/navigation';
 
 const messages = defineMessages({
   beforeUnload: { id: 'ui.beforeunload', defaultMessage: 'Your draft will be lost if you leave Mastodon.' },
@@ -154,8 +158,9 @@ class SwitchingColumnsArea extends PureComponent {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
   	  const modifier = isRtlLayout ? -1 : 1;
+      const scroller = this.node.querySelector('main');
 
-  	  scrollRight(this.node, (this.node.scrollWidth - this.node.clientWidth) * modifier);
+  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
   	}
   }
 
@@ -238,6 +243,11 @@ class SwitchingColumnsArea extends PureComponent {
 
             <WrappedRoute path='/bookmarks' component={BookmarkedStatuses} content={children} />
             <WrappedRoute path='/friend_finder' component={FriendFinder} content={children} />
+            {/* Furstodon: local events, only when FURSTODON_EVENTS_ENABLED allows them */}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events' exact component={LocalEvents} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/new' exact component={LocalEventEditor} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/:slug/edit' exact component={LocalEventEditor} content={children} /> : null}
+            {furstodonEventsEnabled ? <WrappedRoute path='/events/:slug' exact component={LocalEventDetail} content={children} /> : null}
 
             <WrappedRoute path='/start/profile' exact component={OnboardingProfile} content={children} />
             <WrappedRoute path={['/start', '/start/follows']} exact component={OnboardingFollows} content={children} />
@@ -533,9 +543,12 @@ class UI extends PureComponent {
     e.preventDefault();
 
     const searchField = this.node.querySelector('[data-main-search="true"]');
+    const isMiniNavVisible = this.node.querySelector('[data-mini-nav]')?.checkVisibility();
 
     if (searchField?.checkVisibility()) {
       searchField.focus();
+    } else if (isMiniNavVisible) {
+      this.props.dispatch(openInlineSearch());
     } else {
       this.props.history.push('/search', { focusTarget: FOCUS_TARGET.SEARCH });
     }

@@ -16,7 +16,7 @@ RSpec.describe LocalEventPolicy do
     end
   end
 
-  permissions :index? do
+  permissions :index?, :create? do
     it 'permits signed-in users only' do
       expect(policy).to permit(stranger, LocalEvent)
       expect(policy).to_not permit(nil, LocalEvent)
@@ -72,11 +72,6 @@ RSpec.describe LocalEventPolicy do
   end
 
   permissions :create? do
-    it 'permits local signed-in users' do
-      expect(policy).to permit(stranger, LocalEvent)
-      expect(policy).to_not permit(nil, LocalEvent)
-    end
-
     it 'denies accounts barred from creating events' do
       Fabricate(:local_event_creation_block, account: stranger)
 

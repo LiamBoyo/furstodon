@@ -62,6 +62,7 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
       include_statuses: get_param('include_statuses'),
       warning_preset_id: get_param('warning_preset_id'),
       include_rule_violations: get_param('include_rule_violations'),
+      expires_in_days: get_param('expires_in_days'), # Furstodon
     }
   end
 

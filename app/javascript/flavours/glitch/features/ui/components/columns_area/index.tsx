@@ -3,6 +3,7 @@ import { useCallback, useRef } from 'react';
 import classNames from 'classnames';
 
 import { ComposeButton } from '@/flavours/glitch/features/compose/trigger';
+import { UpcomingEventsAside } from '@/flavours/glitch/features/local_events/components/upcoming_events_aside';
 import { NavigationPanel } from '@/flavours/glitch/features/navigation_panel';
 import { MobileNavigation } from '@/flavours/glitch/features/navigation_panel/mobile_nav';
 import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
@@ -68,12 +69,15 @@ export const ColumnsArea: React.FC<{
         {isMobile ? <MobileNavigation /> : <ComposeButton />}
 
         <main className={classes.main}>{children}</main>
+
+        {/* Furstodon: "Upcoming events" card in the otherwise empty third column */}
+        <UpcomingEventsAside className={classes.aside} />
       </div>
     );
   }
 
   return (
-    <main
+    <div
       ref={ref}
       className={multiColClasses.root}
       data-collapsed={isSidebarCollapsed}
@@ -89,9 +93,11 @@ export const ColumnsArea: React.FC<{
           shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         />
       </div>
-      {multiColScrollSensor.sensor}
       <ComposeButton />
-      <MultiColumnContent>{children}</MultiColumnContent>
-    </main>
+      <main className={multiColClasses.main}>
+        {multiColScrollSensor.sensor}
+        <MultiColumnContent>{children}</MultiColumnContent>
+      </main>
+    </div>
   );
 };

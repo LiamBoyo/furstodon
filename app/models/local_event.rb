@@ -9,6 +9,7 @@
 #  ends_at     :datetime
 #  hidden_at   :datetime
 #  location    :string           default(""), not null
+#  short_tag   :string
 #  slug        :string           not null
 #  starts_at   :datetime         not null
 #  title       :string           not null
@@ -27,9 +28,18 @@ class LocalEvent < ApplicationRecord
   LOCATION_LENGTH_LIMIT = 255
   URL_LENGTH_LIMIT = 2_048
   SLUG_LENGTH_LIMIT = 80
+  SHORT_TAG_LENGTH_LIMIT = 12
+  # The name tag prefix, which is added when the tag is shown
+  NAME_TAG_PREFIX = "\u{1F51C}"
+  # Control characters and bidirectional formatting characters, which could
+  # be used to garble the surrounding text
+  UNSAFE_TEXT_CHARACTERS = /[\p{Cc}\u200E\u200F\u202A-\u202E\u2066-\u2069]/
   UPCOMING_PER_ACCOUNT_LIMIT = 20
   RESERVED_SLUGS = %w(new edit).freeze
   SLUG_FORMAT = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
+  SAFE_URL_FORMAT = %r{\Ahttps?://}i
+  # Changes that affect the name tags taken from an event
+  NAME_TAG_ATTRIBUTES = %w(title short_tag starts_at ends_at visibility hidden_at slug).freeze
 
   belongs_to :account
 
@@ -42,12 +52,18 @@ class LocalEvent < ApplicationRecord
   normalizes :description, :location, with: ->(value) { value.to_s.strip }, apply_to_nil: true
   normalizes :title, with: ->(value) { value.strip }
   normalizes :url, with: ->(value) { value.strip.presence }
+  normalizes :short_tag, with: ->(value) { normalize_short_tag(value) }
 
   before_validation :generate_slug, on: :create
+
+  # Furstodon name tags: keep the tags taken from this event in line with it
+  after_update_commit :sync_name_tags, if: :name_tag_relevant_change?
+  after_destroy_commit :clear_name_tags
 
   validates :title, presence: true, length: { maximum: TITLE_LENGTH_LIMIT }
   validates :description, length: { maximum: DESCRIPTION_LENGTH_LIMIT }
   validates :location, length: { maximum: LOCATION_LENGTH_LIMIT }
+  validates :short_tag, length: { maximum: SHORT_TAG_LENGTH_LIMIT }, allow_nil: true
   validates :url, url: true, length: { maximum: URL_LENGTH_LIMIT }, allow_nil: true
   validates :starts_at, presence: true
   validates :slug, presence: true, uniqueness: true, format: { with: SLUG_FORMAT }, exclusion: { in: RESERVED_SLUGS }
@@ -76,6 +92,11 @@ class LocalEvent < ApplicationRecord
     invitations.exists?(account_id: account.id)
   end
 
+  # The URL when it may be used as a link target (http or https), nil otherwise
+  def safe_url
+    url if url.present? && SAFE_URL_FORMAT.match?(url)
+  end
+
   def to_log_human_identifier
     title
   end
@@ -99,6 +120,17 @@ class LocalEvent < ApplicationRecord
     counts
   end
 
+  # Plain text on one line: without control or bidirectional formatting
+  # characters and the name tag prefix, whitespace collapsed; nil when blank.
+  def self.normalize_short_tag(value)
+    value.to_s
+      .gsub(UNSAFE_TEXT_CHARACTERS, ' ')
+      .delete(NAME_TAG_PREFIX)
+      .gsub(/[[:space:]]+/, ' ')
+      .strip
+      .presence
+  end
+
   # Turns a title into a slug: lowercase ASCII, digits and single dashes.
   def self.slug_base_for(title)
     base = I18n.transliterate(title.to_s, locale: :en).parameterize[0, SLUG_LENGTH_LIMIT].to_s.delete_suffix('-')
@@ -109,6 +141,18 @@ class LocalEvent < ApplicationRecord
 
   private
 
+  def name_tag_relevant_change?
+    saved_changes.keys.intersect?(NAME_TAG_ATTRIBUTES)
+  end
+
+  def sync_name_tags
+    Account.sync_event_name_tags(self)
+  end
+
+  def clear_name_tags
+    Account.clear_event_name_tags(id)
+  end
+
   def generate_slug
     return if slug.present? || title.blank?
 
@@ -118,7 +162,7 @@ class LocalEvent < ApplicationRecord
     self.slug = if taken.exclude?(base)
                   base
                 else
-                  suffix = (2..taken.size + 2).find { |n| taken.exclude?("#{base}-#{n}") }
+                  suffix = (2..(taken.size + 2)).find { |n| taken.exclude?("#{base}-#{n}") }
                   "#{base}-#{suffix}"
                 end
   end

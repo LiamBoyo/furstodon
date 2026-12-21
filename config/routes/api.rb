@@ -208,6 +208,7 @@ namespace :api, format: false do
         resources :featured_tags, only: :index
         resources :endorsements, only: :index
         resources :email_subscriptions, only: :create
+        resources :local_events, only: :index # Furstodon
       end
 
       resources :collections, only: [:index]
@@ -328,10 +329,45 @@ namespace :api, format: false do
       end
     end
 
+    # Furstodon: local, non-federated events. The settings route comes first,
+    # so it is not taken for an event slug.
+    namespace :local_events do
+      resource :profile_settings, only: [:show, :update]
+    end
+
+    # Furstodon: local, non-federated stories. The fixed routes come first, so
+    # they are not taken for a story id.
+    namespace :furstodon do
+      scope 'stories/lists/:list_type', module: :story_lists, as: :story_list, constraints: { list_type: /close_friends|hidden/ } do
+        resources :accounts, only: [:index, :create, :destroy]
+        resources :candidates, only: :index
+        resource :summary, only: :show
+      end
+
+      resources :stories, only: [:show, :create, :destroy] do
+        get :tray, on: :collection
+
+        scope module: :stories do
+          resource :media, only: :show, controller: 'media'
+          resource :view, only: :create
+          resource :report, only: :create
+          resources :viewers, only: :index
+          delete 'tags/me', to: 'tags#destroy', as: :own_tag
+        end
+      end
+    end
+
+    # Furstodon: the current account's local name tag
+    resource :name_tag, only: [:show, :update, :destroy]
+
+    # Furstodon: the current account's local commission status
+    resource :commission, only: [:show, :update, :destroy]
+
     # Furstodon: local, non-federated events
     resources :local_events, only: [:index, :show, :create, :update, :destroy], param: :slug do
       resource :participation, only: [:create, :destroy], controller: 'local_events/participations'
       resources :participants, only: [:index], controller: 'local_events/participants'
+      resources :followed_participants, only: [:index], controller: 'local_events/followed_participants'
       resources :invitations, only: [:index, :create, :destroy], controller: 'local_events/invitations', param: :account_id
     end
   end

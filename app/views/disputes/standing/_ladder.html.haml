@@ -1,0 +1,7 @@
+-# Furstodon: the standing levels from best to worst, current one marked
+%ol.account-standing__ladder{ 'aria-label': t('standing.ladder_label') }
+  - StandingFeature::LEVELS.each_with_index do |level, index|
+    - current = index == standing.level_index
+    %li{ class: ['account-standing__step', "account-standing__step--#{level}", ('account-standing__step--current' if current), ('account-standing__step--reached' if index < standing.level_index)], 'aria-current': ('step' if current) }
+      %span.account-standing__step__marker{ 'aria-hidden': 'true' }
+      %span.account-standing__step__label= t("standing.levels.#{level}.title")

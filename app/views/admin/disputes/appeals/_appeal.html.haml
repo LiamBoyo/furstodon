@@ -19,3 +19,4 @@
       %span.information-badge.reject= t('admin.strikes.appeal_rejected')
     - else
       %span.information-badge.limit= t('admin.strikes.appeal_pending')
+      = render 'disputes/standing/revoked_appeal_notice', strike: appeal.strike

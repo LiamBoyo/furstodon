@@ -7,6 +7,7 @@ import { useHistory } from 'react-router-dom';
 import { replyComposeById } from '@/flavours/glitch/actions/compose_typed';
 import { StatusReblogButton } from '@/flavours/glitch/components/status/action_bar';
 import { useStatusIcons } from '@/flavours/glitch/components/status/hooks';
+import { favouriteButtonClassName } from '@/flavours/glitch/components/status/paw_favourite'; // Furstodon
 import OpenInNewIcon from '@/material-icons/400-24px/open_in_new.svg?react';
 import { openModal } from 'flavours/glitch/actions/modal';
 import { IconButton } from 'flavours/glitch/components/icon_button';
@@ -20,7 +21,7 @@ import { useAppSelector, useAppDispatch } from 'flavours/glitch/store';
 const messages = defineMessages({
   reply: { id: 'status.reply', defaultMessage: 'Reply' },
   replyAll: { id: 'status.replyAll', defaultMessage: 'Reply to thread' },
-  open: { id: 'status.open', defaultMessage: 'Expand this status' },
+  open: { id: 'status.open', defaultMessage: 'Expand this post' },
 });
 
 type GetStatusSelector = (
@@ -86,7 +87,6 @@ export const Footer: React.FC<{
   return (
     <div className='picture-in-picture__footer'>
       <IconButton
-        className='status__action-bar-button'
         title={reply.title}
         active={reply.active}
         icon='reply'
@@ -95,12 +95,12 @@ export const Footer: React.FC<{
         counter={reply.counter}
       />
 
-      <StatusReblogButton statusId={statusId}>
+      <StatusReblogButton statusId={statusId} className='boost-button'>
         {status.get('reblogs_count') as number}
       </StatusReblogButton>
 
       <IconButton
-        className='status__action-bar-button star-icon'
+        className={favouriteButtonClassName} // Furstodon
         animate
         active={like.active}
         title={like.title}
@@ -112,7 +112,6 @@ export const Footer: React.FC<{
 
       {withOpenButton && (
         <IconButton
-          className='status__action-bar-button'
           title={intl.formatMessage(messages.open)}
           icon='external-link'
           iconComponent={OpenInNewIcon}

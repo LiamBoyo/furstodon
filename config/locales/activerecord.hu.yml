@@ -6,6 +6,7 @@ hu:
         description: Leírás
         ends_at: Vége
         location: Helyszín
+        short_tag: Rövidített név
         slug: Cím (URL)
         starts_at: Kezdés
         title: Cím

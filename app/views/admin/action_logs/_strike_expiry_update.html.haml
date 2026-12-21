@@ -1,0 +1,10 @@
+-# Furstodon: an admin changed a strike's standing expiry
+- changes = action_log.recorded_changes
+.log-entry__profile-changes
+  %p
+    = t("standing.admin.log.#{changes['mode'] == 'expire_now' ? 'expired_now' : 'changed'}", strike: changes['strike_id'], action: t(changes['strike_action'], scope: 'disputes.strikes.title_actions', default: changes['strike_action'].to_s))
+  %p
+    = t('standing.admin.log.from')
+    %strong= changes['from'].present? ? l(Time.zone.parse(changes['from'])) : t('standing.never_expires')
+    = t('standing.admin.log.to')
+    %strong= changes['to'].present? ? l(Time.zone.parse(changes['to'])) : t('standing.never_expires')

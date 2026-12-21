@@ -68,3 +68,22 @@
     border-radius: 0;
   }
 }
+
+// Furstodon: third column, holds the "Upcoming events" card on /home
+.aside {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+
+  // Same width as the "full" breakpoint in useBreakpoint: hidden when the
+  // three columns do not fit, even if the component were rendered
+  @media (width <= 1174px) {
+    display: none;
+  }
+}

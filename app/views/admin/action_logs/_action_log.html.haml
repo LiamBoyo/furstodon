@@ -5,7 +5,19 @@
     .log-entry__content
       .log-entry__title
         = action_log_title(action_log)
-        - if action_log.recorded_changes.present?
+        - if action_log.recorded_changes_format == 'furstodon_profile_1.0'
+          = render 'admin/action_logs/profile_changes', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_name_tag_1.0'
+          = render 'admin/action_logs/name_tag_changes', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_commission_1.0'
+          = render 'admin/action_logs/commission_changes', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_strike_expiry_1.0'
+          = render 'admin/action_logs/strike_expiry_changes', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_strike_expiry_update_1.0'
+          = render 'admin/action_logs/strike_expiry_update', action_log: action_log
+        - elsif action_log.recorded_changes_format == 'furstodon_strike_revoke_1.0'
+          = render 'admin/action_logs/strike_revocation', action_log: action_log
+        - elsif action_log.recorded_changes.present?
           = t(chain_multiple_translations(action_log))
 
       - if action_log.moderation_subscription_id.present?

@@ -1,0 +1,29 @@
+-# Furstodon: the account standing of an account, for staff
+- content_for :page_title do
+  = t('standing.admin.title', acct: @account.pretty_acct)
+
+- content_for :heading_actions do
+  = link_to t('standing.admin.back_to_account'), admin_account_path(@account.id), class: 'button button-secondary'
+
+.account-standing
+  .account-standing__summary{ class: "account-standing__summary--#{@standing.level}" }
+    %h2.account-standing__headline
+      = t('standing.admin.headline_html', level: content_tag(:strong, t("standing.levels.#{@standing.level}.title")), points: @standing.points)
+
+  = render 'disputes/standing/ladder', standing: @standing
+
+  %p.hint= t('standing.admin.restrictions_note')
+
+  %h3= t('standing.active_strikes', count: @standing.active_strikes.size)
+  - if @standing.active_strikes.empty?
+    %p.muted-hint= t('standing.admin.no_active_strikes')
+  - else
+    = render partial: 'admin/account_standings/strike', collection: @standing.active_strikes
+
+  %hr.spacer/
+
+  %h3= t('standing.inactive_strikes', count: @standing.inactive_strikes.size)
+  - if @standing.inactive_strikes.empty?
+    %p.muted-hint= t('standing.admin.no_inactive_strikes')
+  - else
+    = render partial: 'admin/account_standings/strike', collection: @standing.inactive_strikes

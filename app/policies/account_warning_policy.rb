@@ -6,7 +6,7 @@ class AccountWarningPolicy < ApplicationPolicy
   end
 
   def appeal?
-    target? && record.appeal_eligible?
+    target? && record.appeal_eligible? && !record.revoked? # Furstodon: revoked strikes need no appeal
   end
 
   private

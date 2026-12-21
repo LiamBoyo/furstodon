@@ -12,8 +12,10 @@
       = ff.input :aggregate_reblogs,
                  hint: I18n.t('simple_form.hints.defaults.setting_aggregate_reblogs'),
                  label: I18n.t('simple_form.labels.defaults.setting_aggregate_reblogs'),
-                 recommended: true,
+                 recommended: :recommended,
                  wrapper: :with_label
+
+  = render 'settings/preferences/other/stories', f: f
 
   %h2= t 'preferences.public_timelines'
 

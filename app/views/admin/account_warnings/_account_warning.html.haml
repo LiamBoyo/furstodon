@@ -17,12 +17,17 @@
           ·
           = t('admin.reports.report', id: account_warning.report_id)
 
+        - if StandingFeature.enabled?
+          ·
+          = render 'disputes/standing/expiry', account_warning: account_warning
+
         - if account_warning.overruled?
           ·
           %span.positive-hint= t('admin.strikes.appeal_approved')
         - elsif account_warning.appeal&.pending?
           ·
           %span.warning-hint= t('admin.strikes.appeal_pending')
+          = render 'disputes/standing/revoked_appeal_notice', strike: account_warning
         - elsif account_warning.appeal&.rejected?
           ·
           %span.negative-hint= t('admin.strikes.appeal_rejected')

@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 import { removePictureInPicture } from 'flavours/glitch/actions/picture_in_picture';
 import { Audio } from 'flavours/glitch/features/audio';
-import { Video } from 'flavours/glitch/features/video';
+import { LikeableVideo } from 'flavours/glitch/features/video/likeable_video'; // Furstodon
 import {
   useAppDispatch,
   useAppSelector,
@@ -55,7 +55,8 @@ export const PictureInPicture: React.FC = () => {
   switch (type) {
     case 'video':
       player = (
-        <Video
+        <LikeableVideo
+          statusId={statusId}
           src={src}
           startTime={currentTime}
           startVolume={volume}

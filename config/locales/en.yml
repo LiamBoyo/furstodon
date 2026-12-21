@@ -83,6 +83,15 @@ en:
         no_role: No role
         title: Change role for %{username}
       collections: Collections
+      commission:
+        reset: Reset commission status
+        reset_logged: 'Reset commission status, previously:'
+        reset_msg: Commission status reset.
+        statuses:
+          closed: 'Commissions: closed'
+          hidden: 'Commissions: hidden'
+          open: 'Commissions: open'
+        title: Commission status
       confirm: Confirm
       confirmed: Confirmed
       confirming: Confirming
@@ -159,6 +168,16 @@ en:
       moderation_notes: Moderation notes
       most_recent_activity: Most recent activity
       most_recent_ip: Most recent IP
+      name_tag:
+        custom: (custom text, no link)
+        expired: Expired, no longer shown.
+        expires_at: Shown until %{date}
+        from_event: (from an event)
+        remove: Remove name tag
+        removed_logged: 'Removed name tag:'
+        removed_msg: Name tag removed.
+        title: Name tag
+        view_event: View event
       no_account_selected: No accounts were changed as none were selected
       no_limits_imposed: No limits imposed
       no_role_assigned: No role assigned
@@ -169,6 +188,17 @@ en:
       previous_strikes_description_html:
         one: This account has <strong>one</strong> strike.
         other: This account has <strong>%{count}</strong> strikes.
+      profile_edit:
+        display_name: Display name
+        hint: Changes are saved as if the user had made them and are sent to other servers. They are recorded in the audit log with the old and new values.
+        new_value: New
+        note: Bio
+        old_value: Old
+        reason: Reason (only in the audit log)
+        reason_logged: 'Reason:'
+        title: Display name and bio
+        unchanged: Nothing was changed.
+        updated: Profile updated.
       promote: Promote
       protocol: Protocol
       public: Public
@@ -290,8 +320,13 @@ en:
         reject_user: Reject User
         remove_avatar_user: Remove Avatar
         remove_header_user: Remove Header
+        remove_name_tag_account: Remove Name Tag
         reopen_report: Reopen Report
         resend_user: Resend Confirmation Mail
+        reset_commission_account: Reset Commission Status
+        set_expiry_account_warning: Set Strike Expiry
+        revoke_account_warning: Revoke Strike
+        update_expiry_account_warning: Change Strike Expiry
         reset_password_user: Reset Password
         resolve_report: Resolve Report
         sensitive_account: Force-Sensitive Account
@@ -310,6 +345,7 @@ en:
         update_custom_emoji: Update Custom Emoji
         update_domain_block: Update Domain Block
         update_ip_block: Update IP rule
+        update_profile_account: Edit Profile of User
         update_report: Update Report
         update_status: Update Post
         update_tag: Update Hashtag
@@ -375,8 +411,13 @@ en:
         reject_user_html: "%{name} rejected sign-up from %{target}"
         remove_avatar_user_html: "%{name} removed %{target}'s avatar"
         remove_header_user_html: "%{name} removed %{target}'s header"
+        remove_name_tag_account_html: "%{name} removed the name tag of %{target}"
         reopen_report_html: "%{name} reopened report %{target}"
         resend_user_html: "%{name} resent confirmation email for %{target}"
+        reset_commission_account_html: "%{name} reset the commission status of %{target}"
+        set_expiry_account_warning_html: "%{name} set the standing expiry of a strike against %{target}"
+        revoke_account_warning_html: "%{name} revoked a strike against %{target}"
+        update_expiry_account_warning_html: "%{name} changed the standing expiry of a strike against %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
         resolve_report_html: "%{name} resolved report %{target}"
         sensitive_account_html: "%{name} marked %{target}'s media as sensitive"
@@ -396,6 +437,7 @@ en:
         update_custom_emoji_html: "%{name} updated emoji %{target}"
         update_domain_block_html: "%{name} updated domain block for %{target}"
         update_ip_block_html: "%{name} changed rule for IP %{target}"
+        update_profile_account_html: "%{name} edited the profile of %{target}"
         update_report_html: "%{name} updated report %{target}"
         update_status_html: "%{name} updated post by %{target}"
         update_tag_html: "%{name} changed %{target} settings to: "
@@ -867,6 +909,7 @@ en:
       open: Open event page
       organizer: Organizer
       participants: Interested or going
+      short_tag: Short name
       slug: Address
       starts_at: Starts
       title: Events
@@ -1822,6 +1865,13 @@ en:
     lime: Lime
     orange: Orange
     pink: Pink
+  commissions:
+    errors:
+      note_has_link: The note cannot contain links. Put the link in the link field.
+      note_too_long: The note can be at most %{limit} characters long.
+      status_invalid: Choose open, closed or hidden.
+      url_invalid: The link must be a valid http:// or https:// address.
+      url_too_long: The link can be at most %{limit} characters long.
   contrast:
     auto: Auto
     high: High
@@ -2228,6 +2278,15 @@ en:
     carry_blocks_over_text: This user moved from %{acct}, which you had blocked.
     carry_mutes_over_text: This user moved from %{acct}, which you had muted.
     copy_account_note_text: 'This user moved from %{acct}, here were your previous notes about them:'
+  name_tags:
+    errors:
+      event_ended: This event is already over.
+      events_unavailable: Events are not available.
+      invalid_expiry: The expiry date must be in the future and at most one year away.
+      participation_required: Mark the event as "interested" or "going" first.
+      short_tag_required: The organizer of this private event has not set a short name, so it cannot be shown in your name. Add your own text instead.
+      text_blank: Enter the text of the name tag.
+      text_too_long: The name tag can be at most %{limit} characters long.
   navigation:
     toggle_menu: Toggle menu
   notification_fallbacks:
@@ -2495,6 +2554,78 @@ en:
     preamble: You may lose follows and followers when you block a domain or when your moderators decide to suspend a remote server. When that happens, you will be able to download lists of severed relationships, to be inspected and possibly imported on another server.
     purged: Information about this server has been purged by your server's administrators.
     type: Event
+  standing:
+    active_strikes:
+      one: Active violations (%{count})
+      other: Active violations (%{count})
+    admin:
+      appeal_on_revoked_strike: The strike has already been revoked
+      back_to_account: Back to account
+      expire_now: Expire now
+      expired_now: The strike has expired and no longer counts towards the standing.
+      expiry_updated: The strike expiry has been changed.
+      headline_html: 'Standing: %{level} (%{points} points)'
+      invalid_expiry: Choose a date after today, at most 10 years ahead.
+      issued_by: 'Issued by'
+      log:
+        changed: 'Strike #%{strike} (%{action}), expiry changed'
+        expired_now: 'Strike #%{strike} (%{action}), expired now'
+        from: 'from'
+        revoked: 'Strike #%{strike} (%{action}, issued %{date}) revoked'
+        to: 'to'
+      never_expire: Never expire
+      new_expiry: New expiry date
+      no_active_strikes: This account has no active violations.
+      no_inactive_strikes: This account has no expired, revoked or appealed violations.
+      reason_required: A reason of at most 500 characters is required to revoke a strike.
+      restrictions_note: Revoking or expiring a strike only changes the standing. A limit, suspension or freeze in force stays until you lift it with the usual account actions.
+      revocation_reason: 'Reason:'
+      revoke: Revoke strike
+      revoked: The strike has been revoked and no longer counts towards the standing.
+      revoked_by: by
+      save_expiry: Save expiry
+      title: Account standing of %{acct}
+      view_standing: View account standing
+      expires_in_days: Counts towards the account standing for
+      expires_in_days_hint: Only changes the standing level the user sees, it never lifts a limit or suspension. Recorded in the audit log.
+      expiry_days:
+        one: "%{count} day"
+        other: "%{count} days"
+      expiry_default:
+        one: Default (%{count} day)
+        other: Default (%{count} days)
+      expiry_default_never: Default (never expires)
+      expiry_logged: 'Counts towards the account standing until:'
+      expiry_never: Never expires
+    details: Details
+    expired_on: Expired %{date}
+    expiry_note: Expiry only changes the standing shown here, it does not automatically lift a limit or suspension that is in force.
+    expires_on: Expires %{date}
+    headline_html: 'Your account is: %{level}'
+    inactive_strikes:
+      one: Expired violations (%{count})
+      other: Expired violations (%{count})
+    ladder_label: Account standing levels
+    levels:
+      at_risk:
+        description: You have serious active violations. Another one may get your account suspended.
+        title: At risk
+      good:
+        description: You have no active violations. Thank you for following the rules!
+        title: All good
+      limited:
+        description: You have several active violations, or the moderators have limited your account. Further violations may lead to stronger action.
+        title: Limited
+      suspended:
+        description: The moderators have suspended or frozen your account.
+        title: Suspended
+      warned:
+        description: You have an active warning. Further violations may lead to limits on your account.
+        title: Warned
+    never_expires: Never expires
+    no_active_strikes: You have no active violations.
+    no_inactive_strikes: You have no expired violations.
+    revoked: Revoked
   statuses:
     attached:
       audio:

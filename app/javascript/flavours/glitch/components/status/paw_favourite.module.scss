@@ -1,0 +1,33 @@
+// Furstodon: a short, subtle pop for the paw favourite button, in place of
+// the upstream heart burst. Off with reduced motion (the app setting or the
+// system preference).
+
+.pawPop {
+  transform-origin: center;
+}
+
+// The action bar clears its burst state when an animation whose name ends in
+// "heart-pop" ends, so this keyframe keeps that suffix.
+:global(.no-reduce-motion) [data-like-burst] .pawPop {
+  animation: paw-heart-pop 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.no-reduce-motion) [data-like-burst] .pawPop {
+    animation: none;
+  }
+}
+
+@keyframes paw-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

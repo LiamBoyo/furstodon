@@ -208,4 +208,39 @@ RSpec.describe AccountPolicy do
       expect(subject).to_not permit(alice, john)
     end
   end
+
+  # Furstodon
+  permissions :update_profile? do
+    let(:moderator) { Fabricate(:moderator_user).account }
+    let(:local_user) { Fabricate(:user).account }
+
+    it 'permits staff with manage_users on lower-ranked local accounts' do
+      expect(subject).to permit(admin, local_user)
+      expect(subject).to permit(moderator, local_user)
+      expect(subject).to permit(admin, moderator)
+    end
+
+    it 'denies accounts of the same or a higher role' do
+      expect(subject).to_not permit(moderator, admin)
+      expect(subject).to_not permit(moderator, Fabricate(:moderator_user).account)
+    end
+
+    it 'denies remote accounts, the instance actor and non-staff' do
+      expect(subject).to_not permit(admin, Fabricate(:account, domain: 'example.com'))
+      expect(subject).to_not permit(admin, Account.representative)
+      expect(subject).to_not permit(john, local_user)
+    end
+  end
+
+  permissions :remove_name_tag?, :reset_commission? do
+    it 'permits staff with manage_users on local accounts' do
+      expect(subject).to permit(admin, Fabricate(:user).account)
+      expect(subject).to permit(Fabricate(:moderator_user).account, Fabricate(:user).account)
+    end
+
+    it 'denies remote accounts and non-staff' do
+      expect(subject).to_not permit(admin, Fabricate(:account, domain: 'example.com'))
+      expect(subject).to_not permit(john, Fabricate(:user).account)
+    end
+  end
 end
